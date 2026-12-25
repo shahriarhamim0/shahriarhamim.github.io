@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shahriar Hamim — Brand Identity, Ad Creatives & Marketing</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131722;
+      --text: #f3f5f8;
+      --muted: #a2acc2;
+      --accent: #3b82f6;
+      --border: rgba(255,255,255,0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 0 36px; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 700; letter-spacing: 0.4px; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 14px; }
+    nav a:hover { color: var(--text); }
+    .hero { padding: 56px 0 40px; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin-bottom: 14px; }
+    .hero p { color: var(--muted); max-width: 650px; margin-bottom: 24px; }
+    .btn {
+      display: inline-block; background: var(--accent); color: #fff;
+      padding: 11px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;
+    }
+    section { padding: 44px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.5rem; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px;
+    }
+    .tag {
+      display: inline-block; font-size: 11px; color: #93c5fd;
+      background: rgba(59,130,246,0.14); padding: 3px 8px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    footer { padding: 32px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">Shahriar Hamim</div>
+      <nav>
+        <a href="#work">Work</a>
+        <a href="#concepts">Concepts</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <h1>Brand Identity, Ad Creatives &amp; Marketing Execution.</h1>
+        <p>I'm Shahriar Hamim — building visual identities, campaign creatives, and practical outreach systems for businesses and agencies.</p>
+        <a class="btn" href="#work">View Selected Work</a>
+      </div>
+
+      <section id="work">
+        <h2>Selected Work</h2>
+        <div class="grid">
+          <div class="card">
+            <span class="tag">Agency &amp; Operations</span>
+            <h3>Collaborators</h3>
+            <p>Operations &amp; creative direction, brand guidelines, social media visuals, and outreach workflows.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Apparel &amp; AI Visuals</span>
+            <h3>Cancer Guard</h3>
+            <p>Brand mark variations and curated multi-angle product visuals across core scrub/apparel lines.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Travel Ads</span>
+            <h3>Go Green Travel</h3>
+            <p>Destination campaign posters for Rangamati, Cox's Bazar, Sitakunda, and Bandarban.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Brand &amp; Social</span>
+            <h3>Kazzle, ফুল বিতান &amp; Local Clients</h3>
+            <p>Logos, packaging mockups, and social identities for Tarakanda Healthcare, Chattogram Court Marriage Service, and Arafat's Diary.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="concepts">
+        <h2>Concept &amp; Spec Lab</h2>
+        <div class="grid">
+          <div class="card">
+            <span class="tag">Spec / Concept Work</span>
+            <h3>Automotive Ad Posters</h3>
+            <p>Independent creative concepts featuring Mustang, Porsche, Toyota Supra, BMW, and Jeep Wrangler.</p>
+          </div>
+          <div class="card">
+            <span class="tag">AI Visuals</span>
+            <h3>Product &amp; Editorial Renders</h3>
+            <p>Curated AI-assisted product scenes and apparel mockups prepared for web galleries.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p style="color: var(--muted);">Email: <a style="color: var(--text);" href="mailto:shahriarhamim8@gmail.com">shahriarhamim8@gmail.com</a></p>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 Shahriar Hamim. Digonto Zatra &amp; ZARHUN updates queued for next phase.
+    </footer>
+  </div>
+</body>
+</html>
