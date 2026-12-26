@@ -1458,7 +1458,7 @@
 
         <button class="hero-portrait-btn" type="button" id="heroPortraitBtn" aria-label="Open portrait of Shahriar Hamim in lightbox">
           <div class="hero-portrait-frame">
-            <img id="heroPortraitImg" src="./assets/portfolio_assets/1%20MY%20Picture%20/Screenshot%202025-11-19%20182741.png" alt="Rooftop portrait of Shahriar Hamim in purple panjabi" loading="eager" decoding="async" />
+            <img id="heroPortraitImg" class="hero-portrait-real" src="./assets/portfolio_assets/1%20MY%20Picture/Screenshot%202025-11-19%20182741.png" alt="Rooftop portrait of Shahriar Hamim in purple panjabi" loading="eager" decoding="async" />
           </div>
           <div class="hero-portrait-caption">
             <strong>Shahriar Hamim</strong>
@@ -3120,7 +3120,7 @@
 
       // Hero portrait click opens portraits set
       heroPortraitBtn.addEventListener("click", () => {
-        const single = [{ cat: "hero", group: "Profile", title: "Rooftop Portrait", desc: "Shahriar Hamim", path: "1 MY Picture /Screenshot 2025-11-19 182741.png", badge: "Portrait", badgeClass: "badge-neutral", portraitTop: true }];
+        const single = [{ cat: "hero", group: "Profile", title: "Rooftop Portrait", desc: "Shahriar Hamim", path: "1 MY Picture/Screenshot 2025-11-19 182741.png", badge: "Portrait", badgeClass: "badge-neutral", portraitTop: true }];
         openLightbox(single, 0);
       });
 
