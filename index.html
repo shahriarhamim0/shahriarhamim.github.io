@@ -3,536 +3,2465 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shahriar Hamim — Brand Identity, Ad Creatives & Marketing Systems</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Shahriar Hamim — Brand Identity, Ad Creatives &amp; Marketing Systems</title>
+  <meta name="description" content="Portfolio of Shahriar Hamim — visual designer and marketing strategist specializing in brand identity, ad posters, AI product photography, and social campaign reels." />
   <style>
     :root {
-      --bg-deep: #060b14;
-      --bg-navy: #0a1324;
-      --card: rgba(15, 25, 45, 0.72);
-      --border: rgba(148, 184, 255, 0.16);
-      --border-strong: rgba(96, 165, 250, 0.35);
-      --text: #eef4ff;
-      --muted: #93a7c7;
+      --bg: #080b10;
+      --bg-elevated: #0e131d;
+      --surface: #131926;
+      --surface-hover: #192233;
+      --text: #f3f6fb;
+      --text-soft: #c5cee0;
+      --muted: #93a0b8;
       --accent: #3b82f6;
-      --accent-2: #60a5fa;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --amber: #3b82f6;
+      --amber-soft: rgba(59, 130, 246, 0.14);
+      --amber-border: rgba(59, 130, 246, 0.35);
       --teal: #14b8a6;
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --teal-border: rgba(20, 184, 166, 0.35);
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --mat-bg: #f8fafc;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --max-w: 1200px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     html { scroll-behavior: smooth; }
+
     body {
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 50% -10%, #122447 0%, var(--bg-deep) 52%);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(900px 480px at 82% -120px, rgba(59, 130, 246, 0.16), transparent 65%),
+        radial-gradient(700px 420px at 10% 340px, rgba(20, 184, 166, 0.08), transparent 60%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* NAV */
-    nav {
-      position: sticky; top: 0; z-index: 50;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 16px 6vw;
-      background: rgba(6, 11, 20, 0.78);
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; }
+    a { color: inherit; }
+
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 11, 16, 0.82);
       backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      min-height: 68px;
+      padding: 12px 0;
+    }
+
     .brand {
-      display: flex; align-items: center; gap: 10px;
-      font-weight: 800; letter-spacing: 0.04em; font-size: 0.95rem;
-      text-decoration: none; color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: 0.01em;
     }
+
     .brand-dot {
-      width: 9px; height: 9px; border-radius: 50%;
-      background: var(--accent-2);
-      box-shadow: 0 0 12px var(--accent-2);
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #3b82f6, #14b8a6);
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.65);
     }
-    .nav-links { display: flex; gap: 24px; align-items: center; }
-    .nav-links a {
-      text-decoration: none; color: var(--muted);
-      font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
-      transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--text); }
 
-    /* HERO — Video style big headline + center portrait */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 8px;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    nav a:hover, nav a:focus-visible {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      outline: none;
+    }
+
+    /* Hero / About */
     .hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 40px 6vw 60px;
-      text-align: center;
+      padding: 64px 0 56px;
     }
-    .hero-title {
-      font-family: "Anton", sans-serif;
-      font-size: clamp(4.2rem, 15vw, 13rem);
-      line-height: 0.88;
-      letter-spacing: 0.02em;
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      background: linear-gradient(180deg, #ffffff 30%, #6ea8ff 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      user-select: none;
-      margin-bottom: -28px;
-      position: relative; z-index: 1;
+      color: #93c5fd;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
     }
-    .hero-stage {
-      position: relative; z-index: 2;
-      display: grid; grid-template-columns: 1fr auto 1fr;
-      align-items: center; gap: 32px;
-      width: 100%; max-width: 1120px;
-    }
-    .hero-side-left { text-align: left; max-width: 280px; }
-    .hero-side-left p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
-    .hero-side-right { display: flex; justify-content: flex-end; }
-    .pill-btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 14px 28px; border-radius: 999px;
-      background: linear-gradient(135deg, var(--accent), #2563eb);
-      color: #fff; font-weight: 700; font-size: 0.88rem;
-      text-transform: uppercase; letter-spacing: 0.08em;
-      text-decoration: none; border: none; cursor: pointer;
-      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.35);
-      transition: transform .2s, box-shadow .2s;
-    }
-    .pill-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(59, 130, 246, 0.5); }
 
-    .hero-portrait-wrap {
-      width: clamp(230px, 28vw, 340px);
-      aspect-ratio: 4 / 5;
-      border-radius: 28px;
-      overflow: hidden;
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.45rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      color: var(--text-soft);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(59, 130, 246, 0.28);
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover { background: var(--surface-hover); }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .highlight-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .highlight-box strong {
+      display: block;
+      font-size: 1.02rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .highlight-box span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .hero-portrait-btn {
+      display: block;
+      width: 100%;
+      background: var(--surface);
       border: 1px solid var(--border-strong);
-      background: var(--bg-navy);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 60px rgba(59, 130, 246, 0.18);
-    }
-    .hero-portrait-wrap img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
+      border-radius: 20px;
+      padding: 10px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    /* MARQUEE / VISUAL STRIP */
-    .strip {
-      padding: 28px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: rgba(10, 19, 36, 0.6);
+    .hero-portrait-btn:hover {
+      transform: translateY(-3px);
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+
+    .hero-portrait-frame {
+      position: relative;
+      border-radius: 13px;
       overflow: hidden;
-    }
-    .strip-track {
-      display: flex; gap: 16px;
-      width: max-content;
-      animation: scrollStrip 35s linear infinite;
-    }
-    .strip-track img {
-      height: 150px; width: 220px; object-fit: cover;
-      border-radius: 14px; border: 1px solid var(--border);
-    }
-    @keyframes scrollStrip {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
+      aspect-ratio: 3 / 4;
+      background: #1a2130;
     }
 
-    /* SECTIONS */
-    section { padding: 90px 6vw; max-width: 1280px; margin: 0 auto; }
-    .big-heading {
-      font-family: "Anton", sans-serif;
-      font-size: clamp(3rem, 8vw, 6.2rem);
-      line-height: 0.95; text-transform: uppercase;
-      letter-spacing: 0.02em; margin-bottom: 24px;
-    }
-    .outline-text {
-      -webkit-text-stroke: 1.5px rgba(147, 167, 199, 0.5);
-      color: transparent;
+    .hero-portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
     }
 
-    /* ABOUT */
-    .about-box {
-      text-align: center; max-width: 780px; margin: 0 auto;
-    }
-    .about-box p {
-      font-size: 1.08rem; color: var(--muted); line-height: 1.75; margin-bottom: 28px;
+    .hero-portrait-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 6px 4px;
+      gap: 8px;
     }
 
-    /* SERVICES — Light contrast sheet style from video adapted to navy/slate */
-    .services-wrap {
-      background: linear-gradient(180deg, #0d1a33 0%, #091224 100%);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 56px 5vw;
+    .hero-portrait-caption strong {
+      font-size: 0.94rem;
+      color: var(--text);
     }
-    .service-row {
-      display: grid; grid-template-columns: 90px 1fr;
-      align-items: start; gap: 20px;
-      padding: 26px 0;
+
+    .hero-portrait-caption span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
       border-top: 1px solid var(--border);
     }
-    .service-num {
-      font-family: "Anton", sans-serif;
-      font-size: 2.6rem; color: var(--accent-2); line-height: 1;
-    }
-    .service-row h3 {
-      font-family: "Anton", sans-serif; font-size: 1.6rem;
-      letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px;
-    }
-    .service-row p { color: var(--muted); font-size: 0.95rem; max-width: 680px; }
 
-    /* PROJECTS — Stacked Rounded Cards */
-    .filter-bar {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px;
-    }
-    .filter-btn {
-      padding: 9px 18px; border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(15, 25, 45, 0.7);
-      color: var(--muted); font-weight: 600; font-size: 0.84rem;
-      cursor: pointer; transition: all .2s;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--accent); color: #fff; border-color: var(--accent);
-    }
-    .project-stack { display: flex; flex-direction: column; gap: 28px; }
-    .project-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 24px;
-      transition: border-color .25s, transform .25s;
-    }
-    .project-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
-    .project-head {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; margin-bottom: 20px; flex-wrap: wrap;
-    }
-    .project-meta { display: flex; align-items: center; gap: 16px; }
-    .project-num {
-      font-family: "Anton", sans-serif; font-size: 2rem; color: var(--accent-2);
-    }
-    .project-title { font-weight: 800; font-size: 1.15rem; }
-    .project-sub { color: var(--muted); font-size: 0.85rem; }
-    .project-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 14px;
-    }
-    .img-tile {
-      position: relative; aspect-ratio: 4 / 5;
-      border-radius: 16px; overflow: hidden;
-      border: 1px solid var(--border);
-      background: #070d19; cursor: pointer;
-    }
-    .img-tile img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      transition: transform .35s ease;
-    }
-    .img-tile:hover img { transform: scale(1.04); }
-
-    /* VIDEOS */
-    .video-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
       gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
     }
-    .video-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; overflow: hidden;
-    }
-    .video-card video { width: 100%; display: block; background: #000; }
-    .video-info { padding: 14px 16px; }
-    .video-info h4 { font-size: 0.95rem; font-weight: 700; }
 
-    /* CONTACT */
-    .contact-wrap {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
-      background: linear-gradient(135deg, #0d1d3a 0%, #091224 100%);
-      border: 1px solid var(--border-strong);
-      border-radius: 28px; padding: 52px 5vw;
+    .section-head h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-top: 6px;
     }
-    .contact-form input, .contact-form textarea {
-      width: 100%; padding: 14px 16px; margin-bottom: 14px;
-      border-radius: 12px; border: 1px solid var(--border);
-      background: rgba(6, 11, 20, 0.75); color: var(--text);
-      font-family: inherit; font-size: 0.95rem;
-    }
-    .contact-form textarea { min-height: 110px; resize: vertical; }
 
-    /* FOOTER */
-    footer {
-      text-align: center; padding: 48px 6vw 32px;
-      border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 0.88rem;
+    .section-head p {
+      color: var(--muted);
+      max-width: 650px;
+      margin-top: 6px;
+      font-size: 0.96rem;
     }
-    .footer-wordmark {
-      font-family: "Anton", sans-serif;
-      font-size: clamp(2.8rem, 9vw, 7.5rem);
-      line-height: 1; letter-spacing: 0.04em;
-      background: linear-gradient(90deg, var(--accent-2), var(--teal), var(--accent));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #93c5fd;
+    }
+
+    .section-kicker.teal { color: #5eead4; }
+    .section-kicker.amber { color: #fcd34d; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-client {
+      color: #93c5fd;
+      background: var(--accent-soft);
+      border-color: rgba(59, 130, 246, 0.25);
+    }
+
+    .badge-concept {
+      color: #fde68a;
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .badge-awareness {
+      color: #5eead4;
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+    }
+
+    .badge-neutral {
+      color: var(--text-soft);
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Filter Bars */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.3);
+    }
+
+    .filter-btn.active-teal {
+      background: #0d9488;
+      color: #fff;
+      border-color: #14b8a6;
+      box-shadow: 0 6px 18px rgba(20, 184, 166, 0.28);
+    }
+
+    .filter-btn.active-amber {
+      background: #b45309;
+      color: #fff;
+      border-color: #f59e0b;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
+    }
+
+    .filter-count {
+      font-size: 0.74rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: inherit;
+    }
+
+    .filter-btn.active .filter-count,
+    .filter-btn.active-teal .filter-count,
+    .filter-btn.active-amber .filter-count {
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    .subfilter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 12px 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
       margin-bottom: 16px;
     }
 
-    /* LIGHTBOX */
+    .subfilter-bar[hidden] { display: none; }
+
+    .subfilter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .subfilter-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .subfilter-btn.active {
+      color: #dbeafe;
+      background: var(--accent-soft);
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+
+    /* Notice banner */
+    .context-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      border: 1px solid transparent;
+    }
+
+    .context-banner[hidden] { display: none; }
+
+    .context-banner.amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: #fef3c7;
+    }
+
+    .context-banner.teal {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      color: #ccfbf1;
+    }
+
+    .context-banner strong { font-weight: 700; }
+
+    .gallery-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: inherit;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+      .gallery-card .inspect-badge, .gallery-card .hover-tooltip, .inspect-plus { display: none !important; pointer-events: none !important; }
+
+    .gallery-card:hover, .gallery-card:focus-visible {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      outline: none;
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: #0e131d;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.32s ease;
+    }
+
+    .gallery-card:hover .card-media img {
+      transform: scale(1.03);
+    }
+
+    .card-media.portrait-top img {
+      object-position: center top;
+    }
+
+    .card-media.contain-dark {
+      background: #101622;
+      padding: 12px;
+    }
+
+    .card-media.contain-dark img {
+      object-fit: contain;
+    }
+
+    .card-media.light-mat {
+      background: var(--mat-bg);
+      padding: 20px;
+      aspect-ratio: 4 / 3;
+    }
+
+    .card-media.light-mat img {
+      object-fit: contain;
+    }
+
+    .card-media.banner-fit {
+      aspect-ratio: 16 / 10;
+      background: #f1f5f9;
+    }
+
+    .card-zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(8, 11, 16, 0.72);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      pointer-events: none;
+    }
+
+    .gallery-card:hover .card-zoom-hint,
+    .gallery-card:focus-visible .card-zoom-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-body {
+      padding: 13px 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-group {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .card-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .card-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Digonto Zatra Featured Strip */
+    .digonto-panel {
+      background: linear-gradient(180deg, rgba(20, 184, 166, 0.08), rgba(14, 19, 29, 0.6));
+      border: 1px solid var(--teal-border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .digonto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    /* Videos Section */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-stage {
+      background: #05070b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .video-stage.vertical {
+      background: radial-gradient(circle at center, #141c2c, #06090f);
+    }
+
+    .video-stage video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .video-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .video-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .video-specs {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .video-body h3 {
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+
+    .video-body p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .video-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .video-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .video-link:hover {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    a.contact-card:hover {
+      border-color: rgba(59, 130, 246, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .contact-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .contact-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 38px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Lightbox */
     .lightbox {
-      position: fixed; inset: 0; z-index: 100;
-      background: rgba(3, 6, 14, 0.92); backdrop-filter: blur(8px);
-      display: none; align-items: center; justify-content: center; padding: 24px;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 16px; border: 1px solid var(--border-strong); }
-    .lightbox-close {
-      position: absolute; top: 20px; right: 24px;
-      background: rgba(255,255,255,0.1); color: #fff;
-      border: none; border-radius: 50%; width: 42px; height: 42px;
-      font-size: 1.4rem; cursor: pointer;
-    }
-
-    @media (max-width: 860px) {
-      .hero-stage { grid-template-columns: 1fr; text-align: center; }
-      .hero-side-left, .hero-side-right { text-align: center; justify-content: center; margin: 0 auto; }
-      .hero-title { margin-bottom: 12px; }
-      .contact-wrap { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-    }
-  </style>
-</head>
-<body>
-
-  <nav>
-    <a class="brand" href="#top"><span class="brand-dot"></span>SHAHRIAR HAMIM</a>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#projects">Projects</a>
-      <a href="#videos">Videos</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
-
-  <header class="hero" id="top">
-    <h1 class="hero-title">HI, I'M HAMIM</h1>
-    <div class="hero-stage">
-      <div class="hero-side-left">
-        <p>Digital marketer, creative strategist & visual designer crafting bold brand identities, Meta ad creatives, and AI visuals.</p>
-      </div>
-      <div class="hero-portrait-wrap">
-        <img id="heroPortraitImg" src="" alt="Shahriar Hamim Portrait" />
-      </div>
-      <div class="hero-side-right">
-        <a href="#contact" class="pill-btn">Contact Me →</a>
-      </div>
-    </div>
-  </header>
-
-  <div class="strip">
-    <div class="strip-track" id="marqueeTrack"></div>
-  </div>
-
-  <section id="about">
-    <div class="about-box">
-      <h2 class="big-heading">ABOUT <span class="outline-text">ME</span></h2>
-      <p>
-        I'm Shahriar Hamim, an Operations Manager at Collaborators and lead at Digonto Zatra.
-        With hands-on experience in graphic design, brand positioning, Meta ads, and AI visual production,
-        I help brands stand out with clean typography, high-contrast layouts, and performance-driven creatives.
-      </p>
-      <a href="#projects" class="pill-btn">Explore My Work</a>
-    </div>
-  </section>
-
-  <section id="services">
-    <div class="services-wrap">
-      <h2 class="big-heading">SERVICES</h2>
-      <div class="service-row">
-        <div class="service-num">01</div>
-        <div>
-          <h3>Brand Identity & Logos</h3>
-          <p>Clean logo systems, identity boards, typography rules, and visual language built for digital-first brands.</p>
-        </div>
-      </div>
-      <div class="service-row">
-        <div class="service-num">02</div>
-        <div>
-          <h3>Ad & Social Media Creatives</h3>
-          <p>Conversion-focused Meta ads, carousel posts, campaign posters, and thumb-stopping awareness visuals.</p>
-        </div>
-      </div>
-      <div class="service-row">
-        <div class="service-num">03</div>
-        <div>
-          <h3>AI Visuals & Product Staging</h3>
-          <p>High-contrast apparel lookbooks, product scenes, and editorial concept imagery powered by AI workflows.</p>
-        </div>
-      </div>
-      <div class="service-row">
-        <div class="service-num">04</div>
-        <div>
-          <h3>Creative Strategy & Motion</h3>
-          <p>Campaign planning, short-form reels, and cohesive direction from concept to final launch.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <h2 class="big-heading">PROJECTS</h2>
-    <div class="filter-bar" id="filterBar"></div>
-    <div class="project-stack" id="projectStack"></div>
-  </section>
-
-  <section id="videos">
-    <h2 class="big-heading">MOTION & <span class="outline-text">REELS</span></h2>
-    <div class="video-grid" id="videoGrid"></div>
-  </section>
-
-  <section id="contact">
-    <div class="contact-wrap">
-      <div>
-        <h2 class="big-heading">LET'S GET<br/>IN <span class="outline-text">TOUCH</span></h2>
-        <p style="color:var(--muted);margin-bottom:16px;">Open for brand identity projects, ad creative packs, and marketing collaborations.</p>
-        <p style="font-weight:700;color:var(--accent-2);">shahriarhamim0.github.io</p>
-      </div>
-      <form class="contact-form" onsubmit="event.preventDefault(); alert('Thanks! Please reach out via Facebook or LinkedIn for instant response.');">
-        <input type="text" placeholder="Full Name" required />
-        <input type="email" placeholder="Email Address" required />
-        <textarea placeholder="Tell me about your project..." required></textarea>
-        <button type="submit" class="pill-btn">Send Message</button>
-      </form>
-    </div>
-  </section>
-
-  <footer>
-    <div class="footer-wordmark">SHAHRIAR HAMIM</div>
-    <p>© 2026 Shahriar Hamim · Dark Navy Editorial Portfolio</p>
-  </footer>
-
-  <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
-    <button class="lightbox-close" onclick="closeLightbox()">×</button>
-    <img id="lightboxImg" src="" alt="Preview" />
-  </div>
-
-  <script>
-    function enc(rel) {
-      if (!rel) return "";
-      const clean = decodeURIComponent(String(rel))
-        .replace(/^\.\//, "")
-        .replace(/^assets\/portfolio_assets\//, "");
-      return "assets/portfolio_assets/" + clean.split("/").map(encodeURIComponent).join("/");
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 8, 13, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
     }
 
-    function openLightbox(src) {
-      document.getElementById("lightboxImg").src = src;
-      document.getElementById("lightbox").classList.add("open");
-    }
-    function closeLightbox() {
-      document.getElementById("lightbox").classList.remove("open");
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
     }
 
-    async function loadPortfolio() {
-      try {
-        const res = await fetch("assets-manifest.json?v=" + Date.now());
-        if (!res.ok) throw new Error("Manifest not found");
-        const m = await res.json();
+    .lightbox-shell {
+      position: relative;
+      width: min(1060px, 100%);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+    }
 
-        // Hero Portrait
-        const heroImg = document.getElementById("heroPortraitImg");
-        if (m.hero) heroImg.src = enc(m.hero);
+    .lightbox-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
 
-        // Build project groups from real manifest
-        const groups = [];
-        if (m.digonto?.length) groups.push({ id: "digonto", title: "Digonto Zatra", desc: "Campaign & awareness posters", files: m.digonto });
-        if (m.ai_visuals?.length) {
-          m.ai_visuals.forEach((sub, i) => {
-            if (sub.files?.length) groups.push({ id: "ai-" + i, title: sub.name, desc: "AI Visuals & Product Staging", files: sub.files });
-          });
-        }
-        if (m.court_marriage?.length) groups.push({ id: "cm", title: "Chattogram Court Marriage Service", desc: "Client cover & campaign creatives", files: m.court_marriage });
-        if (m.clients?.length) {
-          m.clients.forEach((sub, i) => {
-            if (sub.files?.length) groups.push({ id: "client-" + i, title: sub.name, desc: "Client Work Deliverable", files: sub.files });
-          });
-        }
-        if (m.ads?.length) groups.push({ id: "ads", title: "Ad Posters", desc: "Conversion-focused ad creatives", files: m.ads });
-        if (m.social?.length) groups.push({ id: "social", title: "Social Media Posters", desc: "Agency & promo designs", files: m.social });
-        if (m.logos?.length) groups.push({ id: "logos", title: "Brand Logos", desc: "Identity marks & wordmarks", files: m.logos });
-        if (m.cars?.length) groups.push({ id: "cars", title: "Cars Posters", desc: "Automotive concept studies", files: m.cars });
+    .lightbox-counter {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
 
-        // Marquee strip
-        const sampleImgs = groups.flatMap(g => g.files.slice(0, 2)).slice(0, 12);
-        const track = document.getElementById("marqueeTrack");
-        [...sampleImgs, ...sampleImgs].forEach(p => {
-          const img = document.createElement("img");
-          img.src = enc(p);
-          img.loading = "lazy";
-          track.appendChild(img);
-        });
+    .lightbox-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-        // Filter bar
-        const filterBar = document.getElementById("filterBar");
-        const allBtn = document.createElement("button");
-        allBtn.className = "filter-btn active";
-        allBtn.textContent = "All Projects";
-        allBtn.onclick = () => renderGroups("all", allBtn);
-        filterBar.appendChild(allBtn);
+    .lb-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease;
+    }
 
-        groups.forEach(g => {
-          const b = document.createElement("button");
-          b.className = "filter-btn";
-          b.textContent = g.title;
-          b.onclick = () => renderGroups(g.id, b);
-          filterBar.appendChild(b);
-        });
+    .lb-btn:hover { background: var(--surface-hover); }
 
-        function renderGroups(activeId, btnEl) {
-          document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active"));
-          if (btnEl) btnEl.classList.add("active");
-          const stack = document.getElementById("projectStack");
-          stack.innerHTML = "";
-          const shown = activeId === "all" ? groups : groups.filter(g => g.id === activeId);
-          shown.forEach((g, idx) => {
-            const card = document.createElement("div");
-            card.className = "project-card";
-            const num = String(idx + 1).padStart(2, "0");
-            card.innerHTML = `
-              <div class="project-head">
-                <div class="project-meta">
-                  <div class="project-num">${num}</div>
-                  <div>
-                    <div class="project-title">${g.title}</div>
-                    <div class="project-sub">${g.desc} · ${g.files.length} items</div>
-                  </div>
-                </div>
-              </div>
-              <div class="project-grid">
-                ${g.files.map(p => `<div class="img-tile" onclick="openLightbox('${enc(p)}')"><img src="${enc(p)}" loading="lazy" alt="${g.title}" /></div>`).join("")}
-              </div>
-            `;
-            stack.appendChild(card);
-          });
-        }
+    .lightbox-stage {
+      position: relative;
+      flex: 1;
+      min-height: 280px;
+      max-height: 68vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #06090f;
+      padding: 18px 56px;
+      overflow: hidden;
+    }
 
-        renderGroups("all", allBtn);
+    .lightbox-stage.light-mat {
+      background: var(--mat-bg);
+    }
 
-        // Videos section (auto-loads if manifest includes videos)
-        const vGrid = document.getElementById("videoGrid");
-        if (m.videos?.length) {
-          vGrid.innerHTML = m.videos.map(v => `
-            <div class="video-card">
-              <video controls preload="metadata" ${v.poster ? `poster="${enc(v.poster)}"` : ""}>
-                <source src="${enc(v.path)}" type="video/mp4" />
-              </video>
-              <div class="video-info"><h4>${v.title}</h4></div>
-            </div>
-          `).join("");
-        } else {
-          vGrid.innerHTML = `<p style="color:var(--muted);">No video entries found in assets-manifest.json yet.</p>`;
-        }
-      } catch (err) {
-        console.error(err);
-        document.getElementById("projectStack").innerHTML = `<p style="color:#f87171;">assets-manifest.json লোড হয়নি। অনুগ্রহ করে <b>http://localhost:8090</b> দিয়ে পেজটি খোলো।</p>`;
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: calc(68vh - 36px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(19, 25, 38, 0.86);
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .lb-nav:hover { background: var(--accent); border-color: var(--accent); }
+    .lb-prev { left: 10px; }
+    .lb-next { right: 10px; }
+
+    .lightbox-caption {
+      padding: 14px 18px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .lightbox-caption-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lightbox-caption h3 {
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .lightbox-caption p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .hero-portrait-btn {
+        max-width: 360px;
       }
     }
 
-    loadPortfolio();
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      .hero { padding: 40px 0 36px; }
+      .highlights { grid-template-columns: 1fr; }
+      .digonto-panel { padding: 20px 16px; }
+      .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+      .digonto-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+      .lightbox { padding: 10px; }
+      .lightbox-stage { padding: 14px 12px; max-height: 62vh; }
+      .lightbox-stage img { max-height: calc(62vh - 28px); }
+      .lb-nav { width: 36px; height: 36px; font-size: 1.15rem; }
+      .lb-prev { left: 6px; }
+      .lb-next { right: 6px; }
+      nav a { padding: 6px 8px; font-size: 0.84rem; }
+    }
+  
+    /* === HAMIM PATCH: LIGHT/DARK + SWITCH + GLASS SOCIALS === */
+    :root, :root[data-theme="dark"] {
+      --header-bg: rgba(8, 11, 16, 0.82);
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.16);
+    }
+    :root[data-theme="light"] {
+      --bg: #f4f7fc;
+      --bg-elevated: #eaf0fa;
+      --surface: #ffffff;
+      --surface-hover: #f1f5f9;
+      --header-bg: rgba(244, 247, 252, 0.88);
+      --text: #0f172a;
+      --text-soft: #1e293b;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --amber: #2563eb;
+      --amber-soft: rgba(37, 99, 235, 0.12);
+      --amber-border: rgba(37, 99, 235, 0.32);
+      --border: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --glass-bg: rgba(15, 23, 42, 0.04);
+      --glass-border: rgba(15, 23, 42, 0.14);
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+    .site-header { background: var(--header-bg) !important; }
+    body { transition: background 0.3s ease, color 0.3s ease; }
+
+    /* Icon-based Switch Toggle */
+    .theme-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 56px;
+      height: 30px;
+      padding: 4px 6px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      cursor: pointer;
+      color: var(--text);
+      margin-left: 8px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .theme-switch:hover { border-color: var(--accent); }
+    .theme-switch svg { width: 14px; height: 14px; z-index: 2; }
+    .theme-switch .switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      transition: transform 0.25s ease;
+      z-index: 1;
+    }
+    :root[data-theme="light"] .theme-switch .switch-thumb {
+      transform: translateX(26px);
+    }
+
+    /* Glassmorphism Social Icon Links */
+    .glass-socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .glass-social-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 11px 18px; border-radius: 14px;
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 600;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .glass-social-btn:hover {
+      transform: translateY(-2px); border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+  
+    /* === STRUCTURED CONTACT SECTION === */
+    .contact-grid-clean {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .contact-card-clean {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    a.contact-card-clean:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+    .cc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cc-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .cc-action {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .cc-value {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .contact-bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .contact-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .contact-cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .contact-cta-primary:hover {
+      transform: translateY(-2px);
+      background: var(--accent-hover);
+    }
+    .glass-socials-clean {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+  
+    /* === MEDIUM CIRCULAR TRANSPARENT CURSOR === */
+    @media (hover: hover) and (pointer: fine) {
+      body, a, button, .gallery-card, .hero-portrait-btn { cursor: none; }
+    }
+    .hamim-cursor-dot, .hamim-cursor-ring {
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+    .hamim-cursor-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+    }
+    .hamim-cursor-ring {
+      width: 26px;
+      height: 26px;
+      border: 1.5px solid rgba(59, 130, 246, 0.72);
+      background: rgba(59, 130, 246, 0.06);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      transition: width 0.2s ease, height 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.18s ease;
+    }
+    .hamim-cursor-ring.is-hover {
+      width: 48px;
+      height: 48px;
+      background: rgba(59, 130, 246, 0.14);
+      border-color: var(--accent);
+    }
+
+  
+    
+
+  
+    /* === INTERACTIVE FOLDER EXPLORER UI === */
+    .explorer-shell {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .explorer-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .explorer-nav-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .explorer-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .explorer-back-btn:hover:not(:disabled) {
+      transform: translateX(-2px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+    .explorer-back-btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .breadcrumb-trail {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+    .crumb-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .crumb-btn:hover { color: var(--text); background: var(--glass-bg); }
+    .crumb-btn.is-current { color: var(--accent); background: var(--accent-soft); }
+    .crumb-sep { color: var(--muted); font-size: 0.82rem; }
+    .explorer-search {
+      min-width: 220px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .explorer-search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .folder-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
+      animation: explorerFade 0.24s ease;
+    }
+    @keyframes explorerFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .folder-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      width: 100%;
+      padding: 22px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .folder-tile:hover, .folder-tile:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      box-shadow: 0 18px 36px rgba(37, 99, 235, 0.16);
+      outline: none;
+    }
+    .folder-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .folder-tab-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.32);
+      color: var(--accent);
+    }
+    .folder-tile-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .folder-tile h3 { font-size: 1.12rem; line-height: 1.25; }
+    .folder-tile p { font-size: 0.86rem; color: var(--muted); line-height: 1.45; }
+    .folder-tile-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .explorer-files-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 18px;
+      animation: explorerFade 0.24s ease;
+    }
+    .explorer-empty {
+      text-align: center;
+      padding: 42px 20px;
+      color: var(--muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: 16px;
+    }
+    @media (max-width: 640px) {
+      .explorer-shell { padding: 16px; border-radius: 16px; }
+      .explorer-search { width: 100%; }
+      .folder-cards-grid, .explorer-files-grid { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; }
+    }
+
+  
+    /* === FOLDER THUMBNAIL PREVIEWS === */
+    .folder-tile { padding: 0; overflow: hidden; }
+    .folder-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-elevated);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .folder-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.32s ease;
+    }
+    .folder-tile:hover .folder-thumb-wrap img { transform: scale(1.05); }
+    .folder-thumb-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(8, 11, 16, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .folder-thumb-count {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(37, 99, 235, 0.88);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .folder-tile-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 1;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="hamim-cursor-dot" id="hamimCursorDot" aria-hidden="true"></div>
+  <div class="hamim-cursor-ring" id="hamimCursorRing" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#about">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Shahriar Hamim</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#digonto-zatra">Digonto Zatra</a>
+        <a href="#videos">Videos</a>
+        <a href="#contact">Contact</a>
+              <button class="theme-switch" type="button" id="themeToggle" aria-label="Toggle light and dark mode">
+          <span class="switch-thumb" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / About -->
+    <section class="hero" id="about" style="border-top: none;">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Brand Designer &middot; Ad Creatives &middot; Marketing Systems</span>
+          <h1>Brand Identity, Ad Creatives &amp; Visual Systems That Convert.</h1>
+          <p class="hero-lead">
+            I&rsquo;m <strong>Shahriar Hamim</strong> &mdash; a visual designer and marketing strategist based in Chattogram, Bangladesh. I craft brand identities, high-converting static poster designs, AI product photography, and campaign reels for businesses and agencies.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#gallery">Explore Portfolio</a>
+            <a class="btn btn-secondary" href="#videos">Watch Video Reels</a>
+          </div>
+          <div class="highlights">
+            <div class="highlight-box">
+              <strong>11+ Brand Identities</strong>
+              <span>Logos, marks &amp; visual guidelines</span>
+            </div>
+            <div class="highlight-box">
+              <strong>Client Apparel &amp; Ads</strong>
+              <span>Curated multi-angle Cancer Guard sets</span>
+            </div>
+            <div class="highlight-box">
+              <strong>AI Visuals &amp; Reels</strong>
+              <span>Product scenes, posters &amp; motion ads</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="hero-portrait-btn" type="button" id="heroPortraitBtn" aria-label="Open portrait of Shahriar Hamim in lightbox">
+          <div class="hero-portrait-frame">
+            <img id="heroPortraitImg" src="./assets/portfolio_assets/1%20MY%20Picture%20/portrait.jpg" alt="Rooftop portrait of Shahriar Hamim in purple panjabi" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-portrait-caption">
+            <strong>Shahriar Hamim</strong>
+            <span>View Portrait</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Filterable Portfolio Gallery -->
+    <section id="gallery">
+                  <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Interactive Vault</span>
+            <h2>Creative Folders</h2>
+            <p>Nothing is dumped on the main page. Tap any folder to step inside, explore subfolders, and inspect creatives in full screen.</p>
+          </div>
+        </div>
+
+        <div class="explorer-shell" id="folderExplorer">
+          <div class="explorer-topbar">
+            <div class="explorer-nav-left">
+              <button class="explorer-back-btn" type="button" id="explorerBackBtn" disabled>&larr; Back</button>
+              <div class="breadcrumb-trail" id="breadcrumbTrail" aria-label="Folder path"></div>
+            </div>
+            <input class="explorer-search" type="search" id="explorerSearch" placeholder="Search inside folders..." aria-label="Search portfolio items" />
+          </div>
+          <div id="explorerStage"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated Digonto Zatra Awareness Section -->
+    <section id="digonto-zatra">
+      <div class="wrap">
+        <div class="digonto-panel">
+          <div class="section-head" style="margin-bottom: 0;">
+            <div>
+              <span class="section-kicker teal">Digonto Zatra · Campaign &amp; Social Creatives</span>
+              <h2>Digonto Zatra Posters &amp; Ad Creatives</h2>
+              <p>Social media posters and ad campaign creatives crafted for Digonto Zatra, spanning New Year wildlife awareness and performance-marketing concepts.</p>
+            </div>
+            <span class="badge badge-awareness">Campaign / Awareness Concept</span>
+          </div>
+          <div class="digonto-grid" id="digontoGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section id="videos">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Motion &amp; Reels</span>
+            <h2>Video Showcase</h2>
+            <p>Direct HTML5 embeds with poster thumbnails (no autoplay) plus safe new-tab links and download options for smooth viewing on any device.</p>
+          </div>
+        </div>
+        <div class="videos-grid" id="videosGrid"></div>
+      </div>
+    </section>
+
+        <!-- Contact Section -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Get In Touch</span>
+            <h2>Contact</h2>
+            <p>Open for brand identity projects, ad creative packages, AI product visuals, and agency collaborations.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid-clean">
+          <a class="contact-card-clean" href="mailto:shahriarhamim8@gmail.com">
+            <div class="cc-top">
+              <span class="cc-label">Email</span>
+              <span class="cc-action">Send Mail &#8599;</span>
+            </div>
+            <span class="cc-value">shahriarhamim8@gmail.com</span>
+          </a>
+
+          <a class="contact-card-clean" href="https://wa.me/8801850647735" target="_blank" rel="noopener noreferrer">
+            <div class="cc-top">
+              <span class="cc-label">WhatsApp</span>
+              <span class="cc-action">Chat Now &#8599;</span>
+            </div>
+            <span class="cc-value">+880 1850-647735</span>
+          </a>
+        </div>
+
+        <div class="contact-bottom-bar">
+          <div class="contact-cta-group">
+            <a class="contact-cta-primary" href="https://wa.me/8801850647735" target="_blank" rel="noopener noreferrer">
+              Message on WhatsApp
+            </a>
+            <a class="glass-social-btn" href="mailto:shahriarhamim8@gmail.com">
+              Email Directly
+            </a>
+          </div>
+
+          <div class="glass-socials-clean" aria-label="Social media profiles">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="glass-social-btn" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+              <span>Facebook</span>
+            </a>
+            <a href="https://www.linkedin.com/in/shahriar-hamim-h25/" target="_blank" rel="noopener noreferrer" class="glass-social-btn" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-9.5 6.5H6.8V18h2.7V9.5zm-1.35-4a1.58 1.58 0 1 0 0 3.16 1.58 1.58 0 0 0 0-3.16zM18 13.1c0-2.4-1.28-3.52-2.99-3.52-1.38 0-2 .76-2.34 1.29V9.5h-2.7c.04.8 0 8.5 0 8.5h2.7v-4.75c0-.25.02-.5.1-.68.2-.5.67-1.02 1.45-1.02 1.02 0 1.43.78 1.43 1.92V18H18v-4.9z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="glass-social-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Shahriar Hamim. All rights reserved.</span>
+      <span>Brand Identity &middot; Ad Creatives &middot; AI Product Visuals</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-hidden="true">
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <span class="lightbox-counter" id="lbCounter">1 / 1</span>
+        <div class="lightbox-actions">
+          <a class="lb-btn" id="lbOpenFull" href="#" target="_blank" rel="noopener noreferrer">Open Full Image &#8599;</a>
+          <button class="lb-btn" id="lbClose" type="button" aria-label="Close lightbox">Close &times;</button>
+        </div>
+      </div>
+      <div class="lightbox-stage" id="lbStage">
+        <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous image">&#8249;</button>
+        <img id="lbImg" src="" alt="" />
+        <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next image">&#8250;</button>
+      </div>
+      <div class="lightbox-caption">
+        <div class="lightbox-caption-top">
+          <span class="badge" id="lbBadge"></span>
+          <h3 id="lbTitle"></h3>
+        </div>
+        <p id="lbDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const BASE = "./assets/portfolio_assets/";
+
+      function encodeAssetPath(relPath) {
+        if (!relPath) return "";
+        if (/^https?:\/\//i.test(relPath)) return relPath;
+        const s = String(relPath).replace(/^\.\//, "");
+        if (s.startsWith("assets/portfolio_assets/") && /%[0-9A-Fa-f]{2}/.test(s)) return s;
+        const clean = s.replace(/^assets\/portfolio_assets\//, "");
+        return "assets/portfolio_assets/" + clean.split("/").map(encodeURIComponent).join("/");
+      }
+
+      const CATEGORIES = [
+        { id: "all", label: "All", tone: "blue" },
+        { id: "clients", label: "Client Work", tone: "blue" },
+        { id: "logos", label: "Logos", tone: "blue" },
+        { id: "ads", label: "Ad Posters", tone: "blue" },
+        { id: "social", label: "Social Media", tone: "blue" },
+        { id: "digonto", label: "Digonto Zatra", tone: "teal" },
+        { id: "ai", label: "AI Visuals", tone: "blue" },
+        { id: "cars", label: "Cars Posters", tone: "amber" },
+        { id: "portraits", label: "My Portraits", tone: "blue" }
+      ];
+
+      const CLIENT_SUBFILTERS = [
+        { id: "all", label: "All Client Work" },
+        { id: "cg-marks", label: "Cancer Guard · Brand Marks" },
+        { id: "cg-p1", label: "CG · Black Scrubs (Prod 1)" },
+        { id: "cg-p2", label: "CG · Work Denim (Prod 2)" },
+        { id: "cg-p3", label: "CG · Navy Scrubs (Prod 3)" },
+        { id: "cg-bootcut", label: "CG · Bootcut Scrub" },
+        { id: "cg-office", label: "CG · Officewear" },
+        { id: "cg-elastic", label: "CG · Cargo Scrub (Women)" },
+        { id: "cg-eds", label: "CG · EDS Zip Fly (Men)" },
+        { id: "court-marriage", label: "Court Marriage Service" }
+      ];
+
+      const GALLERY_ITEMS = [
+        { cat: "digonto", sub: "digonto", group: "Digonto Zatra", title: "Wrong Direction — Wasted Budget", desc: "Digonto Zatra — Compass ad creative on misdirected budget", path: "Social media Poster /Digonto Zatra Posters/854046548_122114322177487961_264191808773168157_n.jpg", badge: "Digonto Zatra", badgeClass: "badge-neutral" },
+        { cat: "digonto", sub: "digonto", group: "Digonto Zatra", title: "Bad Targeting — Campaign Over", desc: "Digonto Zatra — Buried budget & ad targeting creative", path: "Social media Poster /Digonto Zatra Posters/854742395_122113983003487961_6392831285930490361_n.jpg", badge: "Digonto Zatra", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A close-up, high-detail product photograph 202606232134", desc: "Cancer Guard Work — A close-up, high-detail product photograph 202606232134", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_close-up,_high-detail_product_photograph_202606232134.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A cropped rear-angle detail photograph 202606190222", desc: "Cancer Guard Work — A cropped rear-angle detail photograph 202606190222", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_cropped_rear-angle_detail_photograph_202606190222.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full-length classic catalogue shot 202606190215", desc: "Cancer Guard Work — A full-length classic catalogue shot 202606190215", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_classic_catalogue_shot_202606190215.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full-length commercial product photograph 202606190211", desc: "Cancer Guard Work — A full-length commercial product photograph 202606190211", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_commercial_product_photograph_202606190211.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full-length fashion catalogue photograph 202606190210", desc: "Cancer Guard Work — A full-length fashion catalogue photograph 202606190210", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_fashion_catalogue_photograph_202606190210.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A low-angle, close-up product photograph 202606190215", desc: "Cancer Guard Work — A low-angle, close-up product photograph 202606190215", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_low-angle,_close-up_product_photograph_202606190215.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A three-quarter length fashion photograph 202606190214", desc: "Cancer Guard Work — A three-quarter length fashion photograph 202606190214", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_three-quarter_length_fashion_photograph_202606190214.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A three-quarter length fashion photograph 202606260012", desc: "Cancer Guard Work — A three-quarter length fashion photograph 202606260012", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_three-quarter_length_fashion_photograph_202606260012.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "Green scrub pants waistband detail 202606190221", desc: "Cancer Guard Work — Green scrub pants waistband detail 202606190221", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/Green_scrub_pants_waistband_detail_202606190221.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "ei pant er pichone dui 202606260008", desc: "Cancer Guard Work — ei pant er pichone dui 202606260008", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/ei_pant_er_pichone_dui_202606260008.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "ekhn ei brand batch er 202606232104", desc: "Cancer Guard Work — ekhn ei brand batch er 202606232104", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/ekhn_ei_brand_batch_er_202606232104.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "etar pant e aro close 202606190217", desc: "Cancer Guard Work — etar pant e aro close 202606190217", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/etar_pant_e_aro_close_202606190217.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "remove the logo 2K 202606190213", desc: "Cancer Guard Work — remove the logo 2K 202606190213", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/remove_the_logo_2K_202606190213.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "Logo Copper", desc: "Cancer Guard Work — Logo Copper", path: "Clients WOrk/Cancer Guard Work/Logo Copper.png", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "Logo Silver", desc: "Cancer Guard Work — Logo Silver", path: "Clients WOrk/Cancer Guard Work/Logo Silver.png", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A dynamic full-length shot taken 202606190109", desc: "Cancer Guard Work — A dynamic full-length shot taken 202606190109", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_dynamic_full-length_shot_taken_202606190109.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full-length catalogue photograph capturing 202606190122", desc: "Cancer Guard Work — A full-length catalogue photograph capturing 202606190122", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_full-length_catalogue_photograph_capturing_202606190122.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full-length studio product photograph 202606190102", desc: "Cancer Guard Work — A full-length studio product photograph 202606190102", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_full-length_studio_product_photograph_202606190102.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A high-definition close-up product photography 202606270252", desc: "Cancer Guard Work — A high-definition close-up product photography 202606270252", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_high-definition_close-up_product_photography_202606270252.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A low-angle, full-length product photograph 202606190123", desc: "Cancer Guard Work — A low-angle, full-length product photograph 202606190123", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_low-angle,_full-length_product_photograph_202606190123.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A medium-full studio photograph capturing 202606190128", desc: "Cancer Guard Work — A medium-full studio photograph capturing 202606190128", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_medium-full_studio_photograph_capturing_202606190128.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A medium-shot product photograph capturing 202606190111", desc: "Cancer Guard Work — A medium-shot product photograph capturing 202606190111", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_medium-shot_product_photograph_capturing_202606190111.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A medium-shot product photograph capturing 202606190112", desc: "Cancer Guard Work — A medium-shot product photograph capturing 202606190112", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_medium-shot_product_photograph_capturing_202606190112.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A realistic product mockup photo 202606270027", desc: "Cancer Guard Work — A realistic product mockup photo 202606270027", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_realistic_product_mockup_photo_202606270027.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A realistic product mockup photo 202606270225", desc: "Cancer Guard Work — A realistic product mockup photo 202606270225", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_realistic_product_mockup_photo_202606270225.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A three-quarter length fashion photograph 202606190105", desc: "Cancer Guard Work — A three-quarter length fashion photograph 202606190105", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_three-quarter_length_fashion_photograph_202606190105.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A three-quarter length studio photograph 202606190119", desc: "Cancer Guard Work — A three-quarter length studio photograph 202606190119", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_three-quarter_length_studio_photograph_202606190119.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "Modify the provided first reference 202606270138", desc: "Cancer Guard Work — Modify the provided first reference 202606270138", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/Modify_the_provided_first_reference_202606270138.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "Scrub pants waistband fly constr… 202606190131", desc: "Cancer Guard Work — Scrub pants waistband fly constr… 202606190131", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/Scrub_pants_waistband_fly_constr…_202606190131.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "change the 1st image pant 202606270254", desc: "Cancer Guard Work — change the 1st image pant 202606270254", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/change_the_1st_image_pant_202606270254.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "change the 1st image pant 202606270256", desc: "Cancer Guard Work — change the 1st image pant 202606270256", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/change_the_1st_image_pant_202606270256.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "ei pant tar color ta 202606190123", desc: "Cancer Guard Work — ei pant tar color ta 202606190123", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190123.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "ei pant tar color ta 202606190125 (1)", desc: "Cancer Guard Work — ei pant tar color ta 202606190125 (1)", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190125 (1).jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "ei pant tar color ta 202606190126", desc: "Cancer Guard Work — ei pant tar color ta 202606190126", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190126.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "ei pant tar color ta 202606190129", desc: "Cancer Guard Work — ei pant tar color ta 202606190129", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190129.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "ei pant tar color ta 202606190140", desc: "Cancer Guard Work — ei pant tar color ta 202606190140", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190140.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "ekhn 1st imag er angle 202607011510", desc: "Cancer Guard Work — ekhn 1st imag er angle 202607011510", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ekhn_1st_imag_er_angle_202607011510.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "remove the logo , and 202606190100", desc: "Cancer Guard Work — remove the logo , and 202606190100", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/remove_the_logo_,_and_202606190100.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "remove the logo 2K 202606190104", desc: "Cancer Guard Work — remove the logo 2K 202606190104", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/remove_the_logo_2K_202606190104.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: ".1", desc: "Cancer Guard Work — .1", path: "Clients WOrk/Cancer Guard Work/Product 1/.1.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "1st image logo place 2K 202607020029", desc: "Cancer Guard Work — 1st image logo place 2K 202607020029", path: "Clients WOrk/Cancer Guard Work/Product 1/1st_image_logo_place_2K_202607020029.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "1st image logo same position 202607011540", desc: "Cancer Guard Work — 1st image logo same position 202607011540", path: "Clients WOrk/Cancer Guard Work/Product 1/1st_image_logo_same_position_202607011540.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "2.", desc: "Cancer Guard Work — 2.", path: "Clients WOrk/Cancer Guard Work/Product 1/2..jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "3", desc: "Cancer Guard Work — 3", path: "Clients WOrk/Cancer Guard Work/Product 1/3.jpg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "4", desc: "Cancer Guard Work — 4", path: "Clients WOrk/Cancer Guard Work/Product 1/4.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "5", desc: "Cancer Guard Work — 5", path: "Clients WOrk/Cancer Guard Work/Product 1/5.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "6", desc: "Cancer Guard Work — 6", path: "Clients WOrk/Cancer Guard Work/Product 1/6.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "7", desc: "Cancer Guard Work — 7", path: "Clients WOrk/Cancer Guard Work/Product 1/7.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "8", desc: "Cancer Guard Work — 8", path: "Clients WOrk/Cancer Guard Work/Product 1/8.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "Black medical scrub pants studio 202607011646", desc: "Cancer Guard Work — Black medical scrub pants studio 202607011646", path: "Clients WOrk/Cancer Guard Work/Product 1/Black_medical_scrub_pants_studio_202607011646.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "eikhane pichone je cancer gurad 202606260024", desc: "Cancer Guard Work — eikhane pichone je cancer gurad 202606260024", path: "Clients WOrk/Cancer Guard Work/Product 1/eikhane_pichone_je_cancer_gurad_202606260024.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "1", desc: "Cancer Guard Work — 1", path: "Clients WOrk/Cancer Guard Work/Product 2/1.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "10", desc: "Cancer Guard Work — 10", path: "Clients WOrk/Cancer Guard Work/Product 2/10.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "2", desc: "Cancer Guard Work — 2", path: "Clients WOrk/Cancer Guard Work/Product 2/2.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "3", desc: "Cancer Guard Work — 3", path: "Clients WOrk/Cancer Guard Work/Product 2/3.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "4", desc: "Cancer Guard Work — 4", path: "Clients WOrk/Cancer Guard Work/Product 2/4.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "5", desc: "Cancer Guard Work — 5", path: "Clients WOrk/Cancer Guard Work/Product 2/5.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "6", desc: "Cancer Guard Work — 6", path: "Clients WOrk/Cancer Guard Work/Product 2/6.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "7.0", desc: "Cancer Guard Work — 7.0", path: "Clients WOrk/Cancer Guard Work/Product 2/7.0.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "7", desc: "Cancer Guard Work — 7", path: "Clients WOrk/Cancer Guard Work/Product 2/7.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "7", desc: "Cancer Guard Work — 7", path: "Clients WOrk/Cancer Guard Work/Product 2/7.png", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "8", desc: "Cancer Guard Work — 8", path: "Clients WOrk/Cancer Guard Work/Product 2/8.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "9", desc: "Cancer Guard Work — 9", path: "Clients WOrk/Cancer Guard Work/Product 2/9.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "Logo copper color convert 202606232305", desc: "Cancer Guard Work — Logo copper color convert 202606232305", path: "Clients WOrk/Cancer Guard Work/Product 2/Logo_copper_color_convert_202606232305.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "1", desc: "Cancer Guard Work — 1", path: "Clients WOrk/Cancer Guard Work/Product 3/1.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "10", desc: "Cancer Guard Work — 10", path: "Clients WOrk/Cancer Guard Work/Product 3/10.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "2", desc: "Cancer Guard Work — 2", path: "Clients WOrk/Cancer Guard Work/Product 3/2.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "3", desc: "Cancer Guard Work — 3", path: "Clients WOrk/Cancer Guard Work/Product 3/3.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "4", desc: "Cancer Guard Work — 4", path: "Clients WOrk/Cancer Guard Work/Product 3/4.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "5", desc: "Cancer Guard Work — 5", path: "Clients WOrk/Cancer Guard Work/Product 3/5.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "6", desc: "Cancer Guard Work — 6", path: "Clients WOrk/Cancer Guard Work/Product 3/6.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "7", desc: "Cancer Guard Work — 7", path: "Clients WOrk/Cancer Guard Work/Product 3/7.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "8", desc: "Cancer Guard Work — 8", path: "Clients WOrk/Cancer Guard Work/Product 3/8.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "9", desc: "Cancer Guard Work — 9", path: "Clients WOrk/Cancer Guard Work/Product 3/9.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "eikhane pichone je cancer gurad 202606260042", desc: "Cancer Guard Work — eikhane pichone je cancer gurad 202606260042", path: "Clients WOrk/Cancer Guard Work/Product 3/eikhane_pichone_je_cancer_gurad_202606260042.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A close-up, cropped shot of 202606190039", desc: "Cancer Guard Work — A close-up, cropped shot of 202606190039", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_close-up,_cropped_shot_of_202606190039.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full-length classic fashion photograph 202606190049", desc: "Cancer Guard Work — A full-length classic fashion photograph 202606190049", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_classic_fashion_photograph_202606190049.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full-length fashion photograph capturing 202606190030", desc: "Cancer Guard Work — A full-length fashion photograph capturing 202606190030", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_fashion_photograph_capturing_202606190030.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full-length photograph taken from 202606190040", desc: "Cancer Guard Work — A full-length photograph taken from 202606190040", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_photograph_taken_from_202606190040.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A medium-full shot capturing the 202606190042", desc: "Cancer Guard Work — A medium-full shot capturing the 202606190042", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_medium-full_shot_capturing_the_202606190042.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A medium-full shot taken from 202606190032", desc: "Cancer Guard Work — A medium-full shot taken from 202606190032", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_medium-full_shot_taken_from_202606190032.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "Untitled design (9)", desc: "Cancer Guard Work — Untitled design (9)", path: "Clients WOrk/Cancer Guard Work/Untitled design (9).png", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A close-up macro detail shot 202606190155", desc: "Cancer Guard Work — A close-up macro detail shot 202606190155", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_close-up_macro_detail_shot_202606190155.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A close-up rear-angle photograph focusing 202606190203", desc: "Cancer Guard Work — A close-up rear-angle photograph focusing 202606190203", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_close-up_rear-angle_photograph_focusing_202606190203.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full-length classic catalogue shot 202606190205", desc: "Cancer Guard Work — A full-length classic catalogue shot 202606190205", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_classic_catalogue_shot_202606190205.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full-length commercial product photograph 202606190153", desc: "Cancer Guard Work — A full-length commercial product photograph 202606190153", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_commercial_product_photograph_202606190153.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full-length fashion catalogue photograph 202606190152", desc: "Cancer Guard Work — A full-length fashion catalogue photograph 202606190152", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_fashion_catalogue_photograph_202606190152.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full-length studio photograph capturing 202606190158", desc: "Cancer Guard Work — A full-length studio photograph capturing 202606190158", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_studio_photograph_capturing_202606190158.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A low-angle, close-up product photograph 202606190156", desc: "Cancer Guard Work — A low-angle, close-up product photograph 202606190156", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_low-angle,_close-up_product_photograph_202606190156.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A medium-close up shot focusing 202606190201", desc: "Cancer Guard Work — A medium-close up shot focusing 202606190201", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_medium-close_up_shot_focusing_202606190201.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "eta full pant ta daw 202606190203", desc: "Cancer Guard Work — eta full pant ta daw 202606190203", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/eta_full_pant_ta_daw_202606190203.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "image.png 202606262352", desc: "Cancer Guard Work — image.png 202606262352", path: "Clients WOrk/Cancer Guard Work/image.png_202606262352.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "court-marriage", sub: "court-marriage", group: "Chattogram Court Marriage Service", title: "Chattogram Court Marriage Service Trusted Benner", desc: "Chattogram Court Marriage Service — Chattogram Court Marriage Service Trusted Benner", path: "Chattogram Court Marriage Service/Chattogram Court Marriage Service Trusted Benner.png", badge: "Client Folder", badgeClass: "badge-neutral" },
+        { cat: "court-marriage", sub: "court-marriage", group: "Chattogram Court Marriage Service", title: "Your paragraph text (1)", desc: "Chattogram Court Marriage Service — Your paragraph text (1)", path: "Chattogram Court Marriage Service/Your paragraph text (1).png", badge: "Client Folder", badgeClass: "badge-neutral" },
+        { cat: "court-marriage", sub: "court-marriage", group: "Chattogram Court Marriage Service", title: "Your paragraph text (2)", desc: "Chattogram Court Marriage Service — Your paragraph text (2)", path: "Chattogram Court Marriage Service/Your paragraph text (2).png", badge: "Client Folder", badgeClass: "badge-neutral" },
+        { cat: "court-marriage", sub: "court-marriage", group: "Chattogram Court Marriage Service", title: "Your paragraph text", desc: "Chattogram Court Marriage Service — Your paragraph text", path: "Chattogram Court Marriage Service/Your paragraph text.png", badge: "Client Folder", badgeClass: "badge-neutral" },
+        { cat: "logos", sub: "logos", group: "Brand Logos", title: "0LD MONEY BANGLADESH", desc: "Brand Logos — 0LD MONEY BANGLADESH", path: "Logo/0LD MONEY BANGLADESH .png", badge: "Identity", badgeClass: "badge-neutral" },
+        { cat: "logos", sub: "logos", group: "Brand Logos", title: "ARAFAT’S DIARY", desc: "Brand Logos — ARAFAT’S DIARY", path: "Logo/ARAFAT’S DIARY.png", badge: "Identity", badgeClass: "badge-neutral" },
+        { cat: "logos", sub: "logos", group: "Brand Logos", title: "Asol Haat Logo", desc: "Brand Logos — Asol Haat Logo", path: "Logo/Asol Haat Logo.png", badge: "Identity", badgeClass: "badge-neutral" },
+        { cat: "logos", sub: "logos", group: "Brand Logos", title: "CHATTOGRAM COURT MARRIAGE SERVICE  LOGO", desc: "Brand Logos — CHATTOGRAM COURT MARRIAGE SERVICE  LOGO", path: "Logo/CHATTOGRAM COURT MARRIAGE SERVICE  LOGO.png", badge: "Identity", badgeClass: "badge-neutral" },
+        { cat: "logos", sub: "logos", group: "Brand Logos", title: "Cancer Guard", desc: "Brand Logos — Cancer Guard", path: "Logo/Cancer Guard.png", badge: "Identity", badgeClass: "badge-neutral" },
+        { cat: "logos", sub: "logos", group: "Brand Logos", title: "Tarakanda Healthcare Rehabilitation Cente", desc: "Brand Logos — Tarakanda Healthcare Rehabilitation Cente", path: "Logo/Tarakanda Healthcare Rehabilitation Cente.png", badge: "Identity", badgeClass: "badge-neutral" },
+        { cat: "logos", sub: "logos", group: "Brand Logos", title: "ফুল বিতান", desc: "Brand Logos — ফুল বিতান", path: "Logo/ফুল বিতান.png", badge: "Identity", badgeClass: "badge-neutral" },
+        { cat: "ads", sub: "ads", group: "Ad Posters", title: "1", desc: "Ad Posters — 1", path: "ads_posters/Go green post/1.png", badge: "Campaigns", badgeClass: "badge-neutral" },
+        { cat: "ads", sub: "ads", group: "Ad Posters", title: "2", desc: "Ad Posters — 2", path: "ads_posters/Go green post/2.png", badge: "Campaigns", badgeClass: "badge-neutral" },
+        { cat: "ads", sub: "ads", group: "Ad Posters", title: "3", desc: "Ad Posters — 3", path: "ads_posters/Go green post/3.png", badge: "Campaigns", badgeClass: "badge-neutral" },
+        { cat: "ads", sub: "ads", group: "Ad Posters", title: "4", desc: "Ad Posters — 4", path: "ads_posters/Go green post/4.png", badge: "Campaigns", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Wrong Direction — Wasted Budget", desc: "Digonto Zatra — Compass ad creative on misdirected budget", path: "Social media Poster /854046548_122114322177487961_264191808773168157_n.jpg", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Bad Targeting — Campaign Over", desc: "Digonto Zatra — Buried budget & ad targeting creative", path: "Social media Poster /854742395_122113983003487961_6392831285930490361_n.jpg", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Poster", desc: "Social Media Posters — Poster", path: "Social media Poster /Collaborators Poster/Poster .png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Poster", desc: "Social Media Posters — Poster", path: "Social media Poster /Collaborators Poster/Poster.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "chatgpt image may 27, 2026, 09 24 59 pm", desc: "Social Media Posters — chatgpt image may 27, 2026, 09 24 59 pm", path: "Social media Poster /Collaborators Poster/chatgpt image may 27, 2026, 09_24_59 pm.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "collaborators popcorn theator poster -", desc: "Social Media Posters — collaborators popcorn theator poster -", path: "Social media Poster /Collaborators Poster/collaborators popcorn theator poster -.jpeg", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "collaborators post", desc: "Social Media Posters — collaborators post", path: "Social media Poster /Collaborators Poster/collaborators post.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "relax post collaborators", desc: "Social Media Posters — relax post collaborators", path: "Social media Poster /Collaborators Poster/relax post collaborators.jpeg", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "EINSTINE Genius Kicks", desc: "Social Media Posters — EINSTINE Genius Kicks", path: "Social media Poster /EINSTINE Genius Kicks.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Gandhi’s Non-Violent Sneaker Slam", desc: "Social Media Posters — Gandhi’s Non-Violent Sneaker Slam", path: "Social media Poster /Gandhi’s Non-Violent Sneaker Slam.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "P9 Plus Max Wireless", desc: "Social Media Posters — P9 Plus Max Wireless", path: "Social media Poster /P9 Plus Max Wireless .png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Quala 5 sec", desc: "Social Media Posters — Quala 5 sec", path: "Social media Poster /Quala 5 sec.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Red Offer att", desc: "Social Media Posters — Red Offer att", path: "Social media Poster /Red Offer att.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Somber Nest Still Life with 61ff7d2d cleaned", desc: "Social Media Posters — Somber Nest Still Life with 61ff7d2d cleaned", path: "Social media Poster /Somber_Nest_Still_Life_with_61ff7d2d_cleaned.jpg", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Your paragraph text (3)", desc: "Social Media Posters — Your paragraph text (3)", path: "Social media Poster /Your paragraph text (3).png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Your paragraph text ,", desc: "Social Media Posters — Your paragraph text ,", path: "Social media Poster /Your paragraph text ,.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Your paragraph text 2", desc: "Social Media Posters — Your paragraph text 2", path: "Social media Poster /Your paragraph text 2.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Your1", desc: "Social Media Posters — Your1", path: "Social media Poster /Your1.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "digonto", sub: "digonto", group: "Digonto Zatra", title: "Quala 5 sec", desc: "Digonto Zatra — Quala 5 sec", path: "Social media Poster /Digonto Zatra Posters/Quala 5 sec.png", badge: "Digonto Zatra", badgeClass: "badge-neutral" },
+        { cat: "digonto", sub: "digonto", group: "Digonto Zatra", title: "Red Offer att", desc: "Digonto Zatra — Red Offer att", path: "Social media Poster /Digonto Zatra Posters/Red Offer att.png", badge: "Digonto Zatra", badgeClass: "badge-neutral" },
+        { cat: "digonto", sub: "digonto", group: "Digonto Zatra", title: "Somber Nest Still Life with 61ff7d2d cleaned", desc: "Digonto Zatra — Somber Nest Still Life with 61ff7d2d cleaned", path: "Social media Poster /Digonto Zatra Posters/Somber_Nest_Still_Life_with_61ff7d2d_cleaned.jpg", badge: "Digonto Zatra", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-apparel", group: "Ai Apprale & fashion", title: "IMG-20251121-WA0016.jpg", desc: "Ai Apprale & fashion — IMG-20251121-WA0016.jpg", path: "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0016.jpg.jpeg", badge: "AI Apparel", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-apparel", group: "Ai Apprale & fashion", title: "IMG-20251121-WA0018.jpg", desc: "Ai Apprale & fashion — IMG-20251121-WA0018.jpg", path: "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0018.jpg.jpeg", badge: "AI Apparel", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-apparel", group: "Ai Apprale & fashion", title: "IMG-20251121-WA0019.jpg", desc: "Ai Apprale & fashion — IMG-20251121-WA0019.jpg", path: "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0019.jpg.jpeg", badge: "AI Apparel", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-apparel", group: "Ai Apprale & fashion", title: "IMG-20251121-WA0021.jpg", desc: "Ai Apprale & fashion — IMG-20251121-WA0021.jpg", path: "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0021.jpg.jpeg", badge: "AI Apparel", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-apparel", group: "Ai Apprale & fashion", title: "IMG-20251121-WA0022.jpg", desc: "Ai Apprale & fashion — IMG-20251121-WA0022.jpg", path: "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0022.jpg.jpeg", badge: "AI Apparel", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-apparel", group: "Ai Apprale & fashion", title: "IMG-20251121-WA0025.jpg", desc: "Ai Apprale & fashion — IMG-20251121-WA0025.jpg", path: "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0025.jpg.jpeg", badge: "AI Apparel", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-lily", group: "Lily Hair care", title: "1", desc: "Lily Hair care — 1", path: "ai_visuals/Lily Hair care/1.png", badge: "Lily Hair Care", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-lily", group: "Lily Hair care", title: "2", desc: "Lily Hair care — 2", path: "ai_visuals/Lily Hair care/2.png", badge: "Lily Hair Care", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-lily", group: "Lily Hair care", title: "3", desc: "Lily Hair care — 3", path: "ai_visuals/Lily Hair care/3.png", badge: "Lily Hair Care", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-lily", group: "Lily Hair care", title: "4", desc: "Lily Hair care — 4", path: "ai_visuals/Lily Hair care/4.png", badge: "Lily Hair Care", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-lily", group: "Lily Hair care", title: "5", desc: "Lily Hair care — 5", path: "ai_visuals/Lily Hair care/5.png", badge: "Lily Hair Care", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-lily", group: "Lily Hair care", title: "6", desc: "Lily Hair care — 6", path: "ai_visuals/Lily Hair care/6.png", badge: "Lily Hair Care", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-lily", group: "Lily Hair care", title: "7", desc: "Lily Hair care — 7", path: "ai_visuals/Lily Hair care/7.png", badge: "Lily Hair Care", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-lily", group: "Lily Hair care", title: "8", desc: "Lily Hair care — 8", path: "ai_visuals/Lily Hair care/8.png", badge: "Lily Hair Care", badgeClass: "badge-neutral" },
+        { cat: "cars", sub: "cars", group: "Cars Posters", title: "Cars", desc: "Cars Posters — Cars", path: "Cars Poster Design /Cars.png", badge: "Spec Work", badgeClass: "badge-neutral" },
+        { cat: "cars", sub: "cars", group: "Cars Posters", title: "Cars2", desc: "Cars Posters — Cars2", path: "Cars Poster Design /Cars2.png", badge: "Spec Work", badgeClass: "badge-neutral" },
+        { cat: "cars", sub: "cars", group: "Cars Posters", title: "Cars4", desc: "Cars Posters — Cars4", path: "Cars Poster Design /Cars4.png", badge: "Spec Work", badgeClass: "badge-neutral" },
+        { cat: "cars", sub: "cars", group: "Cars Posters", title: "Cars5", desc: "Cars Posters — Cars5", path: "Cars Poster Design /Cars5.png", badge: "Spec Work", badgeClass: "badge-neutral" },
+        { cat: "cars", sub: "cars", group: "Cars Posters", title: "Vehicles  creative design car", desc: "Cars Posters — Vehicles  creative design car", path: "Cars Poster Design /Vehicles  creative design car.png", badge: "Spec Work", badgeClass: "badge-neutral" },
+        { cat: "cars", sub: "cars", group: "Cars Posters", title: "cars3", desc: "Cars Posters — cars3", path: "Cars Poster Design /cars3.png", badge: "Spec Work", badgeClass: "badge-neutral" }
+      ];
+
+      const VIDEOS = [
+        { title: "Red panjabi ugc", desc: "Video preview — Red panjabi ugc", path: "Videos/Red panjabi ugc.mp4", poster: "Videos/thumbs/Red_panjabi_ugc_thumb.jpg" },
+        { title: "digonto zatra meta ads polished", desc: "Video preview — digonto zatra meta ads polished", path: "Videos/digonto_zatra_meta_ads_polished.mp4", poster: "Videos/thumbs/digonto_zatra_meta_ads_polished_thumb.jpg" },
+        { title: "new year awareness captioned", desc: "Video preview — new year awareness captioned", path: "Videos/new_year_awareness_captioned.mp4", poster: "Videos/thumbs/new_year_awareness_captioned_thumb.jpg" }
+      ];
+
+      // State
+      let activeCategory = "all";
+      let activeSubfilter = "all";
+      let lbItems = [];
+      let lbIndex = 0;
+      let touchStartX = null;
+
+      // DOM refs
+      const filterBar = document.getElementById("filterBar");
+      const subfilterBar = document.getElementById("subfilterBar");
+      const contextBanner = document.getElementById("contextBanner");
+      const galleryCount = document.getElementById("galleryCount");
+      const galleryGrid = document.getElementById("galleryGrid");
+      const digontoGrid = document.getElementById("digontoGrid");
+      const videosGrid = document.getElementById("videosGrid");
+      const heroPortraitBtn = document.getElementById("heroPortraitBtn");
+
+      const lightbox = document.getElementById("lightbox");
+      const lbStage = document.getElementById("lbStage");
+      const lbImg = document.getElementById("lbImg");
+      const lbCounter = document.getElementById("lbCounter");
+      const lbOpenFull = document.getElementById("lbOpenFull");
+      const lbBadge = document.getElementById("lbBadge");
+      const lbTitle = document.getElementById("lbTitle");
+      const lbDesc = document.getElementById("lbDesc");
+      const lbClose = document.getElementById("lbClose");
+      const lbPrev = document.getElementById("lbPrev");
+      const lbNext = document.getElementById("lbNext");
+
+      function getCategoryCount(catId) {
+        if (catId === "all") return GALLERY_ITEMS.length;
+        return GALLERY_ITEMS.filter((item) => item.cat === catId).length;
+      }
+
+      function getSubfilterCount(subId) {
+        const clientItems = GALLERY_ITEMS.filter((item) => item.cat === "clients");
+        if (subId === "all") return clientItems.length;
+        return clientItems.filter((item) => item.sub === subId).length;
+      }
+
+      function getFilteredItems() {
+        if (activeCategory === "all") return GALLERY_ITEMS;
+        if (activeCategory === "clients" && activeSubfilter !== "all") {
+          return GALLERY_ITEMS.filter((item) => item.cat === "clients" && item.sub === activeSubfilter);
+        }
+        return GALLERY_ITEMS.filter((item) => item.cat === activeCategory);
+      }
+
+      function createCardElement(item, index, listRef) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gallery-card";
+        btn.setAttribute("aria-label", `Inspect ${item.title}`);
+
+        const media = document.createElement("div");
+        media.className = "card-media";
+        if (item.lightMat) media.classList.add("light-mat");
+        if (item.portraitTop) media.classList.add("portrait-top");
+        if (item.bannerFit) media.classList.add("banner-fit");
+
+        const img = document.createElement("img");
+        img.src = encodeAssetPath(item.path);
+        img.alt = item.title;
+        img.loading = "lazy";
+        img.decoding = "async";
+
+        const hint = document.createElement("span");
+        hint.className = "card-zoom-hint";
+        hint.textContent = "Inspect +";
+
+        media.appendChild(img);
+        media.appendChild(hint);
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+
+        const badge = document.createElement("span");
+        badge.className = `badge ${item.badgeClass || "badge-neutral"}`;
+        badge.textContent = item.badge || item.group;
+
+        const grp = document.createElement("span");
+        grp.className = "card-group";
+        grp.textContent = item.group;
+
+        top.appendChild(badge);
+        if (item.badge !== item.group) {
+          top.appendChild(grp);
+        }
+
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.textContent = item.title;
+
+        const desc = document.createElement("div");
+        desc.className = "card-desc";
+        desc.textContent = item.desc;
+
+        body.appendChild(top);
+        body.appendChild(title);
+        body.appendChild(desc);
+
+        btn.appendChild(media);
+        btn.appendChild(body);
+        btn.addEventListener("click", () => openLightbox(listRef, index));
+        return btn;
+      }
+
+      
+      
+      const FOLDER_TREE = [
+        {
+          id: "clients",
+          title: "Client Work",
+          desc: "Tap to enter client folders, apparel sets, and campaign deliverables.",
+          badge: "Client Vault",
+          cover: "assets/portfolio_assets/ai_visuals/Ai%20Apprale%20%26%20fashion%20/IMG-20251121-WA0016.jpg.jpeg",
+          children: [
+            {
+              id: "cg-marks",
+              title: "Cancer Guard · Brand Marks",
+              desc: "Shield emblems, metallic locks, and horizontal identity marks.",
+              cover: "Clients WOrk/Cancer Guard Work/Logo Copper.png",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-marks"
+            },
+            {
+              id: "cg-p1",
+              title: "CG · Black Scrubs (Prod 1)",
+              desc: "Multi-angle studio and action shots for women's black scrub pants.",
+              cover: "Clients WOrk/Cancer Guard Work/Product 1/1st_image_logo_same_position_202607011540.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-p1"
+            },
+            {
+              id: "cg-p2",
+              title: "CG · Work Denim (Prod 2)",
+              desc: "Reinforced denim workwear angles and leather patch close-ups.",
+              cover: "Clients WOrk/Cancer Guard Work/Product 2/1.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-p2"
+            },
+            {
+              id: "cg-p3",
+              title: "CG · Navy Scrubs (Prod 3)",
+              desc: "Navy cargo scrub lookbook, mobility poses, and pocket details.",
+              cover: "Clients WOrk/Cancer Guard Work/Product 3/1.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-p3"
+            },
+            {
+              id: "cg-bootcut",
+              title: "CG · Bootcut Scrub",
+              desc: "Commercial front, walking profile, macro zip, and flat-lay.",
+              cover: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_commercial_product_photograph_202606190153.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-bootcut"
+            },
+            {
+              id: "cg-office",
+              title: "CG · Officewear",
+              desc: "Straight-leg officewear lookbook and tailored fit studies.",
+              cover: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_classic_fashion_photograph_202606190049.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-office"
+            },
+            {
+              id: "cg-elastic",
+              title: "CG · Cargo Scrub (Women)",
+              desc: "Forest green cargo scrubs with pocket and copper badge details.",
+              cover: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_classic_catalogue_shot_202606190215.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-elastic"
+            },
+            {
+              id: "cg-eds",
+              title: "CG · EDS Zip Fly (Men)",
+              desc: "Navy, teal, ceil blue colorways, and HD badge macro.",
+              cover: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190123.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-eds"
+            },
+            {
+              id: "court-marriage",
+              title: "Chattogram Court Marriage Service",
+              desc: "Cover banner and campaign creatives for legal trust & reach.",
+              cover: "Clients WOrk/Client of court marriage/Chattogram Court Marriage Service Trusted Benner.png",
+              filter: (item) => item.cat === "clients" && item.sub === "court-marriage"
+            }
+          ]
+        },
+        {
+          id: "logos",
+          title: "Brand Logos",
+          desc: "Identity marks and wordmarks across healthcare, retail, and creators.",
+          badge: "Identity",
+          cover: "Logo/Cancer Guard.png",
+          filter: (item) => item.cat === "logos"
+        },
+        {
+          id: "ads",
+          title: "Ad Posters",
+          desc: "Destination tour posters and conversion-focused ad creatives.",
+          badge: "Campaigns",
+          cover: "ads_posters/Go green post/2.png",
+          filter: (item) => item.cat === "ads"
+        },
+        {
+          id: "social",
+          title: "Social Media Posters",
+          desc: "Collaborators agency posts, sneaker concepts, and seasonal promos.",
+          badge: "Social",
+          cover: "Social media Poster /Collaborators Poster/collaborators popcorn theator poster -.jpeg",
+          filter: (item) => item.cat === "social"
+        },
+        {
+          id: "ai",
+          title: "AI Visuals",
+          desc: "Separated into Lily Hair Care, AI Apparel, and your AI Image Gen folder.",
+          badge: "Generative",
+          cover: "ai_visuals/2.png",
+          children: [
+            {
+              id: "ai-lily",
+              title: "Lily Hair Care (Products)",
+              desc: "AI-staged lifestyle scenes and flat-lays for Lily Almond & Honey.",
+              cover: "assets/portfolio_assets/ai_visuals/Lily%20Hair%20care/1.png",
+              filter: (item) => item.cat === "ai" && item.sub === "ai-lily"
+            },
+            {
+              id: "ai-apparel",
+              title: "AI Apparel & Fashion",
+              desc: "Embroidered suits, shalwar kameez, gowns, and bridal lookbooks.",
+              cover: "assets/portfolio_assets/ai_visuals/Ai%20Apprale%20%26%20fashion%20/IMG-20251121-WA0016.jpg.jpeg",
+              filter: (item) => item.cat === "ai" && item.sub === "ai-apparel"
+            },
+            {
+              id: "ai-gen",
+              title: "AI Image Gen",
+              desc: "Folder: AI Image Gen",
+              cover: "ai_visuals/1.png",
+              filter: (item) => item.cat === "ai-gen"
+            }
+          ]
+        },
+        {
+          id: "cars",
+          title: "Cars Posters",
+          desc: "Automotive concept studies and editorial typography posters.",
+          badge: "Spec Work",
+          cover: "Cars Poster Design /Cars.png",
+          filter: (item) => item.cat === "cars"
+        }
+      ];
+
+      const explorerBackBtn = document.getElementById("explorerBackBtn");
+      const breadcrumbTrail = document.getElementById("breadcrumbTrail");
+      const explorerSearch = document.getElementById("explorerSearch");
+      const explorerStage = document.getElementById("explorerStage");
+      let navStack = []; // [] = Root, [folder], [folder, subfolder]
+
+      function countNodeItems(node) {
+        if (typeof node.filter === "function") {
+          return GALLERY_ITEMS.filter(node.filter).length;
+        }
+        if (Array.isArray(node.children)) {
+          return node.children.reduce((acc, ch) => acc + countNodeItems(ch), 0);
+        }
+        return 0;
+      }
+
+      function resolveNodeCover(node) {
+        if (node.cover) return encodeAssetPath(node.cover);
+        if (typeof node.filter === "function") {
+          const first = GALLERY_ITEMS.find(node.filter);
+          if (first) return encodeAssetPath(first.path);
+        }
+        if (Array.isArray(node.children)) {
+          for (const ch of node.children) {
+            const c = resolveNodeCover(ch);
+            if (c) return c;
+          }
+        }
+        return "";
+      }
+
+      function createFolderTile(node, onOpen) {
+        const total = countNodeItems(node);
+        const coverSrc = resolveNodeCover(node);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "folder-tile";
+        btn.innerHTML = `
+          <div class="folder-thumb-wrap">
+            ${coverSrc ? `<img src="${coverSrc}" alt="${node.title} preview" loading="lazy" decoding="async" />` : ""}
+            <span class="folder-thumb-badge">${node.badge || "Folder"}</span>
+            <span class="folder-thumb-count">${total} ${total === 1 ? "item" : "items"}</span>
+          </div>
+          <div class="folder-tile-body">
+            <div>
+              <h3>${node.title}</h3>
+              <p style="margin-top: 6px;">${node.desc}</p>
+            </div>
+            <div class="folder-tile-footer">
+              <span>${node.children ? "Open Subfolders" : "Open Folder"}</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        `;
+        btn.addEventListener("click", () => onOpen(node));
+        return btn;
+      }
+
+      function renderBreadcrumb() {
+        if (!breadcrumbTrail) return;
+        breadcrumbTrail.innerHTML = "";
+
+        const rootBtn = document.createElement("button");
+        rootBtn.type = "button";
+        rootBtn.className = "crumb-btn" + (navStack.length === 0 ? " is-current" : "");
+        rootBtn.textContent = "All Folders";
+        rootBtn.addEventListener("click", () => {
+          navStack = [];
+          renderExplorer();
+        });
+        breadcrumbTrail.appendChild(rootBtn);
+
+        navStack.forEach((node, idx) => {
+          const sep = document.createElement("span");
+          sep.className = "crumb-sep";
+          sep.textContent = "/";
+          breadcrumbTrail.appendChild(sep);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "crumb-btn" + (idx === navStack.length - 1 ? " is-current" : "");
+          btn.textContent = node.title;
+          btn.addEventListener("click", () => {
+            navStack = navStack.slice(0, idx + 1);
+            renderExplorer();
+          });
+          breadcrumbTrail.appendChild(btn);
+        });
+
+        if (explorerBackBtn) {
+          explorerBackBtn.disabled = navStack.length === 0;
+        }
+      }
+
+      function renderExplorer() {
+        if (!explorerStage) return;
+        renderBreadcrumb();
+
+        const query = (explorerSearch ? explorerSearch.value : "").trim().toLowerCase();
+        explorerStage.innerHTML = "";
+
+        if (query) {
+          const matches = GALLERY_ITEMS.filter((item) =>
+            (item.title && item.title.toLowerCase().includes(query)) ||
+            (item.group && item.group.toLowerCase().includes(query)) ||
+            (item.desc && item.desc.toLowerCase().includes(query))
+          );
+          if (!matches.length) {
+            explorerStage.innerHTML = `<div class="explorer-empty">No matching creatives found for "<strong>${query}</strong>".</div>`;
+            return;
+          }
+          const grid = document.createElement("div");
+          grid.className = "explorer-files-grid";
+          matches.forEach((item, idx) => grid.appendChild(createCardElement(item, idx, matches)));
+          explorerStage.appendChild(grid);
+          return;
+        }
+
+        const currentNode = navStack[navStack.length - 1];
+
+        if (!currentNode) {
+          const grid = document.createElement("div");
+          grid.className = "folder-cards-grid";
+          FOLDER_TREE.forEach((node) => {
+            grid.appendChild(createFolderTile(node, (opened) => {
+              navStack = [opened];
+              renderExplorer();
+              document.getElementById("folderExplorer").scrollIntoView({ behavior: "smooth", block: "start" });
+            }));
+          });
+          explorerStage.appendChild(grid);
+          return;
+        }
+
+        if (Array.isArray(currentNode.children)) {
+          const grid = document.createElement("div");
+          grid.className = "folder-cards-grid";
+          currentNode.children.forEach((child) => {
+            grid.appendChild(createFolderTile(child, (openedChild) => {
+              navStack = [...navStack, openedChild];
+              renderExplorer();
+              document.getElementById("folderExplorer").scrollIntoView({ behavior: "smooth", block: "start" });
+            }));
+          });
+          explorerStage.appendChild(grid);
+          return;
+        }
+
+        const items = typeof currentNode.filter === "function" ? GALLERY_ITEMS.filter(currentNode.filter) : [];
+        const grid = document.createElement("div");
+        grid.className = "explorer-files-grid";
+        items.forEach((item, idx) => grid.appendChild(createCardElement(item, idx, items)));
+        explorerStage.appendChild(grid);
+      }
+
+      if (explorerBackBtn) {
+        explorerBackBtn.addEventListener("click", () => {
+          if (navStack.length > 0) {
+            navStack.pop();
+            renderExplorer();
+          }
+        });
+      }
+      if (explorerSearch) {
+        explorerSearch.addEventListener("input", renderExplorer);
+      }
+
+
+      function renderDigontoSection() {
+        const digontoItems = GALLERY_ITEMS.filter((item) => item.cat === "digonto");
+        digontoGrid.innerHTML = "";
+        const frag = document.createDocumentFragment();
+        digontoItems.forEach((item, idx) => {
+          frag.appendChild(createCardElement(item, idx, digontoItems));
+        });
+        digontoGrid.appendChild(frag);
+      }
+
+      function renderVideos() {
+        videosGrid.innerHTML = "";
+        const allVideoEls = [];
+        VIDEOS.forEach((vid) => {
+          const encodedVideo = encodeAssetPath(vid.path);
+          const encodedPoster = encodeAssetPath(vid.poster);
+
+          const card = document.createElement("article");
+          card.className = "video-card";
+
+          const stage = document.createElement("div");
+          stage.className = vid.vertical ? "video-stage vertical" : "video-stage";
+
+          const videoEl = document.createElement("video");
+          videoEl.controls = true;
+          videoEl.playsInline = true;
+          videoEl.preload = "none";
+          videoEl.poster = encodedPoster;
+          videoEl.setAttribute("aria-label", vid.title);
+
+          const sourceEl = document.createElement("source");
+          sourceEl.src = encodedVideo;
+          sourceEl.type = "video/mp4";
+          videoEl.appendChild(sourceEl);
+
+          videoEl.addEventListener("play", () => {
+            allVideoEls.forEach((other) => {
+              if (other !== videoEl && !other.paused) other.pause();
+            });
+          });
+          allVideoEls.push(videoEl);
+
+          stage.appendChild(videoEl);
+
+          const body = document.createElement("div");
+          body.className = "video-body";
+
+          const metaRow = document.createElement("div");
+          metaRow.className = "video-meta-row";
+
+          const badge = document.createElement("span");
+          badge.className = `badge ${vid.badgeClass}`;
+          badge.textContent = vid.badge;
+
+          const specs = document.createElement("span");
+          specs.className = "video-specs";
+          specs.textContent = `${vid.ratio} · ${vid.duration}`;
+
+          metaRow.appendChild(badge);
+          metaRow.appendChild(specs);
+
+          const h3 = document.createElement("h3");
+          h3.textContent = vid.title;
+
+          const p = document.createElement("p");
+          p.textContent = vid.desc;
+
+          const links = document.createElement("div");
+          links.className = "video-links";
+
+          const openLink = document.createElement("a");
+          openLink.className = "video-link";
+          openLink.href = encodedVideo;
+          openLink.target = "_blank";
+          openLink.rel = "noopener noreferrer";
+          openLink.innerHTML = "Open MP4 in New Tab &#8599;";
+
+          const dlLink = document.createElement("a");
+          dlLink.className = "video-link";
+          dlLink.href = encodedVideo;
+          dlLink.setAttribute("download", "");
+          dlLink.textContent = "Download";
+
+          links.appendChild(openLink);
+          links.appendChild(dlLink);
+
+          body.appendChild(metaRow);
+          body.appendChild(h3);
+          body.appendChild(p);
+          body.appendChild(links);
+
+          card.appendChild(stage);
+          card.appendChild(body);
+          videosGrid.appendChild(card);
+        });
+      }
+
+      // Lightbox logic
+      function renderLightboxSlide() {
+        const item = lbItems[lbIndex];
+        if (!item) return;
+        const url = encodeAssetPath(item.path);
+        lbImg.src = url;
+        lbImg.alt = item.title;
+        lbStage.classList.toggle("light-mat", Boolean(item.lightMat));
+        lbCounter.textContent = `${lbIndex + 1} / ${lbItems.length}`;
+        lbOpenFull.href = url;
+        lbBadge.className = `badge ${item.badgeClass || "badge-neutral"}`;
+        lbBadge.textContent = item.badge || item.group;
+        lbTitle.textContent = item.title;
+        lbDesc.textContent = item.desc;
+        lbPrev.style.display = lbItems.length > 1 ? "inline-flex" : "none";
+        lbNext.style.display = lbItems.length > 1 ? "inline-flex" : "none";
+      }
+
+      function openLightbox(items, index) {
+        if (!items || !items.length) return;
+        lbItems = items;
+        lbIndex = index;
+        renderLightboxSlide();
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        lbImg.src = "";
+      }
+
+      function stepLightbox(delta) {
+        if (lbItems.length <= 1) return;
+        lbIndex = (lbIndex + delta + lbItems.length) % lbItems.length;
+        renderLightboxSlide();
+      }
+
+      lbClose.addEventListener("click", closeLightbox);
+      lbPrev.addEventListener("click", () => stepLightbox(-1));
+      lbNext.addEventListener("click", () => stepLightbox(1));
+
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!lightbox.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowLeft") stepLightbox(-1);
+        else if (e.key === "ArrowRight") stepLightbox(1);
+      });
+
+      lbStage.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+
+      lbStage.addEventListener("touchend", (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 48) stepLightbox(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      // Hero portrait click opens portraits set
+      heroPortraitBtn.addEventListener("click", () => {
+        const single = [{ cat: "hero", group: "Profile", title: "Rooftop Portrait", desc: "Shahriar Hamim", path: "1 MY Picture /Screenshot 2025-11-19 182741.png", badge: "Portrait", badgeClass: "badge-neutral", portraitTop: true }];
+        openLightbox(single, 0);
+      });
+
+// Initial render
+      renderExplorer();
+      renderDigontoSection();
+      renderVideos();
+    })();
+  </script>
+
+  <script id="hamim-theme-js">
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeToggle");
+      const saved = localStorage.getItem("hamim_theme") || "dark";
+      root.setAttribute("data-theme", saved);
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          localStorage.setItem("hamim_theme", next);
+        });
+      }
+    })();
+  </script>
+
+  <script id="hamim-medium-cursor-js">
+    (function () {
+      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+      const dot = document.getElementById("hamimCursorDot");
+      const ring = document.getElementById("hamimCursorRing");
+      if (!dot || !ring) return;
+
+      let mx = -100, my = -100, rx = -100, ry = -100, active = false;
+      window.addEventListener("mousemove", (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        dot.style.left = mx + "px";
+        dot.style.top = my + "px";
+        if (!active) {
+          rx = mx; ry = my; active = true;
+          dot.style.opacity = "1";
+          ring.style.opacity = "1";
+        }
+      });
+      window.addEventListener("mouseleave", () => {
+        active = false;
+        dot.style.opacity = "0";
+        ring.style.opacity = "0";
+      });
+      (function tick() {
+        rx += (mx - rx) * 0.22;
+        ry += (my - ry) * 0.22;
+        ring.style.left = rx + "px";
+        ring.style.top = ry + "px";
+        requestAnimationFrame(tick);
+      })();
+
+      const hoverSelector = "a, button, .gallery-card, .hero-portrait-btn, .filter-btn, .glass-social-btn";
+      document.addEventListener("mouseover", (e) => {
+        if (e.target.closest(hoverSelector)) ring.classList.add("is-hover");
+      });
+      document.addEventListener("mouseout", (e) => {
+        if (e.target.closest(hoverSelector)) ring.classList.remove("is-hover");
+      });
+    })();
   </script>
 </body>
 </html>
