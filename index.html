@@ -1238,7 +1238,7 @@
           </div>
           <div class="hero-portrait-caption">
             <strong>Shahriar Hamim</strong>
-            <span>Chattogram, Bangladesh &middot; View Portraits</span>
+            <span>View Portrait</span>
           </div>
         </button>
       </div>
@@ -1424,46 +1424,6 @@
 
       const GALLERY_ITEMS = [
         // 1 MY Picture (4)
-        {
-          cat: "portraits",
-          group: "About / Portrait",
-          title: "Studio Portrait",
-          desc: "Primary studio headshot of Shahriar Hamim.",
-          path: "1 MY Picture /Gemini_Generated_Image_e375fb4974b011c6.jpeg",
-          badge: "Portrait",
-          badgeClass: "badge-neutral",
-          portraitTop: true
-        },
-        {
-          cat: "portraits",
-          group: "About / Portrait",
-          title: "Rooftop Portrait",
-          desc: "Natural daylight rooftop portrait in Chattogram.",
-          path: "1 MY Picture /Screenshot 2025-11-19 182741.png",
-          badge: "Portrait",
-          badgeClass: "badge-neutral",
-          portraitTop: true
-        },
-        {
-          cat: "portraits",
-          group: "AI Portrait",
-          title: "Illustrated Avatar Study",
-          desc: "Stylized digital portrait illustration for creator branding.",
-          path: "1 MY Picture /Gemini_Generated_Image_0f6846f5e8141812.jpeg",
-          badge: "AI Portrait",
-          badgeClass: "badge-neutral",
-          portraitTop: true
-        },
-        {
-          cat: "portraits",
-          group: "AI Portrait",
-          title: "3D Stylized Portrait",
-          desc: "3D character portrait study in formal attire.",
-          path: "1 MY Picture /Gemini_Generated_Image_5eed5d0eab0afc69.jpeg",
-          badge: "AI Portrait",
-          badgeClass: "badge-neutral",
-          portraitTop: true
-        },
 
         // ads_posters / Go green post (4)
         {
@@ -2722,11 +2682,11 @@
 
       // Hero portrait click opens portraits set
       heroPortraitBtn.addEventListener("click", () => {
-        const portraits = GALLERY_ITEMS.filter((item) => item.cat === "portraits");
-        openLightbox(portraits, 0);
+        const single = [{ cat: "hero", group: "Profile", title: "Rooftop Portrait", desc: "Shahriar Hamim", path: "1 MY Picture /Screenshot 2025-11-19 182741.png", badge: "Portrait", badgeClass: "badge-neutral", portraitTop: true }];
+        openLightbox(single, 0);
       });
 
-      // Initial render
+// Initial render
       renderFilters();
       renderSubfilters();
       renderBanner();
