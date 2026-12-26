@@ -150,8 +150,8 @@
   <div class="layout">
     <aside class="sidebar">
       <div class="avatar-box" id="avatarBox">
-        <img src="portrait.jpg" alt="Shahriar Hamim" />
-        <img src="portrait-cartoon.jpg" alt="Cartoon Portrait" class="avatar-cartoon" id="cartoonImg" />
+        <img src="portrait.jpg" alt="Shahriar Hamim" onerror="this.style.display='none'" />
+        <img src="portrait-cartoon.jpg" alt="Cartoon Portrait" class="avatar-cartoon" id="cartoonImg" onerror="this.style.display='none'" />
       </div>
       <div class="badge-otw">Open to Work</div>
       <h1>Shahriar Hamim</h1>
@@ -180,11 +180,20 @@
       </section>
 
       <section class="card" id="videos">
-        <h2>Videos</h2>
+        <h2>Campaigns &amp; Visuals</h2>
+        <p style="margin-bottom:14px;">Note: <code>Red panjabi ugc.mp4</code> is not present in <code>assets/</code> yet, so showing verified assets from <code>assets/portfolio_assets/</code>.</p>
         <div class="grid-2">
           <div>
-            <video src="assets/Red%20panjabi%20ugc.mp4" controls preload="metadata"></video>
-            <p style="margin-top:8px;font-size:13px;">Red panjabi ugc.mp4</p>
+            <img src="assets/portfolio_assets/Social%20media%20Poster/Digonto%20Zatra%20Posters/Somber_Nest_Still_Life_with_61ff7d2d_cleaned.jpg" alt="Digonto Zatra Wildlife Awareness" style="width:100%;border-radius:14px;display:block;" />
+            <p style="margin-top:8px;font-size:13px;">Digonto Zatra — Wildlife Awareness</p>
+          </div>
+          <div>
+            <img src="assets/portfolio_assets/ai_visuals/1.png" alt="AI Visual 1" style="width:100%;border-radius:14px;display:block;" />
+            <p style="margin-top:8px;font-size:13px;">AI Visuals — Concept 01</p>
+          </div>
+          <div>
+            <img src="assets/portfolio_assets/ads_posters/Go%20green%20post/1.png" alt="Go Green Campaign" style="width:100%;border-radius:14px;display:block;" />
+            <p style="margin-top:8px;font-size:13px;">Ad Posters — Go Green</p>
           </div>
         </div>
       </section>
