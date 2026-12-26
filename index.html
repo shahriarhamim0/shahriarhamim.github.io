@@ -1,59 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shahriar Hamim — Brand Identity, Ad Creatives &amp; Marketing Systems</title>
   <meta name="description" content="Portfolio of Shahriar Hamim — visual designer and marketing strategist specializing in brand identity, ad posters, AI product photography, and social campaign reels." />
   <style>
-    :root {
+    :root, :root[data-theme="dark"] {
       --bg: #080b10;
       --bg-elevated: #0e131d;
       --surface: #131926;
       --surface-hover: #192233;
+      --header-bg: rgba(8, 11, 16, 0.82);
       --text: #f3f6fb;
       --text-soft: #c5cee0;
       --muted: #93a0b8;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
       --accent-soft: rgba(59, 130, 246, 0.14);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --amber-border: rgba(245, 158, 11, 0.35);
+      --amber: #3b82f6;
+      --amber-soft: rgba(59, 130, 246, 0.14);
+      --amber-border: rgba(59, 130, 246, 0.35);
       --teal: #14b8a6;
       --teal-soft: rgba(20, 184, 166, 0.14);
       --teal-border: rgba(20, 184, 166, 0.35);
       --border: rgba(255, 255, 255, 0.085);
       --border-strong: rgba(255, 255, 255, 0.16);
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.16);
       --mat-bg: #f8fafc;
       --radius: 14px;
       --radius-sm: 10px;
       --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
       --max-w: 1200px;
     }
-:root[data-theme="light"] {
-  --bg: #f4f7fc;
-  --bg-elevated: #eaf0fa;
-  --surface: #ffffff;
-  --surface-hover: #f1f5f9;
-  --text: #0f172a;
-  --text-soft: #1e293b;
-  --muted: #475569;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-soft: rgba(37, 99, 235, 0.14);
-  --amber: #3b82f6;
-  --amber-soft: rgba(59, 130, 246, 0.14);
-  --amber-border: rgba(59, 130, 246, 0.35);
-}
 
-:root {
-  --amber: #3b82f6;
-  --amber-soft: rgba(59, 130, 246, 0.14);
-  --amber-border: rgba(59, 130, 246, 0.35);
-  --glass-bg: rgba(255, 255, 255, 0.06);
-  --glass-border: rgba(255, 255, 255, 0.16);
-}
+    :root[data-theme="light"] {
+      --bg: #f4f7fc;
+      --bg-elevated: #eaf0fa;
+      --surface: #ffffff;
+      --surface-hover: #f1f5f9;
+      --header-bg: rgba(244, 247, 252, 0.85);
+      --text: #0f172a;
+      --text-soft: #1e293b;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --amber: #2563eb;
+      --amber-soft: rgba(37, 99, 235, 0.12);
+      --amber-border: rgba(37, 99, 235, 0.32);
+      --teal: #0d9488;
+      --teal-soft: rgba(13, 148, 136, 0.12);
+      --teal-border: rgba(13, 148, 136, 0.3);
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --glass-bg: rgba(15, 23, 42, 0.04);
+      --glass-border: rgba(15, 23, 42, 0.14);
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html { scroll-behavior: smooth; }
@@ -67,6 +73,50 @@
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* Custom Dynamic Cursor (Desktop only) */
+    @media (hover: hover) and (pointer: fine) {
+      body, a, button { cursor: none; }
+    }
+    .cursor-dot, .cursor-ring {
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .cursor-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cursor-ring {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #fff;
+      transition: width 0.22s ease, height 0.22s ease, background 0.22s ease, border-color 0.22s ease, opacity 0.2s ease;
+    }
+    .cursor-ring.active {
+      width: 68px; height: 68px;
+      background: rgba(37, 99, 235, 0.9);
+      border-color: transparent;
+      backdrop-filter: blur(4px);
+    }
+    .cursor-ring.reveal-mode {
+      width: 84px; height: 84px;
+      background: transparent;
+      border: 1.5px dashed var(--accent);
     }
 
     img { display: block; max-width: 100%; }
@@ -84,7 +134,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(8, 11, 16, 0.82);
+      background: var(--header-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -137,8 +187,27 @@
 
     nav a:hover, nav a:focus-visible {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--accent-soft);
       outline: none;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-left: 6px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
     /* Hero / About */
@@ -161,7 +230,7 @@
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #93c5fd;
+      color: var(--accent);
       background: var(--accent-soft);
       border: 1px solid rgba(59, 130, 246, 0.28);
       padding: 6px 12px;
@@ -201,7 +270,6 @@
       font-size: 0.94rem;
       font-weight: 600;
       border: 1px solid transparent;
-      cursor: pointer;
       transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
     }
 
@@ -249,6 +317,7 @@
       color: var(--muted);
     }
 
+    /* Hero Cartoon-to-Real Spotlight Portrait */
     .hero-portrait-btn {
       display: block;
       width: 100%;
@@ -256,7 +325,6 @@
       border: 1px solid var(--border-strong);
       border-radius: 20px;
       padding: 10px;
-      cursor: pointer;
       text-align: left;
       box-shadow: var(--shadow);
       transition: transform 0.2s ease, border-color 0.2s ease;
@@ -264,7 +332,7 @@
 
     .hero-portrait-btn:hover {
       transform: translateY(-3px);
-      border-color: rgba(59, 130, 246, 0.45);
+      border-color: var(--accent);
     }
 
     .hero-portrait-frame {
@@ -276,10 +344,42 @@
     }
 
     .hero-portrait-frame img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center top;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .hero-portrait-real { z-index: 1; }
+    .hero-portrait-cartoon {
+      z-index: 2;
+      --mx: -300px;
+      --my: -300px;
+      --mr: 0px;
+      -webkit-mask-image: radial-gradient(circle var(--mr) at var(--mx) var(--my), transparent 0%, transparent 70%, black 100%);
+      mask-image: radial-gradient(circle var(--mr) at var(--mx) var(--my), transparent 0%, transparent 70%, black 100%);
+    }
+
+    .reveal-pill {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      background: rgba(8, 11, 16, 0.72);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+      white-space: nowrap;
     }
 
     .hero-portrait-caption {
@@ -334,11 +434,11 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #93c5fd;
+      color: var(--accent);
     }
 
-    .section-kicker.teal { color: #5eead4; }
-    .section-kicker.amber { color: #fcd34d; }
+    .section-kicker.teal { color: var(--teal); }
+    .section-kicker.amber { color: var(--accent); }
 
     /* Badges */
     .badge {
@@ -355,27 +455,27 @@
     }
 
     .badge-client {
-      color: #93c5fd;
+      color: var(--accent);
       background: var(--accent-soft);
       border-color: rgba(59, 130, 246, 0.25);
     }
 
     .badge-concept {
-      color: #fde68a;
+      color: var(--accent);
       background: var(--amber-soft);
       border-color: var(--amber-border);
     }
 
     .badge-awareness {
-      color: #5eead4;
+      color: var(--teal);
       background: var(--teal-soft);
       border-color: var(--teal-border);
     }
 
     .badge-neutral {
       color: var(--text-soft);
-      background: rgba(255, 255, 255, 0.07);
-      border-color: rgba(255, 255, 255, 0.12);
+      background: var(--glass-bg);
+      border-color: var(--border-strong);
     }
 
     /* Filter Bars */
@@ -397,7 +497,6 @@
       border-radius: 999px;
       font-size: 0.86rem;
       font-weight: 600;
-      cursor: pointer;
       transition: all 0.16s ease;
     }
 
@@ -407,7 +506,8 @@
       border-color: var(--border-strong);
     }
 
-    .filter-btn.active {
+    .filter-btn.active,
+    .filter-btn.active-amber {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
@@ -421,18 +521,11 @@
       box-shadow: 0 6px 18px rgba(20, 184, 166, 0.28);
     }
 
-    .filter-btn.active-amber {
-      background: #b45309;
-      color: #fff;
-      border-color: #f59e0b;
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
-    }
-
     .filter-count {
       font-size: 0.74rem;
       padding: 1px 7px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(128, 128, 128, 0.18);
       color: inherit;
     }
 
@@ -466,17 +559,16 @@
       border-radius: 8px;
       font-size: 0.8rem;
       font-weight: 500;
-      cursor: pointer;
       transition: all 0.15s ease;
     }
 
     .subfilter-btn:hover {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--glass-bg);
     }
 
     .subfilter-btn.active {
-      color: #dbeafe;
+      color: var(--accent);
       background: var(--accent-soft);
       border-color: rgba(59, 130, 246, 0.45);
     }
@@ -499,13 +591,13 @@
     .context-banner.amber {
       background: var(--amber-soft);
       border-color: var(--amber-border);
-      color: #fef3c7;
+      color: var(--text);
     }
 
     .context-banner.teal {
       background: var(--teal-soft);
       border-color: var(--teal-border);
-      color: #ccfbf1;
+      color: var(--text);
     }
 
     .context-banner strong { font-weight: 700; }
@@ -535,7 +627,6 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      cursor: pointer;
       text-align: left;
       width: 100%;
       color: inherit;
@@ -544,15 +635,15 @@
 
     .gallery-card:hover, .gallery-card:focus-visible {
       transform: translateY(-3px);
-      border-color: var(--border-strong);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      border-color: var(--accent);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
       outline: none;
     }
 
     .card-media {
       position: relative;
       aspect-ratio: 4 / 5;
-      background: #0e131d;
+      background: var(--bg-elevated);
       overflow: hidden;
       width: 100%;
     }
@@ -570,15 +661,6 @@
 
     .card-media.portrait-top img {
       object-position: center top;
-    }
-
-    .card-media.contain-dark {
-      background: #101622;
-      padding: 12px;
-    }
-
-    .card-media.contain-dark img {
-      object-fit: contain;
     }
 
     .card-media.light-mat {
@@ -655,7 +737,7 @@
 
     /* Digonto Zatra Featured Strip */
     .digonto-panel {
-      background: linear-gradient(180deg, rgba(20, 184, 166, 0.08), rgba(14, 19, 29, 0.6));
+      background: linear-gradient(180deg, rgba(20, 184, 166, 0.08), var(--bg-elevated));
       border: 1px solid var(--teal-border);
       border-radius: 18px;
       padding: 28px;
@@ -756,17 +838,17 @@
       padding: 7px 12px;
       border-radius: 8px;
       border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--glass-bg);
       color: var(--text);
       transition: background 0.16s ease, border-color 0.16s ease;
     }
 
     .video-link:hover {
-      background: rgba(59, 130, 246, 0.16);
-      border-color: rgba(59, 130, 246, 0.45);
+      background: var(--accent-soft);
+      border-color: var(--accent);
     }
 
-    /* Contact */
+    /* Contact & Glass Social Icons */
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -786,7 +868,7 @@
     }
 
     a.contact-card:hover {
-      border-color: rgba(59, 130, 246, 0.45);
+      border-color: var(--accent);
       transform: translateY(-2px);
     }
 
@@ -803,6 +885,37 @@
       font-weight: 600;
       color: var(--text);
       word-break: break-word;
+    }
+
+    .glass-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .glass-social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .glass-social-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 8px 22px rgba(59, 130, 246, 0.2);
     }
 
     /* Footer */
@@ -885,7 +998,6 @@
       padding: 7px 12px;
       font-size: 0.82rem;
       font-weight: 600;
-      cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -936,7 +1048,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
       transition: background 0.15s ease;
     }
 
@@ -998,18 +1109,23 @@
   </style>
 </head>
 <body>
+  <!-- Dynamic Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#about">
+      <a class="brand" href="#about" data-cursor="Home">
         <span class="brand-dot" aria-hidden="true"></span>
         <span>Shahriar Hamim</span>
       </a>
       <nav aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#digonto-zatra">Digonto Zatra</a>
-        <a href="#videos">Videos</a>
-        <a href="#contact">Contact</a>
+        <a href="#about" data-cursor="About">About</a>
+        <a href="#gallery" data-cursor="Work">Gallery</a>
+        <a href="#digonto-zatra" data-cursor="Campaign">Digonto Zatra</a>
+        <a href="#videos" data-cursor="Reels">Videos</a>
+        <a href="#contact" data-cursor="Hi!">Contact</a>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle dark or light mode" data-cursor="Mode">☀️ Light</button>
       </nav>
     </div>
   </header>
@@ -1025,8 +1141,8 @@
             I&rsquo;m <strong>Shahriar Hamim</strong> &mdash; a visual designer and marketing strategist based in Chattogram, Bangladesh. I craft brand identities, high-converting static poster designs, AI product photography, and campaign reels for businesses and agencies.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#gallery">Explore Portfolio</a>
-            <a class="btn btn-secondary" href="#videos">Watch Video Reels</a>
+            <a class="btn btn-primary" href="#gallery" data-cursor="Explore">Explore Portfolio</a>
+            <a class="btn btn-secondary" href="#videos" data-cursor="Watch">Watch Video Reels</a>
           </div>
           <div class="highlights">
             <div class="highlight-box">
@@ -1045,14 +1161,26 @@
         </div>
 
         <button class="hero-portrait-btn" type="button" id="heroPortraitBtn" aria-label="Open portrait of Shahriar Hamim in lightbox">
-          <div class="hero-portrait-frame">
+          <div class="hero-portrait-frame" id="revealFrame">
+            <!-- Real Portrait (Bottom Layer) -->
             <img
               id="heroPortraitImg"
+              class="hero-portrait-real"
               src="./assets/portfolio_assets/1%20MY%20Picture%20/Gemini_Generated_Image_e375fb4974b011c6.jpeg"
               alt="Studio portrait of Shahriar Hamim"
               loading="eager"
               decoding="async"
             />
+            <!-- Cartoon / Illustrated Avatar (Top Layer with spotlight reveal) -->
+            <img
+              id="heroCartoonImg"
+              class="hero-portrait-cartoon"
+              src="./assets/portfolio_assets/1%20MY%20Picture%20/Gemini_Generated_Image_0f6846f5e8141812.jpeg"
+              alt="Illustrated portrait of Shahriar Hamim"
+              loading="eager"
+              decoding="async"
+            />
+            <span class="reveal-pill">Hover to reveal real face</span>
           </div>
           <div class="hero-portrait-caption">
             <strong>Shahriar Hamim</strong>
@@ -1128,15 +1256,15 @@
           </div>
         </div>
         <div class="contact-grid">
-          <a class="contact-card" href="mailto:shahriarhamim8@gmail.com">
+          <a class="contact-card" href="mailto:shahriarhamim8@gmail.com" data-cursor="Email">
             <span class="contact-label">Email</span>
             <span class="contact-value">shahriarhamim8@gmail.com</span>
           </a>
-          <a class="contact-card" href="tel:+8801850647735">
+          <a class="contact-card" href="tel:+8801850647735" data-cursor="Call">
             <span class="contact-label">Phone</span>
             <span class="contact-value">+880 1850-647735</span>
           </a>
-          <a class="contact-card" href="https://www.linkedin.com/in/shahriar-hamim-h25/" target="_blank" rel="noopener noreferrer">
+          <a class="contact-card" href="https://www.linkedin.com/in/shahriar-hamim-h25/" target="_blank" rel="noopener noreferrer" data-cursor="Open">
             <span class="contact-label">LinkedIn</span>
             <span class="contact-value">linkedin.com/in/shahriar-hamim-h25</span>
           </a>
@@ -1144,6 +1272,22 @@
             <span class="contact-label">Location</span>
             <span class="contact-value">Chattogram, Bangladesh</span>
           </div>
+        </div>
+
+        <!-- Transparent Glassmorphism Social Icons -->
+        <div class="glass-socials" aria-label="Social media profiles">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="glass-social-btn" aria-label="Facebook" data-cursor="FB">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+            <span>Facebook</span>
+          </a>
+          <a href="https://www.linkedin.com/in/shahriar-hamim-h25/" target="_blank" rel="noopener noreferrer" class="glass-social-btn" aria-label="LinkedIn" data-cursor="IN">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-9.5 6.5H6.8V18h2.7V9.5zm-1.35-4a1.58 1.58 0 1 0 0 3.16 1.58 1.58 0 0 0 0-3.16zM18 13.1c0-2.4-1.28-3.52-2.99-3.52-1.38 0-2 .76-2.34 1.29V9.5h-2.7c.04.8 0 8.5 0 8.5h2.7v-4.75c0-.25.02-.5.1-.68.2-.5.67-1.02 1.45-1.02 1.02 0 1.43.78 1.43 1.92V18H18v-4.9z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="glass-social-btn" aria-label="Instagram" data-cursor="IG">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+            <span>Instagram</span>
+          </a>
         </div>
       </div>
     </section>
@@ -1183,6 +1327,77 @@
 
   <script>
     (() => {
+      // ===== THEME TOGGLE =====
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        root.setAttribute("data-theme", t);
+        localStorage.setItem("hamim_theme", t);
+        if (themeToggle) themeToggle.textContent = t === "dark" ? "☀️ Light" : "🌙 Dark";
+      }
+      applyTheme(localStorage.getItem("hamim_theme") || "dark");
+      if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+          applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        });
+      }
+
+      // ===== CUSTOM DYNAMIC CURSOR =====
+      const dot = document.getElementById("cursorDot");
+      const ring = document.getElementById("cursorRing");
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && dot && ring) {
+        let mx = 0, my = 0, rx = 0, ry = 0, visible = false;
+        window.addEventListener("mousemove", (e) => {
+          mx = e.clientX; my = e.clientY;
+          dot.style.left = mx + "px";
+          dot.style.top = my + "px";
+          if (!visible) { visible = true; dot.style.opacity = "1"; ring.style.opacity = "1"; }
+        });
+        window.addEventListener("mouseleave", () => {
+          visible = false; dot.style.opacity = "0"; ring.style.opacity = "0";
+        });
+        (function loop() {
+          rx += (mx - rx) * 0.18;
+          ry += (my - ry) * 0.18;
+          ring.style.left = rx + "px";
+          ring.style.top = ry + "px";
+          requestAnimationFrame(loop);
+        })();
+        document.addEventListener("mouseover", (e) => {
+          const target = e.target.closest("[data-cursor], .gallery-card, button, a");
+          if (target) {
+            ring.classList.add("active");
+            ring.textContent = target.getAttribute("data-cursor") || (target.classList.contains("gallery-card") ? "View" : "Click");
+          }
+        });
+        document.addEventListener("mouseout", (e) => {
+          const target = e.target.closest("[data-cursor], .gallery-card, button, a");
+          if (target) {
+            ring.classList.remove("active");
+            ring.textContent = "";
+          }
+        });
+      }
+
+      // ===== CARTOON-TO-REAL SPOTLIGHT REVEAL =====
+      const revealFrame = document.getElementById("revealFrame");
+      const cartoonImg = document.getElementById("heroCartoonImg");
+      if (revealFrame && cartoonImg) {
+        cartoonImg.addEventListener("error", () => { cartoonImg.style.display = "none"; });
+        revealFrame.addEventListener("mousemove", (e) => {
+          const r = revealFrame.getBoundingClientRect();
+          cartoonImg.style.setProperty("--mx", (e.clientX - r.left) + "px");
+          cartoonImg.style.setProperty("--my", (e.clientY - r.top) + "px");
+          cartoonImg.style.setProperty("--mr", "80px");
+          if (ring) ring.classList.add("reveal-mode");
+        });
+        revealFrame.addEventListener("mouseleave", () => {
+          cartoonImg.style.setProperty("--mr", "0px");
+          if (ring) ring.classList.remove("reveal-mode");
+        });
+      }
+
+      // ===== PORTFOLIO DATA & RENDERING =====
       const BASE = "./assets/portfolio_assets/";
 
       function encodeAssetPath(relPath) {
@@ -1216,941 +1431,138 @@
 
       const GALLERY_ITEMS = [
         // 1 MY Picture (4)
-        {
-          cat: "portraits",
-          group: "About / Portrait",
-          title: "Studio Portrait",
-          desc: "Primary studio headshot of Shahriar Hamim.",
-          path: "1 MY Picture /Gemini_Generated_Image_e375fb4974b011c6.jpeg",
-          badge: "Portrait",
-          badgeClass: "badge-neutral",
-          portraitTop: true
-        },
-        {
-          cat: "portraits",
-          group: "About / Portrait",
-          title: "Rooftop Portrait",
-          desc: "Natural daylight rooftop portrait in Chattogram.",
-          path: "1 MY Picture /Screenshot 2025-11-19 182741.png",
-          badge: "Portrait",
-          badgeClass: "badge-neutral",
-          portraitTop: true
-        },
-        {
-          cat: "portraits",
-          group: "AI Portrait",
-          title: "Illustrated Avatar Study",
-          desc: "Stylized digital portrait illustration for creator branding.",
-          path: "1 MY Picture /Gemini_Generated_Image_0f6846f5e8141812.jpeg",
-          badge: "AI Portrait",
-          badgeClass: "badge-neutral",
-          portraitTop: true
-        },
-        {
-          cat: "portraits",
-          group: "AI Portrait",
-          title: "3D Stylized Portrait",
-          desc: "3D character portrait study in formal attire.",
-          path: "1 MY Picture /Gemini_Generated_Image_5eed5d0eab0afc69.jpeg",
-          badge: "AI Portrait",
-          badgeClass: "badge-neutral",
-          portraitTop: true
-        },
+        { cat: "portraits", group: "About / Portrait", title: "Studio Portrait", desc: "Primary studio headshot of Shahriar Hamim.", path: "1 MY Picture /Gemini_Generated_Image_e375fb4974b011c6.jpeg", badge: "Portrait", badgeClass: "badge-neutral", portraitTop: true },
+        { cat: "portraits", group: "About / Portrait", title: "Rooftop Portrait", desc: "Natural daylight rooftop portrait in Chattogram.", path: "1 MY Picture /Screenshot 2025-11-19 182741.png", badge: "Portrait", badgeClass: "badge-neutral", portraitTop: true },
+        { cat: "portraits", group: "AI Portrait", title: "Illustrated Avatar Study", desc: "Stylized digital portrait illustration for creator branding.", path: "1 MY Picture /Gemini_Generated_Image_0f6846f5e8141812.jpeg", badge: "AI Portrait", badgeClass: "badge-neutral", portraitTop: true },
+        { cat: "portraits", group: "AI Portrait", title: "3D Stylized Portrait", desc: "3D character portrait study in formal attire.", path: "1 MY Picture /Gemini_Generated_Image_5eed5d0eab0afc69.jpeg", badge: "AI Portrait", badgeClass: "badge-neutral", portraitTop: true },
 
         // ads_posters / Go green post (4)
-        {
-          cat: "ads",
-          group: "Go Green Travel",
-          title: "Go Green Travel — Rangamati Day Tour",
-          desc: "Destination static poster design highlighting itinerary, pricing, and booking contact.",
-          path: "ads_posters/Go green post/1.png",
-          badge: "Ad Creative",
-          badgeClass: "badge-client"
-        },
-        {
-          cat: "ads",
-          group: "Go Green Travel",
-          title: "Go Green Travel — Cox's Bazar Day Tour",
-          desc: "Promotional travel poster showcasing coastal tour highlights and call to action.",
-          path: "ads_posters/Go green post/2.png",
-          badge: "Ad Creative",
-          badgeClass: "badge-client"
-        },
-        {
-          cat: "ads",
-          group: "Go Green Travel",
-          title: "Go Green Travel — Sitakunda Day Tour",
-          desc: "Hill-trail campaign poster with vibrant contrast and scannable package pricing.",
-          path: "ads_posters/Go green post/3.png",
-          badge: "Ad Creative",
-          badgeClass: "badge-client"
-        },
-        {
-          cat: "ads",
-          group: "Go Green Travel",
-          title: "Go Green Travel — Bandarban Day Tour",
-          desc: "High-impact scenic ad poster tailored for social feed bookings.",
-          path: "ads_posters/Go green post/4.png",
-          badge: "Ad Creative",
-          badgeClass: "badge-client"
-        },
+        { cat: "ads", group: "Go Green Travel", title: "Go Green Travel — Rangamati Day Tour", desc: "Destination static poster design highlighting itinerary, pricing, and booking contact.", path: "ads_posters/Go green post/1.png", badge: "Ad Creative", badgeClass: "badge-client" },
+        { cat: "ads", group: "Go Green Travel", title: "Go Green Travel — Cox's Bazar Day Tour", desc: "Promotional travel poster showcasing coastal tour highlights and call to action.", path: "ads_posters/Go green post/2.png", badge: "Ad Creative", badgeClass: "badge-client" },
+        { cat: "ads", group: "Go Green Travel", title: "Go Green Travel — Sitakunda Day Tour", desc: "Hill-trail campaign poster with vibrant contrast and scannable package pricing.", path: "ads_posters/Go green post/3.png", badge: "Ad Creative", badgeClass: "badge-client" },
+        { cat: "ads", group: "Go Green Travel", title: "Go Green Travel — Bandarban Day Tour", desc: "High-impact scenic ad poster tailored for social feed bookings.", path: "ads_posters/Go green post/4.png", badge: "Ad Creative", badgeClass: "badge-client" },
 
         // ai_visuals (14)
-        {
-          cat: "ai",
-          group: "Lily Hair Care · AI Product",
-          title: "Lily Almond & Honey — Warm Desk Scene",
-          desc: "AI-staged lifestyle product scene pairing warm morning tones and natural props.",
-          path: "ai_visuals/1.png",
-          badge: "AI Visual",
-          badgeClass: "badge-neutral"
-        },
-        {
-          cat: "ai",
-          group: "Lily Hair Care · AI Product",
-          title: "Lily Almond & Honey — Dark Botanical Flat-Lay",
-          desc: "Moody studio composition highlighting raw almond and honey ingredients.",
-          path: "ai_visuals/2.png",
-          badge: "AI Visual",
-          badgeClass: "badge-neutral"
-        },
-        {
-          cat: "ai",
-          group: "Lily Hair Care · AI Product",
-          title: "Lily Almond & Honey — Minimal Workspace",
-          desc: "Sunlit editorial desk setup tailored for everyday routine storytelling.",
-          path: "ai_visuals/3.png",
-          badge: "AI Visual",
-          badgeClass: "badge-neutral"
-        },
-        {
-          cat: "ai",
-          group: "Lily Hair Care · AI Product",
-          title: "Lily Almond & Honey — Stone Spa Flat-Lay",
-          desc: "Natural slate, fern, and wooden comb styling for organic brand feel.",
-          path: "ai_visuals/4.png",
-          badge: "AI Visual",
-          badgeClass: "badge-neutral"
-        },
-        {
-          cat: "ai",
-          group: "Lily Hair Care · AI Product",
-          title: "Lily Almond & Honey — Satin Vanity Scene",
-          desc: "Soft luxury drapery with candle glow and minimalist accessories.",
-          path: "ai_visuals/5.png",
-          badge: "AI Visual",
-          badgeClass: "badge-neutral"
-        },
-        {
-          cat: "ai",
-          group: "Lily Hair Care · AI Product",
-          title: "Lily Almond & Honey — Bathside Editorial",
-          desc: "Airy bathroom environment built for clean e-commerce product framing.",
-          path: "ai_visuals/6.png",
-          badge: "AI Visual",
-          badgeClass: "badge-neutral"
-        },
-        {
-          cat: "ai",
-          group: "Lily Hair Care · AI Product",
-          title: "Lily Almond & Honey — Mirror & Linen Shot",
-          desc: "Bright vanity angle pairing towel textures and whole almonds.",
-          path: "ai_visuals/7.png",
-          badge: "AI Visual",
-          badgeClass: "badge-neutral"
-        },
-        {
-          cat: "ai",
-          group: "Lily Hair Care · AI Product",
-          title: "Lily Almond & Honey — Spa Towel Composition",
-          desc: "Balanced product showcase designed for social carousels and ads.",
-          path: "ai_visuals/8.png",
-          badge: "AI Visual",
-          badgeClass: "badge-neutral"
-        },
-        {
-          cat: "ai",
-          group: "AI Apparel Visuals",
-          title: "Emerald Embroidered Suit",
-          desc: "AI-generated luxury interior mannequin shoot for clothing e-commerce.",
-          path: "ai_visuals/IMG-20251121-WA0016.jpg.jpeg",
-          badge: "AI Visual",
-          badgeClass: "badge-neutral"
-        },
-        {
-          cat: "ai",
-          group: "AI Apparel Visuals",
-          title: "Yellow Floral Shalwar Kameez — Look 1",
-          desc: "Daylight studio apparel staging with minimal botanical props.",
-          path: "ai_visuals/IMG-20251121-WA0018.jpg.jpeg",
-          badge: "AI Visual",
-          badgeClass: "badge-neutral"
-        },
-        {
-          cat: "ai",
-          group: "AI Apparel Visuals",
-          title: "Yellow Floral Shalwar Kameez — Look 2",
-          desc: "Alternate angle daylight catalogue shot for clothing store listings.",
-          path: "ai_visuals/IMG-20251121-WA0019.jpg.jpeg",
-          badge: "AI Visual",
-          badgeClass: "badge-neutral"
-        },
-        {
-          cat: "ai",
-          group: "AI Apparel Visuals",
-          title: "Burgundy Velvet Gown",
-          desc: "Warm chandelier-lit editorial scene emphasizing velvet embroidery texture.",
-          path: "ai_visuals/IMG-20251121-WA0021.jpg.jpeg",
-          badge: "AI Visual",
-          badgeClass: "badge-neutral"
-        },
-        {
-          cat: "ai",
-          group: "AI Apparel Visuals",
-          title: "Crimson Bridal Lehenga",
-          desc: "Grand ballroom AI product visualization for bridal fashion marketing.",
-          path: "ai_visuals/IMG-20251121-WA0022.jpg.jpeg",
-          badge: "AI Visual",
-          badgeClass: "badge-neutral"
-        },
-        {
-          cat: "ai",
-          group: "AI Apparel Visuals",
-          title: "Teal Embroidered Suit",
-          desc: "Rich heritage-toned interior mockup for festive apparel promotion.",
-          path: "ai_visuals/IMG-20251121-WA0025.jpg.jpeg",
-          badge: "AI Visual",
-          badgeClass: "badge-neutral"
-        },
+        { cat: "ai", group: "Lily Hair Care · AI Product", title: "Lily Almond & Honey — Warm Desk Scene", desc: "AI-staged lifestyle product scene pairing warm morning tones and natural props.", path: "ai_visuals/1.png", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", group: "Lily Hair Care · AI Product", title: "Lily Almond & Honey — Dark Botanical Flat-Lay", desc: "Moody studio composition highlighting raw almond and honey ingredients.", path: "ai_visuals/2.png", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", group: "Lily Hair Care · AI Product", title: "Lily Almond & Honey — Minimal Workspace", desc: "Sunlit editorial desk setup tailored for everyday routine storytelling.", path: "ai_visuals/3.png", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", group: "Lily Hair Care · AI Product", title: "Lily Almond & Honey — Stone Spa Flat-Lay", desc: "Natural slate, fern, and wooden comb styling for organic brand feel.", path: "ai_visuals/4.png", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", group: "Lily Hair Care · AI Product", title: "Lily Almond & Honey — Satin Vanity Scene", desc: "Soft luxury drapery with candle glow and minimalist accessories.", path: "ai_visuals/5.png", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", group: "Lily Hair Care · AI Product", title: "Lily Almond & Honey — Bathside Editorial", desc: "Airy bathroom environment built for clean e-commerce product framing.", path: "ai_visuals/6.png", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", group: "Lily Hair Care · AI Product", title: "Lily Almond & Honey — Mirror & Linen Shot", desc: "Bright vanity angle pairing towel textures and whole almonds.", path: "ai_visuals/7.png", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", group: "Lily Hair Care · AI Product", title: "Lily Almond & Honey — Spa Towel Composition", desc: "Balanced product showcase designed for social carousels and ads.", path: "ai_visuals/8.png", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", group: "AI Apparel Visuals", title: "Emerald Embroidered Suit", desc: "AI-generated luxury interior mannequin shoot for clothing e-commerce.", path: "ai_visuals/IMG-20251121-WA0016.jpg.jpeg", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", group: "AI Apparel Visuals", title: "Yellow Floral Shalwar Kameez — Look 1", desc: "Daylight studio apparel staging with minimal botanical props.", path: "ai_visuals/IMG-20251121-WA0018.jpg.jpeg", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", group: "AI Apparel Visuals", title: "Yellow Floral Shalwar Kameez — Look 2", desc: "Alternate angle daylight catalogue shot for clothing store listings.", path: "ai_visuals/IMG-20251121-WA0019.jpg.jpeg", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", group: "AI Apparel Visuals", title: "Burgundy Velvet Gown", desc: "Warm chandelier-lit editorial scene emphasizing velvet embroidery texture.", path: "ai_visuals/IMG-20251121-WA0021.jpg.jpeg", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", group: "AI Apparel Visuals", title: "Crimson Bridal Lehenga", desc: "Grand ballroom AI product visualization for bridal fashion marketing.", path: "ai_visuals/IMG-20251121-WA0022.jpg.jpeg", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", group: "AI Apparel Visuals", title: "Teal Embroidered Suit", desc: "Rich heritage-toned interior mockup for festive apparel promotion.", path: "ai_visuals/IMG-20251121-WA0025.jpg.jpeg", badge: "AI Visual", badgeClass: "badge-neutral" },
 
-        // Cars Poster Design (6 - Spec / Concept Work)
-        {
-          cat: "cars",
-          group: "Automotive Concepts",
-          title: "Porsche 911 GT3 RS",
-          desc: "Independent automotive static poster design study exploring editorial typography.",
-          path: "Cars Poster Design /Cars.png",
-          badge: "Spec / Concept Work",
-          badgeClass: "badge-concept"
-        },
-        {
-          cat: "cars",
-          group: "Automotive Concepts",
-          title: "Toyota Supra — Performance Refined",
-          desc: "Bold crimson studio lighting and clean spec-sheet layout concept.",
-          path: "Cars Poster Design /Cars2.png",
-          badge: "Spec / Concept Work",
-          badgeClass: "badge-concept"
-        },
-        {
-          cat: "cars",
-          group: "Automotive Concepts",
-          title: "Ford Mustang — Mustang Freedom",
-          desc: "Dynamic street-energy composition layering headline typography behind the vehicle.",
-          path: "Cars Poster Design /cars3.png",
-          badge: "Spec / Concept Work",
-          badgeClass: "badge-concept"
-        },
-        {
-          cat: "cars",
-          group: "Automotive Concepts",
-          title: "Toyota Supra MK4",
-          desc: "High-contrast monochrome and ice-blue tribute poster concept.",
-          path: "Cars Poster Design /Cars4.png",
-          badge: "Spec / Concept Work",
-          badgeClass: "badge-concept"
-        },
-        {
-          cat: "cars",
-          group: "Automotive Concepts",
-          title: "BMW M4 Coupe",
-          desc: "Industrial concrete backdrop with inset detail angles and bold type.",
-          path: "Cars Poster Design /Cars5.png",
-          badge: "Spec / Concept Work",
-          badgeClass: "badge-concept"
-        },
-        {
-          cat: "cars",
-          group: "Automotive Concepts",
-          title: "Jeep Wrangler — Unleash Off-Road Freedom",
-          desc: "Adventure-focused automotive ad poster concept built for high visual contrast.",
-          path: "Cars Poster Design /Vehicles  creative design car.png",
-          badge: "Spec / Concept Work",
-          badgeClass: "badge-concept"
-        },
+        // Cars Poster Design (6)
+        { cat: "cars", group: "Automotive Concepts", title: "Porsche 911 GT3 RS", desc: "Independent automotive static poster design study exploring editorial typography.", path: "Cars Poster Design /Cars.png", badge: "Spec / Concept Work", badgeClass: "badge-concept" },
+        { cat: "cars", group: "Automotive Concepts", title: "Toyota Supra — Performance Refined", desc: "Bold crimson studio lighting and clean spec-sheet layout concept.", path: "Cars Poster Design /Cars2.png", badge: "Spec / Concept Work", badgeClass: "badge-concept" },
+        { cat: "cars", group: "Automotive Concepts", title: "Ford Mustang — Mustang Freedom", desc: "Dynamic street-energy composition layering headline typography behind the vehicle.", path: "Cars Poster Design /cars3.png", badge: "Spec / Concept Work", badgeClass: "badge-concept" },
+        { cat: "cars", group: "Automotive Concepts", title: "Toyota Supra MK4", desc: "High-contrast monochrome and ice-blue tribute poster concept.", path: "Cars Poster Design /Cars4.png", badge: "Spec / Concept Work", badgeClass: "badge-concept" },
+        { cat: "cars", group: "Automotive Concepts", title: "BMW M4 Coupe", desc: "Industrial concrete backdrop with inset detail angles and bold type.", path: "Cars Poster Design /Cars5.png", badge: "Spec / Concept Work", badgeClass: "badge-concept" },
+        { cat: "cars", group: "Automotive Concepts", title: "Jeep Wrangler — Unleash Off-Road Freedom", desc: "Adventure-focused automotive ad poster concept built for high visual contrast.", path: "Cars Poster Design /Vehicles  creative design car.png", badge: "Spec / Concept Work", badgeClass: "badge-concept" },
 
         // Clients WOrk — Cancer Guard Brand Marks (3)
-        {
-          cat: "clients",
-          sub: "cg-marks",
-          group: "Cancer Guard · Brand Marks",
-          title: "Cancer Guard — Copper Shield Emblem",
-          desc: "Metallic copper brand mark combining shield geometry with a DNA helix monogram.",
-          path: "Clients WOrk/Cancer Guard Work/Logo Copper.png",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          lightMat: true
-        },
-        {
-          cat: "clients",
-          sub: "cg-marks",
-          group: "Cancer Guard · Brand Marks",
-          title: "Cancer Guard — Silver Shield Emblem",
-          desc: "Monochrome silver emblem variation engineered for dark apparel and print tags.",
-          path: "Clients WOrk/Cancer Guard Work/Logo Silver.png",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          lightMat: true
-        },
-        {
-          cat: "clients",
-          sub: "cg-marks",
-          group: "Cancer Guard · Brand Marks",
-          title: "Cancer Guard — Horizontal Gold Lockup",
-          desc: "Clean horizontal wordmark lockup for web headers, banners, and packaging.",
-          path: "Clients WOrk/Cancer Guard Work/image.png_202606262352.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          lightMat: true
-        },
+        { cat: "clients", sub: "cg-marks", group: "Cancer Guard · Brand Marks", title: "Cancer Guard — Copper Shield Emblem", desc: "Metallic copper brand mark combining shield geometry with a DNA helix monogram.", path: "Clients WOrk/Cancer Guard Work/Logo Copper.png", badge: "Client Work", badgeClass: "badge-client", lightMat: true },
+        { cat: "clients", sub: "cg-marks", group: "Cancer Guard · Brand Marks", title: "Cancer Guard — Silver Shield Emblem", desc: "Monochrome silver emblem variation engineered for dark apparel and print tags.", path: "Clients WOrk/Cancer Guard Work/Logo Silver.png", badge: "Client Work", badgeClass: "badge-client", lightMat: true },
+        { cat: "clients", sub: "cg-marks", group: "Cancer Guard · Brand Marks", title: "Cancer Guard — Horizontal Gold Lockup", desc: "Clean horizontal wordmark lockup for web headers, banners, and packaging.", path: "Clients WOrk/Cancer Guard Work/image.png_202606262352.jpeg", badge: "Client Work", badgeClass: "badge-client", lightMat: true },
 
-        // Cancer Guard — Product 1: Women's Black Scrub Pants (4 curated)
-        {
-          cat: "clients",
-          sub: "cg-p1",
-          group: "CG · Black Scrubs (Prod 1)",
-          title: "Front & Back Studio View",
-          desc: "Dual-angle e-commerce showcase showing fit consistency and rear badge placement.",
-          path: "Clients WOrk/Cancer Guard Work/Product 1/1st_image_logo_same_position_202607011540.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          portraitTop: true
-        },
-        {
-          cat: "clients",
-          sub: "cg-p1",
-          group: "CG · Black Scrubs (Prod 1)",
-          title: "Dynamic Action Fit",
-          desc: "Movement-focused lifestyle render demonstrating stretch and comfort.",
-          path: "Clients WOrk/Cancer Guard Work/Product 1/1st_image_logo_place_2K_202607020029.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          portraitTop: true
-        },
-        {
-          cat: "clients",
-          sub: "cg-p1",
-          group: "CG · Black Scrubs (Prod 1)",
-          title: "Front Pocket & Badge Detail",
-          desc: "Medium close-up emphasizing drawstring, pocket stitching, and Cancer Guard emblem.",
-          path: "Clients WOrk/Cancer Guard Work/Product 1/Black_medical_scrub_pants_studio_202607011646.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client"
-        },
-        {
-          cat: "clients",
-          sub: "cg-p1",
-          group: "CG · Black Scrubs (Prod 1)",
-          title: "Rear Copper Emblem Macro",
-          desc: "High-detail rear macro focusing on seam finish and metallic copper badge.",
-          path: "Clients WOrk/Cancer Guard Work/Product 1/eikhane_pichone_je_cancer_gurad_202606260024.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client"
-        },
+        // Cancer Guard — Product 1
+        { cat: "clients", sub: "cg-p1", group: "CG · Black Scrubs (Prod 1)", title: "Front & Back Studio View", desc: "Dual-angle e-commerce showcase showing fit consistency and rear badge placement.", path: "Clients WOrk/Cancer Guard Work/Product 1/1st_image_logo_same_position_202607011540.jpeg", badge: "Client Work", badgeClass: "badge-client", portraitTop: true },
+        { cat: "clients", sub: "cg-p1", group: "CG · Black Scrubs (Prod 1)", title: "Dynamic Action Fit", desc: "Movement-focused lifestyle render demonstrating stretch and comfort.", path: "Clients WOrk/Cancer Guard Work/Product 1/1st_image_logo_place_2K_202607020029.jpeg", badge: "Client Work", badgeClass: "badge-client", portraitTop: true },
+        { cat: "clients", sub: "cg-p1", group: "CG · Black Scrubs (Prod 1)", title: "Front Pocket & Badge Detail", desc: "Medium close-up emphasizing drawstring, pocket stitching, and Cancer Guard emblem.", path: "Clients WOrk/Cancer Guard Work/Product 1/Black_medical_scrub_pants_studio_202607011646.jpeg", badge: "Client Work", badgeClass: "badge-client" },
+        { cat: "clients", sub: "cg-p1", group: "CG · Black Scrubs (Prod 1)", title: "Rear Copper Emblem Macro", desc: "High-detail rear macro focusing on seam finish and metallic copper badge.", path: "Clients WOrk/Cancer Guard Work/Product 1/eikhane_pichone_je_cancer_gurad_202606260024.jpeg", badge: "Client Work", badgeClass: "badge-client" },
 
-        // Cancer Guard — Product 2: Men's Reinforced Denim Work Pants (4 curated)
-        {
-          cat: "clients",
-          sub: "cg-p2",
-          group: "CG · Work Denim (Prod 2)",
-          title: "Full-Length Front Studio",
-          desc: "Clean catalogue front view highlighting reinforced knee panel construction.",
-          path: "Clients WOrk/Cancer Guard Work/Product 2/1.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          portraitTop: true
-        },
-        {
-          cat: "clients",
-          sub: "cg-p2",
-          group: "CG · Work Denim (Prod 2)",
-          title: "Three-Quarter Motion Angle",
-          desc: "Natural walking pose showing drape, panel contrast, and boot pairing.",
-          path: "Clients WOrk/Cancer Guard Work/Product 2/3.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          portraitTop: true
-        },
-        {
-          cat: "clients",
-          sub: "cg-p2",
-          group: "CG · Work Denim (Prod 2)",
-          title: "Full-Length Rear View",
-          desc: "Rear studio angle highlighting reinforced utility pockets and clean fit.",
-          path: "Clients WOrk/Cancer Guard Work/Product 2/7.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          portraitTop: true
-        },
-        {
-          cat: "clients",
-          sub: "cg-p2",
-          group: "CG · Work Denim (Prod 2)",
-          title: "Leather Brand Patch Macro",
-          desc: "Close-up detail shot showcasing the debossed Cancer Guard leather waistband patch.",
-          path: "Clients WOrk/Cancer Guard Work/Product 2/9.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client"
-        },
+        // Cancer Guard — Product 2
+        { cat: "clients", sub: "cg-p2", group: "CG · Work Denim (Prod 2)", title: "Full-Length Front Studio", desc: "Clean catalogue front view highlighting reinforced knee panel construction.", path: "Clients WOrk/Cancer Guard Work/Product 2/1.jpeg", badge: "Client Work", badgeClass: "badge-client", portraitTop: true },
+        { cat: "clients", sub: "cg-p2", group: "CG · Work Denim (Prod 2)", title: "Three-Quarter Motion Angle", desc: "Natural walking pose showing drape, panel contrast, and boot pairing.", path: "Clients WOrk/Cancer Guard Work/Product 2/3.jpeg", badge: "Client Work", badgeClass: "badge-client", portraitTop: true },
+        { cat: "clients", sub: "cg-p2", group: "CG · Work Denim (Prod 2)", title: "Full-Length Rear View", desc: "Rear studio angle highlighting reinforced utility pockets and clean fit.", path: "Clients WOrk/Cancer Guard Work/Product 2/7.jpeg", badge: "Client Work", badgeClass: "badge-client", portraitTop: true },
+        { cat: "clients", sub: "cg-p2", group: "CG · Work Denim (Prod 2)", title: "Leather Brand Patch Macro", desc: "Close-up detail shot showcasing the debossed Cancer Guard leather waistband patch.", path: "Clients WOrk/Cancer Guard Work/Product 2/9.jpeg", badge: "Client Work", badgeClass: "badge-client" },
 
-        // Cancer Guard — Product 3: Men's Navy Cargo Scrub Pants (4 curated)
-        {
-          cat: "clients",
-          sub: "cg-p3",
-          group: "CG · Navy Scrubs (Prod 3)",
-          title: "Full-Length Front Studio",
-          desc: "Crisp front lookbook render for the men's navy cargo scrub line.",
-          path: "Clients WOrk/Cancer Guard Work/Product 3/1.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          portraitTop: true
-        },
-        {
-          cat: "clients",
-          sub: "cg-p3",
-          group: "CG · Navy Scrubs (Prod 3)",
-          title: "Seated Mobility Pose",
-          desc: "Editorial seated shot demonstrating comfort and tailored ankle fit.",
-          path: "Clients WOrk/Cancer Guard Work/Product 3/3.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          portraitTop: true
-        },
-        {
-          cat: "clients",
-          sub: "cg-p3",
-          group: "CG · Navy Scrubs (Prod 3)",
-          title: "Cargo Pocket Utility Detail",
-          desc: "In-use pocket close-up showing smartphone fit and woven emblem placement.",
-          path: "Clients WOrk/Cancer Guard Work/Product 3/6.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client"
-        },
-        {
-          cat: "clients",
-          sub: "cg-p3",
-          group: "CG · Navy Scrubs (Prod 3)",
-          title: "Rear Badge Close-Up",
-          desc: "Rear waistband and pocket finish with centered Cancer Guard emblem.",
-          path: "Clients WOrk/Cancer Guard Work/Product 3/eikhane_pichone_je_cancer_gurad_202606260042.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client"
-        },
+        // Cancer Guard — Product 3
+        { cat: "clients", sub: "cg-p3", group: "CG · Navy Scrubs (Prod 3)", title: "Full-Length Front Studio", desc: "Crisp front lookbook render for the men's navy cargo scrub line.", path: "Clients WOrk/Cancer Guard Work/Product 3/1.jpeg", badge: "Client Work", badgeClass: "badge-client", portraitTop: true },
+        { cat: "clients", sub: "cg-p3", group: "CG · Navy Scrubs (Prod 3)", title: "Seated Mobility Pose", desc: "Editorial seated shot demonstrating comfort and tailored ankle fit.", path: "Clients WOrk/Cancer Guard Work/Product 3/3.jpeg", badge: "Client Work", badgeClass: "badge-client", portraitTop: true },
+        { cat: "clients", sub: "cg-p3", group: "CG · Navy Scrubs (Prod 3)", title: "Cargo Pocket Utility Detail", desc: "In-use pocket close-up showing smartphone fit and woven emblem placement.", path: "Clients WOrk/Cancer Guard Work/Product 3/6.jpeg", badge: "Client Work", badgeClass: "badge-client" },
+        { cat: "clients", sub: "cg-p3", group: "CG · Navy Scrubs (Prod 3)", title: "Rear Badge Close-Up", desc: "Rear waistband and pocket finish with centered Cancer Guard emblem.", path: "Clients WOrk/Cancer Guard Work/Product 3/eikhane_pichone_je_cancer_gurad_202606260042.jpeg", badge: "Client Work", badgeClass: "badge-client" },
 
-        // Cancer Guard — Women's Bootcut Scrub Pant (4 curated)
-        {
-          cat: "clients",
-          sub: "cg-bootcut",
-          group: "CG · Bootcut Scrub",
-          title: "Commercial Front View",
-          desc: "Studio front catalogue photograph highlighting the bootcut silhouette.",
-          path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_commercial_product_photograph_202606190153.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          portraitTop: true
-        },
-        {
-          cat: "clients",
-          sub: "cg-bootcut",
-          group: "CG · Bootcut Scrub",
-          title: "Catalogue Walking Profile",
-          desc: "Three-quarter movement shot capturing leg flare and drawstring fit.",
-          path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_fashion_catalogue_photograph_202606190152.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          portraitTop: true
-        },
-        {
-          cat: "clients",
-          sub: "cg-bootcut",
-          group: "CG · Bootcut Scrub",
-          title: "Zipper Pocket Macro Detail",
-          desc: "Macro utility shot illustrating secure side-zip storage and fabric weave.",
-          path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_close-up_macro_detail_shot_202606190155.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client"
-        },
-        {
-          cat: "clients",
-          sub: "cg-bootcut",
-          group: "CG · Bootcut Scrub",
-          title: "Isolated Flat-Lay Product Shot",
-          desc: "Clean standalone flat-lay ideal for e-commerce thumbnails and grids.",
-          path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/eta_full_pant_ta_daw_202606190203.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client"
-        },
+        // Cancer Guard — Women's Bootcut Scrub Pant
+        { cat: "clients", sub: "cg-bootcut", group: "CG · Bootcut Scrub", title: "Commercial Front View", desc: "Studio front catalogue photograph highlighting the bootcut silhouette.", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_commercial_product_photograph_202606190153.jpeg", badge: "Client Work", badgeClass: "badge-client", portraitTop: true },
+        { cat: "clients", sub: "cg-bootcut", group: "CG · Bootcut Scrub", title: "Catalogue Walking Profile", desc: "Three-quarter movement shot capturing leg flare and drawstring fit.", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_fashion_catalogue_photograph_202606190152.jpeg", badge: "Client Work", badgeClass: "badge-client", portraitTop: true },
+        { cat: "clients", sub: "cg-bootcut", group: "CG · Bootcut Scrub", title: "Zipper Pocket Macro Detail", desc: "Macro utility shot illustrating secure side-zip storage and fabric weave.", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_close-up_macro_detail_shot_202606190155.jpeg", badge: "Client Work", badgeClass: "badge-client" },
+        { cat: "clients", sub: "cg-bootcut", group: "CG · Bootcut Scrub", title: "Isolated Flat-Lay Product Shot", desc: "Clean standalone flat-lay ideal for e-commerce thumbnails and grids.", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/eta_full_pant_ta_daw_202606190203.jpeg", badge: "Client Work", badgeClass: "badge-client" },
 
-        // Cancer Guard — Women's Straight Leg Officewear Pants (4 curated)
-        {
-          cat: "clients",
-          sub: "cg-office",
-          group: "CG · Officewear",
-          title: "Classic Front Lookbook",
-          desc: "Tailored officewear silhouette presented in neutral commercial studio lighting.",
-          path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_classic_fashion_photograph_202606190049.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          portraitTop: true
-        },
-        {
-          cat: "clients",
-          sub: "cg-office",
-          group: "CG · Officewear",
-          title: "Walking Stride Profile",
-          desc: "Side-stride view emphasizing clean straight-leg drape and professional finish.",
-          path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_fashion_photograph_capturing_202606190030.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          portraitTop: true
-        },
-        {
-          cat: "clients",
-          sub: "cg-office",
-          group: "CG · Officewear",
-          title: "Seated Editorial Pose",
-          desc: "Relaxed studio cube pose showcasing crease resistance and fit.",
-          path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_medium-full_shot_taken_from_202606190032.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          portraitTop: true
-        },
-        {
-          cat: "clients",
-          sub: "cg-office",
-          group: "CG · Officewear",
-          title: "Rear Silhouette Fit",
-          desc: "Cropped rear-angle view highlighting waist contour and vertical leg line.",
-          path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_close-up,_cropped_shot_of_202606190039.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client"
-        },
+        // Cancer Guard — Women's Straight Leg Officewear Pants
+        { cat: "clients", sub: "cg-office", group: "CG · Officewear", title: "Classic Front Lookbook", desc: "Tailored officewear silhouette presented in neutral commercial studio lighting.", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_classic_fashion_photograph_202606190049.jpeg", badge: "Client Work", badgeClass: "badge-client", portraitTop: true },
+        { cat: "clients", sub: "cg-office", group: "CG · Officewear", title: "Walking Stride Profile", desc: "Side-stride view emphasizing clean straight-leg drape and professional finish.", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_fashion_photograph_capturing_202606190030.jpeg", badge: "Client Work", badgeClass: "badge-client", portraitTop: true },
+        { cat: "clients", sub: "cg-office", group: "CG · Officewear", title: "Seated Editorial Pose", desc: "Relaxed studio cube pose showcasing crease resistance and fit.", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_medium-full_shot_taken_from_202606190032.jpeg", badge: "Client Work", badgeClass: "badge-client", portraitTop: true },
+        { cat: "clients", sub: "cg-office", group: "CG · Officewear", title: "Rear Silhouette Fit", desc: "Cropped rear-angle view highlighting waist contour and vertical leg line.", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_close-up,_cropped_shot_of_202606190039.jpeg", badge: "Client Work", badgeClass: "badge-client" },
 
-        // Cancer Guard — Elastic Waist Cargo Scrubs (Women) (4 curated)
-        {
-          cat: "clients",
-          sub: "cg-elastic",
-          group: "CG · Cargo Scrub (Women)",
-          title: "Full-Length Forest Green Front",
-          desc: "Full catalogue front view showcasing the elastic-waist cargo scrub fit.",
-          path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_classic_catalogue_shot_202606190215.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          portraitTop: true
-        },
-        {
-          cat: "clients",
-          sub: "cg-elastic",
-          group: "CG · Cargo Scrub (Women)",
-          title: "Dynamic Side-Step Pose",
-          desc: "Three-quarter angle emphasizing flexible drape and utility cargo pockets.",
-          path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_fashion_catalogue_photograph_202606190210.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          portraitTop: true
-        },
-        {
-          cat: "clients",
-          sub: "cg-elastic",
-          group: "CG · Cargo Scrub (Women)",
-          title: "Cargo Pocket & Emblem Detail",
-          desc: "High-detail studio crop highlighting pocket construction and subtle branding.",
-          path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_close-up,_high-detail_product_photograph_202606232134.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client"
-        },
-        {
-          cat: "clients",
-          sub: "cg-elastic",
-          group: "CG · Cargo Scrub (Women)",
-          title: "Rear Pocket Copper Badge",
-          desc: "Macro back-pocket stitch and metallic badge application on forest green twill.",
-          path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/ekhn_ei_brand_batch_er_202606232104.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client"
-        },
+        // Cancer Guard — Elastic Waist Cargo Scrubs (Women)
+        { cat: "clients", sub: "cg-elastic", group: "CG · Cargo Scrub (Women)", title: "Full-Length Forest Green Front", desc: "Full catalogue front view showcasing the elastic-waist cargo scrub fit.", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_classic_catalogue_shot_202606190215.jpeg", badge: "Client Work", badgeClass: "badge-client", portraitTop: true },
+        { cat: "clients", sub: "cg-elastic", group: "CG · Cargo Scrub (Women)", title: "Dynamic Side-Step Pose", desc: "Three-quarter angle emphasizing flexible drape and utility cargo pockets.", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_fashion_catalogue_photograph_202606190210.jpeg", badge: "Client Work", badgeClass: "badge-client", portraitTop: true },
+        { cat: "clients", sub: "cg-elastic", group: "CG · Cargo Scrub (Women)", title: "Cargo Pocket & Emblem Detail", desc: "High-detail studio crop highlighting pocket construction and subtle branding.", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_close-up,_high-detail_product_photograph_202606232134.jpeg", badge: "Client Work", badgeClass: "badge-client" },
+        { cat: "clients", sub: "cg-elastic", group: "CG · Cargo Scrub (Women)", title: "Rear Pocket Copper Badge", desc: "Macro back-pocket stitch and metallic badge application on forest green twill.", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/ekhn_ei_brand_batch_er_202606232104.jpeg", badge: "Client Work", badgeClass: "badge-client" },
 
-        // Cancer Guard — Men's EDS Signature Zip Fly Cargo Scrub Pant (4 curated)
-        {
-          cat: "clients",
-          sub: "cg-eds",
-          group: "CG · EDS Zip Fly (Men)",
-          title: "Navy Colorway — Front Studio",
-          desc: "Core navy colorway photographed with consistent studio lighting and framing.",
-          path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190123.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          portraitTop: true
-        },
-        {
-          cat: "clients",
-          sub: "cg-eds",
-          group: "CG · EDS Zip Fly (Men)",
-          title: "Teal Colorway — Front Studio",
-          desc: "Teal variant prepared for multi-colorway product selector pages.",
-          path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_full-length_catalogue_photograph_capturing_202606190122.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          portraitTop: true
-        },
-        {
-          cat: "clients",
-          sub: "cg-eds",
-          group: "CG · EDS Zip Fly (Men)",
-          title: "Ceil Blue Colorway — Front Studio",
-          desc: "Light medical blue colorway maintaining identical pose and shadow geometry.",
-          path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_full-length_studio_product_photograph_202606190102.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          portraitTop: true
-        },
-        {
-          cat: "clients",
-          sub: "cg-eds",
-          group: "CG · EDS Zip Fly (Men)",
-          title: "HD Copper Pocket Badge Macro",
-          desc: "Ultra-sharp macro emphasizing woven texture and copper shield patch branding.",
-          path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_high-definition_close-up_product_photography_202606270252.jpeg",
-          badge: "Client Work",
-          badgeClass: "badge-client"
-        },
+        // Cancer Guard — Men's EDS Signature Zip Fly Cargo Scrub Pant
+        { cat: "clients", sub: "cg-eds", group: "CG · EDS Zip Fly (Men)", title: "Navy Colorway — Front Studio", desc: "Core navy colorway photographed with consistent studio lighting and framing.", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190123.jpeg", badge: "Client Work", badgeClass: "badge-client", portraitTop: true },
+        { cat: "clients", sub: "cg-eds", group: "CG · EDS Zip Fly (Men)", title: "Teal Colorway — Front Studio", desc: "Teal variant prepared for multi-colorway product selector pages.", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_full-length_catalogue_photograph_capturing_202606190122.jpeg", badge: "Client Work", badgeClass: "badge-client", portraitTop: true },
+        { cat: "clients", sub: "cg-eds", group: "CG · EDS Zip Fly (Men)", title: "Ceil Blue Colorway — Front Studio", desc: "Light medical blue colorway maintaining identical pose and shadow geometry.", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_full-length_studio_product_photograph_202606190102.jpeg", badge: "Client Work", badgeClass: "badge-client", portraitTop: true },
+        { cat: "clients", sub: "cg-eds", group: "CG · EDS Zip Fly (Men)", title: "HD Copper Pocket Badge Macro", desc: "Ultra-sharp macro emphasizing woven texture and copper shield patch branding.", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_high-definition_close-up_product_photography_202606270252.jpeg", badge: "Client Work", badgeClass: "badge-client" },
 
-        // Chattogram Court Marriage Service (4)
-        {
-          cat: "clients",
-          sub: "court-marriage",
-          group: "Chattogram Court Marriage Service",
-          title: "Facebook Cover Banner",
-          desc: "Branded page cover banner communicating legal clarity, trust, and direct contact info.",
-          path: "Clients WOrk/Client of court marriage/Chattogram Court Marriage Service Trusted Benner.png",
-          badge: "Client Work",
-          badgeClass: "badge-client",
-          bannerFit: true
-        },
-        {
-          cat: "clients",
-          sub: "court-marriage",
-          group: "Chattogram Court Marriage Service",
-          title: "Service Campaign Creative 1",
-          desc: "Social media campaign visual designed for audience trust and inquiries.",
-          path: "Clients WOrk/Client of court marriage/Your paragraph text (1).png",
-          badge: "Client Work",
-          badgeClass: "badge-client"
-        },
-        {
-          cat: "clients",
-          sub: "court-marriage",
-          group: "Chattogram Court Marriage Service",
-          title: "Service Campaign Creative 2",
-          desc: "Emotional storytelling post crafted for high organic reach on Facebook.",
-          path: "Clients WOrk/Client of court marriage/Your paragraph text (2).png",
-          badge: "Client Work",
-          badgeClass: "badge-client"
-        },
-        {
-          cat: "clients",
-          sub: "court-marriage",
-          group: "Chattogram Court Marriage Service",
-          title: "Nationwide Reach Campaign Creative",
-          desc: "Regional awareness poster covering Teknaf to Tetulia service accessibility.",
-          path: "Clients WOrk/Client of court marriage/Your paragraph text.png",
-          badge: "Client Work",
-          badgeClass: "badge-client"
-        },
+        // Chattogram Court Marriage Service
+        { cat: "clients", sub: "court-marriage", group: "Chattogram Court Marriage Service", title: "Facebook Cover Banner", desc: "Branded page cover banner communicating legal clarity, trust, and direct contact info.", path: "Clients WOrk/Client of court marriage/Chattogram Court Marriage Service Trusted Benner.png", badge: "Client Work", badgeClass: "badge-client", bannerFit: true },
+        { cat: "clients", sub: "court-marriage", group: "Chattogram Court Marriage Service", title: "Service Campaign Creative 1", desc: "Social media campaign visual designed for audience trust and inquiries.", path: "Clients WOrk/Client of court marriage/Your paragraph text (1).png", badge: "Client Work", badgeClass: "badge-client" },
+        { cat: "clients", sub: "court-marriage", group: "Chattogram Court Marriage Service", title: "Service Campaign Creative 2", desc: "Emotional storytelling post crafted for high organic reach on Facebook.", path: "Clients WOrk/Client of court marriage/Your paragraph text (2).png", badge: "Client Work", badgeClass: "badge-client" },
+        { cat: "clients", sub: "court-marriage", group: "Chattogram Court Marriage Service", title: "Nationwide Reach Campaign Creative", desc: "Regional awareness poster covering Teknaf to Tetulia service accessibility.", path: "Clients WOrk/Client of court marriage/Your paragraph text.png", badge: "Client Work", badgeClass: "badge-client" },
 
-        // Logo (7 — all rendered on light showcase mats)
-        {
-          cat: "logos",
-          group: "Brand Identity",
-          title: "Cancer Guard",
-          desc: "Medical apparel brand mark merging a protective shield with a DNA helix monogram.",
-          path: "Logo/Cancer Guard.png",
-          badge: "Logo Design",
-          badgeClass: "badge-client",
-          lightMat: true
-        },
-        {
-          cat: "logos",
-          group: "Brand Identity",
-          title: "Tarakanda Healthcare & Rehabilitation Center",
-          desc: "Heart-shaped medical cross integrated with natural leaf elements symbolizing care and recovery.",
-          path: "Logo/Tarakanda Healthcare Rehabilitation Cente.png",
-          badge: "Logo Design",
-          badgeClass: "badge-client",
-          lightMat: true
-        },
-        {
-          cat: "logos",
-          group: "Brand Identity",
-          title: "ফুল বিতান (Phul Bitan)",
-          desc: "Modern e-commerce logo pairing a stylized shopping bag and floral motif for home bedding.",
-          path: "Logo/ফুল বিতান.png",
-          badge: "Logo Design",
-          badgeClass: "badge-client",
-          lightMat: true
-        },
-        {
-          cat: "logos",
-          group: "Brand Identity",
-          title: "Asol Haat (আসল হাট)",
-          desc: "Trust-driven commerce mark combining leaf freshness with a handshake emblem.",
-          path: "Logo/Asol Haat Logo.png",
-          badge: "Logo Design",
-          badgeClass: "badge-client",
-          lightMat: true
-        },
-        {
-          cat: "logos",
-          group: "Brand Identity",
-          title: "Chattogram Court Marriage Service",
-          desc: "Cultural and legal service identity crafted for clarity, dignity, and recognition.",
-          path: "Logo/CHATTOGRAM COURT MARRIAGE SERVICE  LOGO.png",
-          badge: "Logo Design",
-          badgeClass: "badge-client",
-          lightMat: true
-        },
-        {
-          cat: "logos",
-          group: "Brand Identity",
-          title: "Arafat's Diary",
-          desc: "Minimal camera-inspired creator mark built for a photography storytelling page.",
-          path: "Logo/ARAFAT’S DIARY.png",
-          badge: "Logo Design",
-          badgeClass: "badge-client",
-          lightMat: true
-        },
-        {
-          cat: "logos",
-          group: "Brand Identity",
-          title: "Old Money Bangladesh",
-          desc: "Clean typographic apparel wordmark designed for minimalist menswear branding.",
-          path: "Logo/0LD MONEY BANGLADESH .png",
-          badge: "Logo Design",
-          badgeClass: "badge-client",
-          lightMat: true
-        },
+        // Logo (7)
+        { cat: "logos", group: "Brand Identity", title: "Cancer Guard", desc: "Medical apparel brand mark merging a protective shield with a DNA helix monogram.", path: "Logo/Cancer Guard.png", badge: "Logo Design", badgeClass: "badge-client", lightMat: true },
+        { cat: "logos", group: "Brand Identity", title: "Tarakanda Healthcare & Rehabilitation Center", desc: "Heart-shaped medical cross integrated with natural leaf elements symbolizing care and recovery.", path: "Logo/Tarakanda Healthcare Rehabilitation Cente.png", badge: "Logo Design", badgeClass: "badge-client", lightMat: true },
+        { cat: "logos", group: "Brand Identity", title: "ফুল বিতান (Phul Bitan)", desc: "Modern e-commerce logo pairing a stylized shopping bag and floral motif for home bedding.", path: "Logo/ফুল বিতান.png", badge: "Logo Design", badgeClass: "badge-client", lightMat: true },
+        { cat: "logos", group: "Brand Identity", title: "Asol Haat (আসল হাট)", desc: "Trust-driven commerce mark combining leaf freshness with a handshake emblem.", path: "Logo/Asol Haat Logo.png", badge: "Logo Design", badgeClass: "badge-client", lightMat: true },
+        { cat: "logos", group: "Brand Identity", title: "Chattogram Court Marriage Service", desc: "Cultural and legal service identity crafted for clarity, dignity, and recognition.", path: "Logo/CHATTOGRAM COURT MARRIAGE SERVICE  LOGO.png", badge: "Logo Design", badgeClass: "badge-client", lightMat: true },
+        { cat: "logos", group: "Brand Identity", title: "Arafat's Diary", desc: "Minimal camera-inspired creator mark built for a photography storytelling page.", path: "Logo/ARAFAT’S DIARY.png", badge: "Logo Design", badgeClass: "badge-client", lightMat: true },
+        { cat: "logos", group: "Brand Identity", title: "Old Money Bangladesh", desc: "Clean typographic apparel wordmark designed for minimalist menswear branding.", path: "Logo/0LD MONEY BANGLADESH .png", badge: "Logo Design", badgeClass: "badge-client", lightMat: true },
 
-        // Social media Poster (13 unique, excluding Digonto Zatra)
-        {
-          cat: "social",
-          group: "Collaborators Agency",
-          title: "Collaborators — We Build Brands That Stand Out",
-          desc: "Agency brand-positioning poster focused on strategy, design, and identity.",
-          path: "Social media Poster /Collaborators Poster/Poster .png",
-          badge: "Agency Work",
-          badgeClass: "badge-client"
-        },
-        {
-          cat: "social",
-          group: "Collaborators Agency",
-          title: "Collaborators — New Year New Possibilities",
-          desc: "Seasonal Bengali social creative tailored for brand engagement.",
-          path: "Social media Poster /Collaborators Poster/Poster.png",
-          badge: "Agency Work",
-          badgeClass: "badge-client"
-        },
-        {
-          cat: "social",
-          group: "Collaborators Agency",
-          title: "Collaborators — Eid Mubarak",
-          desc: "Festive greeting creative matching the agency's cohesive visual tone.",
-          path: "Social media Poster /Collaborators Poster/chatgpt image may 27, 2026, 09_24_59 pm.png",
-          badge: "Agency Work",
-          badgeClass: "badge-client"
-        },
-        {
-          cat: "social",
-          group: "Collaborators Agency",
-          title: "Collaborators — Grab The Popcorn, We Build Growth",
-          desc: "Playful visual-metaphor poster encouraging clients to focus on business while the agency drives growth.",
-          path: "Social media Poster /Collaborators Poster/collaborators popcorn theator poster -.jpeg",
-          badge: "Agency Work",
-          badgeClass: "badge-client"
-        },
-        {
-          cat: "social",
-          group: "Collaborators Agency",
-          title: "Collaborators — Shubho Noboborsho",
-          desc: "Pohela Boishakh celebration artwork with clean brand integration.",
-          path: "Social media Poster /Collaborators Poster/collaborators post.png",
-          badge: "Agency Work",
-          badgeClass: "badge-client"
-        },
-        {
-          cat: "social",
-          group: "Collaborators Agency",
-          title: "Collaborators — Take A Break, We Handle Growth",
-          desc: "Editorial character poster designed to stop the scroll and communicate agency value.",
-          path: "Social media Poster /Collaborators Poster/relax post collaborators.jpeg",
-          badge: "Agency Work",
-          badgeClass: "badge-client"
-        },
-        {
-          cat: "social",
-          group: "Sneaker Ad Concepts",
-          title: "Einstein's Genius Kicks",
-          desc: "Playful historical-mashup static poster design concept for sneaker marketing.",
-          path: "Social media Poster /EINSTINE Genius Kicks.png",
-          badge: "Spec / Concept Work",
-          badgeClass: "badge-concept"
-        },
-        {
-          cat: "social",
-          group: "Sneaker Ad Concepts",
-          title: "Gandhi's Got Game",
-          desc: "Bold creative direction study reimagining iconic sneakers with pop-culture storytelling.",
-          path: "Social media Poster /Gandhi’s Non-Violent Sneaker Slam.png",
-          badge: "Spec / Concept Work",
-          badgeClass: "badge-concept"
-        },
-        {
-          cat: "social",
-          group: "E-Commerce Social Ads",
-          title: "P9 Plus Max Wireless — 490TK Promo",
-          desc: "Clean conversion-focused product ad poster with clear pricing and CTA badge.",
-          path: "Social media Poster /P9 Plus Max Wireless .png",
-          badge: "Social Poster",
-          badgeClass: "badge-neutral"
-        },
-        {
-          cat: "social",
-          group: "Urban Tech · 11.11 Series",
-          title: "Urban Tech — AirPods 11.11 Offer (Alpine)",
-          desc: "Atmospheric mountain staging for seasonal electronics promotion.",
-          path: "Social media Poster /Your paragraph text (3).png",
-          badge: "Social Poster",
-          badgeClass: "badge-neutral"
-        },
-        {
-          cat: "social",
-          group: "Urban Tech · 11.11 Series",
-          title: "Urban Tech — AirPods 11.11 Offer (Matte Dark)",
-          desc: "Dark-mode feature-callout ad layout emphasizing battery and chipset specs.",
-          path: "Social media Poster /Your paragraph text ,.png",
-          badge: "Social Poster",
-          badgeClass: "badge-neutral"
-        },
-        {
-          cat: "social",
-          group: "Urban Tech · 11.11 Series",
-          title: "Urban Tech — AirPods 11.11 Offer (Minimal Stone)",
-          desc: "Elevated pedestal composition highlighting crisp white product silhouette.",
-          path: "Social media Poster /Your paragraph text 2.png",
-          badge: "Social Poster",
-          badgeClass: "badge-neutral"
-        },
-        {
-          cat: "social",
-          group: "Urban Tech · 11.11 Series",
-          title: "Urban Tech — AirPods Pro 11.11 Offer (Sky)",
-          desc: "Bright sky-toned hero poster with bold condensed backdrop typography.",
-          path: "Social media Poster /Your1.png",
-          badge: "Social Poster",
-          badgeClass: "badge-neutral"
-        },
+        // Social media Poster (13)
+        { cat: "social", group: "Collaborators Agency", title: "Collaborators — We Build Brands That Stand Out", desc: "Agency brand-positioning poster focused on strategy, design, and identity.", path: "Social media Poster /Collaborators Poster/Poster .png", badge: "Agency Work", badgeClass: "badge-client" },
+        { cat: "social", group: "Collaborators Agency", title: "Collaborators — New Year New Possibilities", desc: "Seasonal Bengali social creative tailored for brand engagement.", path: "Social media Poster /Collaborators Poster/Poster.png", badge: "Agency Work", badgeClass: "badge-client" },
+        { cat: "social", group: "Collaborators Agency", title: "Collaborators — Eid Mubarak", desc: "Festive greeting creative matching the agency's cohesive visual tone.", path: "Social media Poster /Collaborators Poster/chatgpt image may 27, 2026, 09_24_59 pm.png", badge: "Agency Work", badgeClass: "badge-client" },
+        { cat: "social", group: "Collaborators Agency", title: "Collaborators — Grab The Popcorn, We Build Growth", desc: "Playful visual-metaphor poster encouraging clients to focus on business while the agency drives growth.", path: "Social media Poster /Collaborators Poster/collaborators popcorn theator poster -.jpeg", badge: "Agency Work", badgeClass: "badge-client" },
+        { cat: "social", group: "Collaborators Agency", title: "Collaborators — Shubho Noboborsho", desc: "Pohela Boishakh celebration artwork with clean brand integration.", path: "Social media Poster /Collaborators Poster/collaborators post.png", badge: "Agency Work", badgeClass: "badge-client" },
+        { cat: "social", group: "Collaborators Agency", title: "Collaborators — Take A Break, We Handle Growth", desc: "Editorial character poster designed to stop the scroll and communicate agency value.", path: "Social media Poster /Collaborators Poster/relax post collaborators.jpeg", badge: "Agency Work", badgeClass: "badge-client" },
+        { cat: "social", group: "Sneaker Ad Concepts", title: "Einstein's Genius Kicks", desc: "Playful historical-mashup static poster design concept for sneaker marketing.", path: "Social media Poster /EINSTINE Genius Kicks.png", badge: "Spec / Concept Work", badgeClass: "badge-concept" },
+        { cat: "social", group: "Sneaker Ad Concepts", title: "Gandhi's Got Game", desc: "Bold creative direction study reimagining iconic sneakers with pop-culture storytelling.", path: "Social media Poster /Gandhi’s Non-Violent Sneaker Slam.png", badge: "Spec / Concept Work", badgeClass: "badge-concept" },
+        { cat: "social", group: "E-Commerce Social Ads", title: "P9 Plus Max Wireless — 490TK Promo", desc: "Clean conversion-focused product ad poster with clear pricing and CTA badge.", path: "Social media Poster /P9 Plus Max Wireless .png", badge: "Social Poster", badgeClass: "badge-neutral" },
+        { cat: "social", group: "Urban Tech · 11.11 Series", title: "Urban Tech — AirPods 11.11 Offer (Alpine)", desc: "Atmospheric mountain staging for seasonal electronics promotion.", path: "Social media Poster /Your paragraph text (3).png", badge: "Social Poster", badgeClass: "badge-neutral" },
+        { cat: "social", group: "Urban Tech · 11.11 Series", title: "Urban Tech — AirPods 11.11 Offer (Matte Dark)", desc: "Dark-mode feature-callout ad layout emphasizing battery and chipset specs.", path: "Social media Poster /Your paragraph text ,.png", badge: "Social Poster", badgeClass: "badge-neutral" },
+        { cat: "social", group: "Urban Tech · 11.11 Series", title: "Urban Tech — AirPods 11.11 Offer (Minimal Stone)", desc: "Elevated pedestal composition highlighting crisp white product silhouette.", path: "Social media Poster /Your paragraph text 2.png", badge: "Social Poster", badgeClass: "badge-neutral" },
+        { cat: "social", group: "Urban Tech · 11.11 Series", title: "Urban Tech — AirPods Pro 11.11 Offer (Sky)", desc: "Bright sky-toned hero poster with bold condensed backdrop typography.", path: "Social media Poster /Your1.png", badge: "Social Poster", badgeClass: "badge-neutral" },
 
-        // Digonto Zatra Awareness Posters (5 — Campaign / Awareness Concept)
-        {
-          cat: "digonto",
-          group: "Digonto Zatra",
-          title: "The Sky Lights Up. Their World Goes Dark.",
-          desc: "New Year fireworks wildlife awareness poster highlighting the hidden cost of noise and smoke on nesting birds.",
-          path: "Social media Poster /Digonto Zatra Posters/Somber_Nest_Still_Life_with_61ff7d2d_cleaned.jpg",
-          badge: "Campaign / Awareness Concept",
-          badgeClass: "badge-awareness"
-        },
-        {
-          cat: "digonto",
-          group: "Digonto Zatra",
-          title: "5 Sec To Win Their Attention",
-          desc: "Scroll-stopping hook-retention awareness visual explaining how strong first-frame hooks drive ad performance.",
-          path: "Social media Poster /Digonto Zatra Posters/Quala 5 sec.png",
-          badge: "Campaign / Awareness Concept",
-          badgeClass: "badge-awareness"
-        },
-        {
-          cat: "digonto",
-          group: "Digonto Zatra",
-          title: "Offers Attract, Value Builds Loyalty",
-          desc: "Visual metaphor poster contrasting short-term discount bait with sustainable brand trust.",
-          path: "Social media Poster /Digonto Zatra Posters/Red Offer att.png",
-          badge: "Campaign / Awareness Concept",
-          badgeClass: "badge-awareness"
-        },
-        {
-          cat: "digonto",
-          group: "Digonto Zatra",
-          title: "Wrong Direction, Wasted Budget",
-          desc: "Performance-marketing awareness concept illustrating how misaligned strategy drains ad spend.",
-          path: "Social media Poster /854046548_122114322177487961_264191808773168157_n.jpg",
-          badge: "Campaign / Awareness Concept",
-          badgeClass: "badge-awareness"
-        },
-        {
-          cat: "digonto",
-          group: "Digonto Zatra",
-          title: "Bad Targeting | Budget Buried",
-          desc: "Campaign-strategy awareness visual emphasizing audience precision before scaling paid media.",
-          path: "Social media Poster /854742395_122113983003487961_6392831285930490361_n.jpg",
-          badge: "Campaign / Awareness Concept",
-          badgeClass: "badge-awareness"
-        }
+        // Digonto Zatra Awareness Posters (5)
+        { cat: "digonto", group: "Digonto Zatra", title: "The Sky Lights Up. Their World Goes Dark.", desc: "New Year fireworks wildlife awareness poster highlighting the hidden cost of noise and smoke on nesting birds.", path: "Social media Poster /Digonto Zatra Posters/Somber_Nest_Still_Life_with_61ff7d2d_cleaned.jpg", badge: "Campaign / Awareness Concept", badgeClass: "badge-awareness" },
+        { cat: "digonto", group: "Digonto Zatra", title: "5 Sec To Win Their Attention", desc: "Scroll-stopping hook-retention awareness visual explaining how strong first-frame hooks drive ad performance.", path: "Social media Poster /Digonto Zatra Posters/Quala 5 sec.png", badge: "Campaign / Awareness Concept", badgeClass: "badge-awareness" },
+        { cat: "digonto", group: "Digonto Zatra", title: "Offers Attract, Value Builds Loyalty", desc: "Visual metaphor poster contrasting short-term discount bait with sustainable brand trust.", path: "Social media Poster /Digonto Zatra Posters/Red Offer att.png", badge: "Campaign / Awareness Concept", badgeClass: "badge-awareness" },
+        { cat: "digonto", group: "Digonto Zatra", title: "Wrong Direction, Wasted Budget", desc: "Performance-marketing awareness concept illustrating how misaligned strategy drains ad spend.", path: "Social media Poster /854046548_122114322177487961_264191808773168157_n.jpg", badge: "Campaign / Awareness Concept", badgeClass: "badge-awareness" },
+        { cat: "digonto", group: "Digonto Zatra", title: "Bad Targeting | Budget Buried", desc: "Campaign-strategy awareness visual emphasizing audience precision before scaling paid media.", path: "Social media Poster /854742395_122113983003487961_6392831285930490361_n.jpg", badge: "Campaign / Awareness Concept", badgeClass: "badge-awareness" }
       ];
 
       const VIDEOS = [
-        {
-          title: "Digonto Zatra — Meta Advertising Explainer",
-          desc: "Clean Bengali motion explainer breaking down Meta Ads reach, platform placement, budgeting, and targeting strategy.",
-          path: "Videos/digonto_zatra_meta_ads_polished.mp4",
-          poster: "Videos/posters/digonto_zatra_meta_ads_polished.jpg",
-          badge: "Campaign / Awareness Concept",
-          badgeClass: "badge-awareness",
-          ratio: "16:9",
-          duration: "1:21",
-          vertical: false
-        },
-        {
-          title: "New Year Fireworks Wildlife Awareness Reel",
-          desc: "Captioned vertical storytelling reel illustrating how New Year fireworks impact birds and wildlife.",
-          path: "Videos/new_year_awareness_captioned.mp4",
-          poster: "Videos/posters/new_year_awareness_captioned.jpg",
-          badge: "Campaign / Awareness Concept",
-          badgeClass: "badge-awareness",
-          ratio: "9:16",
-          duration: "0:42",
-          vertical: true
-        },
-        {
-          title: "Urban Tong — AI Content & Funnel System Reel",
-          desc: "Fast-paced vertical showcase demonstrating an AI-assisted content pipeline, marketing funnel, and brand reveal.",
-          path: "Videos/202602211012.mp4",
-          poster: "Videos/posters/202602211012.jpg",
-          badge: "AI Video & Motion",
-          badgeClass: "badge-client",
-          ratio: "9:16",
-          duration: "1:00",
-          vertical: true
-        }
+        { title: "Digonto Zatra — Meta Advertising Explainer", desc: "Clean Bengali motion explainer breaking down Meta Ads reach, platform placement, budgeting, and targeting strategy.", path: "Videos/digonto_zatra_meta_ads_polished.mp4", poster: "Videos/posters/digonto_zatra_meta_ads_polished.jpg", badge: "Campaign / Awareness Concept", badgeClass: "badge-awareness", ratio: "16:9", duration: "1:21", vertical: false },
+        { title: "New Year Fireworks Wildlife Awareness Reel", desc: "Captioned vertical storytelling reel illustrating how New Year fireworks impact birds and wildlife.", path: "Videos/new_year_awareness_captioned.mp4", poster: "Videos/posters/new_year_awareness_captioned.jpg", badge: "Campaign / Awareness Concept", badgeClass: "badge-awareness", ratio: "9:16", duration: "0:42", vertical: true },
+        { title: "Urban Tong — AI Content & Funnel System Reel", desc: "Fast-paced vertical showcase demonstrating an AI-assisted content pipeline, marketing funnel, and brand reveal.", path: "Videos/202602211012.mp4", poster: "Videos/posters/202602211012.jpg", badge: "AI Video & Motion", badgeClass: "badge-client", ratio: "9:16", duration: "1:00", vertical: true }
       ];
 
-      // State
       let activeCategory = "all";
       let activeSubfilter = "all";
       let lbItems = [];
       let lbIndex = 0;
       let touchStartX = null;
 
-      // DOM refs
       const filterBar = document.getElementById("filterBar");
       const subfilterBar = document.getElementById("subfilterBar");
       const contextBanner = document.getElementById("contextBanner");
@@ -2340,10 +1752,9 @@
           frag.appendChild(createCardElement(item, idx, items));
         });
         galleryGrid.appendChild(frag);
-        const label = activeCategory === "all"
+        galleryCount.textContent = activeCategory === "all"
           ? `Showing all ${items.length} curated items`
           : `Showing ${items.length} item${items.length === 1 ? "" : "s"}`;
-        galleryCount.textContent = label;
       }
 
       function renderDigontoSection() {
@@ -2443,7 +1854,6 @@
         });
       }
 
-      // Lightbox logic
       function renderLightboxSlide() {
         const item = lbItems[lbIndex];
         if (!item) return;
@@ -2511,13 +1921,11 @@
         if (Math.abs(dx) > 48) stepLightbox(dx < 0 ? 1 : -1);
       }, { passive: true });
 
-      // Hero portrait click opens portraits set
       heroPortraitBtn.addEventListener("click", () => {
         const portraits = GALLERY_ITEMS.filter((item) => item.cat === "portraits");
         openLightbox(portraits, 0);
       });
 
-      // Initial render
       renderFilters();
       renderSubfilters();
       renderBanner();
