@@ -1347,6 +1347,58 @@
       .folder-cards-grid, .explorer-files-grid { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; }
     }
 
+  
+    /* === FOLDER THUMBNAIL PREVIEWS === */
+    .folder-tile { padding: 0; overflow: hidden; }
+    .folder-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-elevated);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .folder-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.32s ease;
+    }
+    .folder-tile:hover .folder-thumb-wrap img { transform: scale(1.05); }
+    .folder-thumb-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(8, 11, 16, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .folder-thumb-count {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(37, 99, 235, 0.88);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .folder-tile-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 1;
+    }
+
   </style>
 </head>
 <body>
@@ -2602,59 +2654,69 @@
           title: "Client Work",
           desc: "Tap to enter client folders, apparel sets, and campaign deliverables.",
           badge: "Client Vault",
+          cover: "Clients WOrk/Cancer Guard Work/Logo Copper.png",
           children: [
             {
               id: "cg-marks",
               title: "Cancer Guard · Brand Marks",
               desc: "Shield emblems, metallic locks, and horizontal identity marks.",
+              cover: "Clients WOrk/Cancer Guard Work/Logo Copper.png",
               filter: (item) => item.cat === "clients" && item.sub === "cg-marks"
             },
             {
               id: "cg-p1",
               title: "CG · Black Scrubs (Prod 1)",
               desc: "Multi-angle studio and action shots for women's black scrub pants.",
+              cover: "Clients WOrk/Cancer Guard Work/Product 1/1st_image_logo_same_position_202607011540.jpeg",
               filter: (item) => item.cat === "clients" && item.sub === "cg-p1"
             },
             {
               id: "cg-p2",
               title: "CG · Work Denim (Prod 2)",
               desc: "Reinforced denim workwear angles and leather patch close-ups.",
+              cover: "Clients WOrk/Cancer Guard Work/Product 2/1.jpeg",
               filter: (item) => item.cat === "clients" && item.sub === "cg-p2"
             },
             {
               id: "cg-p3",
               title: "CG · Navy Scrubs (Prod 3)",
               desc: "Navy cargo scrub lookbook, mobility poses, and pocket details.",
+              cover: "Clients WOrk/Cancer Guard Work/Product 3/1.jpeg",
               filter: (item) => item.cat === "clients" && item.sub === "cg-p3"
             },
             {
               id: "cg-bootcut",
               title: "CG · Bootcut Scrub",
               desc: "Commercial front, walking profile, macro zip, and flat-lay.",
+              cover: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_commercial_product_photograph_202606190153.jpeg",
               filter: (item) => item.cat === "clients" && item.sub === "cg-bootcut"
             },
             {
               id: "cg-office",
               title: "CG · Officewear",
               desc: "Straight-leg officewear lookbook and tailored fit studies.",
+              cover: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_classic_fashion_photograph_202606190049.jpeg",
               filter: (item) => item.cat === "clients" && item.sub === "cg-office"
             },
             {
               id: "cg-elastic",
               title: "CG · Cargo Scrub (Women)",
               desc: "Forest green cargo scrubs with pocket and copper badge details.",
+              cover: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_classic_catalogue_shot_202606190215.jpeg",
               filter: (item) => item.cat === "clients" && item.sub === "cg-elastic"
             },
             {
               id: "cg-eds",
               title: "CG · EDS Zip Fly (Men)",
               desc: "Navy, teal, ceil blue colorways, and HD badge macro.",
+              cover: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190123.jpeg",
               filter: (item) => item.cat === "clients" && item.sub === "cg-eds"
             },
             {
               id: "court-marriage",
               title: "Chattogram Court Marriage Service",
               desc: "Cover banner and campaign creatives for legal trust & reach.",
+              cover: "Clients WOrk/Client of court marriage/Chattogram Court Marriage Service Trusted Benner.png",
               filter: (item) => item.cat === "clients" && item.sub === "court-marriage"
             }
           ]
@@ -2664,6 +2726,7 @@
           title: "Brand Logos",
           desc: "Identity marks and wordmarks across healthcare, retail, and creators.",
           badge: "Identity",
+          cover: "Logo/Cancer Guard.png",
           filter: (item) => item.cat === "logos"
         },
         {
@@ -2671,6 +2734,7 @@
           title: "Ad Posters",
           desc: "Destination tour posters and conversion-focused ad creatives.",
           badge: "Campaigns",
+          cover: "ads_posters/Go green post/2.png",
           filter: (item) => item.cat === "ads"
         },
         {
@@ -2678,6 +2742,7 @@
           title: "Social Media Posters",
           desc: "Collaborators agency posts, sneaker concepts, and seasonal promos.",
           badge: "Social",
+          cover: "Social media Poster /Collaborators Poster/collaborators popcorn theator poster -.jpeg",
           filter: (item) => item.cat === "social"
         },
         {
@@ -2685,6 +2750,7 @@
           title: "AI Visuals",
           desc: "Lifestyle product staging, flat-lays, and AI apparel lookbooks.",
           badge: "Generative",
+          cover: "ai_visuals/2.png",
           filter: (item) => item.cat === "ai"
         },
         {
@@ -2692,6 +2758,7 @@
           title: "Cars Posters",
           desc: "Automotive concept studies and editorial typography posters.",
           badge: "Spec Work",
+          cover: "Cars Poster Design /Cars.png",
           filter: (item) => item.cat === "cars"
         }
       ];
@@ -2712,27 +2779,42 @@
         return 0;
       }
 
+      function resolveNodeCover(node) {
+        if (node.cover) return encodeAssetPath(node.cover);
+        if (typeof node.filter === "function") {
+          const first = GALLERY_ITEMS.find(node.filter);
+          if (first) return encodeAssetPath(first.path);
+        }
+        if (Array.isArray(node.children)) {
+          for (const ch of node.children) {
+            const c = resolveNodeCover(ch);
+            if (c) return c;
+          }
+        }
+        return "";
+      }
+
       function createFolderTile(node, onOpen) {
         const total = countNodeItems(node);
+        const coverSrc = resolveNodeCover(node);
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "folder-tile";
         btn.innerHTML = `
-          <div>
-            <div class="folder-tile-top">
-              <span class="folder-tab-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
-                </svg>
-              </span>
-              <span class="folder-tile-meta">${total} ${total === 1 ? "item" : "items"}</span>
-            </div>
-            <h3 style="margin-top: 14px;">${node.title}</h3>
-            <p style="margin-top: 6px;">${node.desc}</p>
+          <div class="folder-thumb-wrap">
+            ${coverSrc ? `<img src="${coverSrc}" alt="${node.title} preview" loading="lazy" decoding="async" />` : ""}
+            <span class="folder-thumb-badge">${node.badge || "Folder"}</span>
+            <span class="folder-thumb-count">${total} ${total === 1 ? "item" : "items"}</span>
           </div>
-          <div class="folder-tile-footer">
-            <span>${node.children ? "Open Subfolders" : "Open Folder"}</span>
-            <span>&rarr;</span>
+          <div class="folder-tile-body">
+            <div>
+              <h3>${node.title}</h3>
+              <p style="margin-top: 6px;">${node.desc}</p>
+            </div>
+            <div class="folder-tile-footer">
+              <span>${node.children ? "Open Subfolders" : "Open Folder"}</span>
+              <span>&rarr;</span>
+            </div>
           </div>
         `;
         btn.addEventListener("click", () => onOpen(node));
