@@ -1,0 +1,3192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shahriar Hamim — Brand Identity, Ad Creatives &amp; Marketing Systems</title>
+  <meta name="description" content="Portfolio of Shahriar Hamim — visual designer and marketing strategist specializing in brand identity, ad posters, AI product photography, and social campaign reels." />
+  <style>
+    :root {
+      --bg: #080b10;
+      --bg-elevated: #0e131d;
+      --surface: #131926;
+      --surface-hover: #192233;
+      --text: #f3f6fb;
+      --text-soft: #c5cee0;
+      --muted: #93a0b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --amber: #3b82f6;
+      --amber-soft: rgba(59, 130, 246, 0.14);
+      --amber-border: rgba(59, 130, 246, 0.35);
+      --teal: #14b8a6;
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --teal-border: rgba(20, 184, 166, 0.35);
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --mat-bg: #f8fafc;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --max-w: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(900px 480px at 82% -120px, rgba(59, 130, 246, 0.16), transparent 65%),
+        radial-gradient(700px 420px at 10% 340px, rgba(20, 184, 166, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; }
+    a { color: inherit; }
+
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 11, 16, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      min-height: 68px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #3b82f6, #14b8a6);
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.65);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 8px;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    nav a:hover, nav a:focus-visible {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      outline: none;
+    }
+
+    /* Hero / About */
+    .hero {
+      padding: 64px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.45rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      color: var(--text-soft);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(59, 130, 246, 0.28);
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover { background: var(--surface-hover); }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .highlight-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .highlight-box strong {
+      display: block;
+      font-size: 1.02rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .highlight-box span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .hero-portrait-btn {
+      display: block;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 10px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hero-portrait-btn:hover {
+      transform: translateY(-3px);
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+
+    .hero-portrait-frame {
+      position: relative;
+      border-radius: 13px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      background: #1a2130;
+    }
+
+    .hero-portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .hero-portrait-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 6px 4px;
+      gap: 8px;
+    }
+
+    .hero-portrait-caption strong {
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .hero-portrait-caption span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-top: 6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 650px;
+      margin-top: 6px;
+      font-size: 0.96rem;
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #93c5fd;
+    }
+
+    .section-kicker.teal { color: #5eead4; }
+    .section-kicker.amber { color: #fcd34d; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-client {
+      color: #93c5fd;
+      background: var(--accent-soft);
+      border-color: rgba(59, 130, 246, 0.25);
+    }
+
+    .badge-concept {
+      color: #fde68a;
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .badge-awareness {
+      color: #5eead4;
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+    }
+
+    .badge-neutral {
+      color: var(--text-soft);
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Filter Bars */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.3);
+    }
+
+    .filter-btn.active-teal {
+      background: #0d9488;
+      color: #fff;
+      border-color: #14b8a6;
+      box-shadow: 0 6px 18px rgba(20, 184, 166, 0.28);
+    }
+
+    .filter-btn.active-amber {
+      background: #b45309;
+      color: #fff;
+      border-color: #f59e0b;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
+    }
+
+    .filter-count {
+      font-size: 0.74rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: inherit;
+    }
+
+    .filter-btn.active .filter-count,
+    .filter-btn.active-teal .filter-count,
+    .filter-btn.active-amber .filter-count {
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    .subfilter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 12px 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+    }
+
+    .subfilter-bar[hidden] { display: none; }
+
+    .subfilter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .subfilter-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .subfilter-btn.active {
+      color: #dbeafe;
+      background: var(--accent-soft);
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+
+    /* Notice banner */
+    .context-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      border: 1px solid transparent;
+    }
+
+    .context-banner[hidden] { display: none; }
+
+    .context-banner.amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: #fef3c7;
+    }
+
+    .context-banner.teal {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      color: #ccfbf1;
+    }
+
+    .context-banner strong { font-weight: 700; }
+
+    .gallery-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: inherit;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .gallery-card:hover, .gallery-card:focus-visible {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      outline: none;
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: #0e131d;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.32s ease;
+    }
+
+    .gallery-card:hover .card-media img {
+      transform: scale(1.03);
+    }
+
+    .card-media.portrait-top img {
+      object-position: center top;
+    }
+
+    .card-media.contain-dark {
+      background: #101622;
+      padding: 12px;
+    }
+
+    .card-media.contain-dark img {
+      object-fit: contain;
+    }
+
+    .card-media.light-mat {
+      background: var(--mat-bg);
+      padding: 20px;
+      aspect-ratio: 4 / 3;
+    }
+
+    .card-media.light-mat img {
+      object-fit: contain;
+    }
+
+    .card-media.banner-fit {
+      aspect-ratio: 16 / 10;
+      background: #f1f5f9;
+    }
+
+    .card-zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(8, 11, 16, 0.72);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      pointer-events: none;
+    }
+
+    .gallery-card:hover .card-zoom-hint,
+    .gallery-card:focus-visible .card-zoom-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-body {
+      padding: 13px 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-group {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .card-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .card-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Digonto Zatra Featured Strip */
+    .digonto-panel {
+      background: linear-gradient(180deg, rgba(20, 184, 166, 0.08), rgba(14, 19, 29, 0.6));
+      border: 1px solid var(--teal-border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .digonto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    /* Videos Section */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-stage {
+      background: #05070b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .video-stage.vertical {
+      background: radial-gradient(circle at center, #141c2c, #06090f);
+    }
+
+    .video-stage video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .video-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .video-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .video-specs {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .video-body h3 {
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+
+    .video-body p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .video-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .video-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .video-link:hover {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    a.contact-card:hover {
+      border-color: rgba(59, 130, 246, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .contact-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .contact-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 38px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 8, 13, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-shell {
+      position: relative;
+      width: min(1060px, 100%);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+    }
+
+    .lightbox-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .lightbox-counter {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lightbox-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lb-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease;
+    }
+
+    .lb-btn:hover { background: var(--surface-hover); }
+
+    .lightbox-stage {
+      position: relative;
+      flex: 1;
+      min-height: 280px;
+      max-height: 68vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #06090f;
+      padding: 18px 56px;
+      overflow: hidden;
+    }
+
+    .lightbox-stage.light-mat {
+      background: var(--mat-bg);
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: calc(68vh - 36px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(19, 25, 38, 0.86);
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .lb-nav:hover { background: var(--accent); border-color: var(--accent); }
+    .lb-prev { left: 10px; }
+    .lb-next { right: 10px; }
+
+    .lightbox-caption {
+      padding: 14px 18px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .lightbox-caption-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lightbox-caption h3 {
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .lightbox-caption p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .hero-portrait-btn {
+        max-width: 360px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      .hero { padding: 40px 0 36px; }
+      .highlights { grid-template-columns: 1fr; }
+      .digonto-panel { padding: 20px 16px; }
+      .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+      .digonto-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+      .lightbox { padding: 10px; }
+      .lightbox-stage { padding: 14px 12px; max-height: 62vh; }
+      .lightbox-stage img { max-height: calc(62vh - 28px); }
+      .lb-nav { width: 36px; height: 36px; font-size: 1.15rem; }
+      .lb-prev { left: 6px; }
+      .lb-next { right: 6px; }
+      nav a { padding: 6px 8px; font-size: 0.84rem; }
+    }
+  
+    /* === HAMIM PATCH: LIGHT/DARK + SWITCH + GLASS SOCIALS === */
+    :root, :root[data-theme="dark"] {
+      --header-bg: rgba(8, 11, 16, 0.82);
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.16);
+    }
+    :root[data-theme="light"] {
+      --bg: #f4f7fc;
+      --bg-elevated: #eaf0fa;
+      --surface: #ffffff;
+      --surface-hover: #f1f5f9;
+      --header-bg: rgba(244, 247, 252, 0.88);
+      --text: #0f172a;
+      --text-soft: #1e293b;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --amber: #2563eb;
+      --amber-soft: rgba(37, 99, 235, 0.12);
+      --amber-border: rgba(37, 99, 235, 0.32);
+      --border: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --glass-bg: rgba(15, 23, 42, 0.04);
+      --glass-border: rgba(15, 23, 42, 0.14);
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+    .site-header { background: var(--header-bg) !important; }
+    body { transition: background 0.3s ease, color 0.3s ease; }
+
+    /* Icon-based Switch Toggle */
+    .theme-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 56px;
+      height: 30px;
+      padding: 4px 6px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      cursor: pointer;
+      color: var(--text);
+      margin-left: 8px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .theme-switch:hover { border-color: var(--accent); }
+    .theme-switch svg { width: 14px; height: 14px; z-index: 2; }
+    .theme-switch .switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      transition: transform 0.25s ease;
+      z-index: 1;
+    }
+    :root[data-theme="light"] .theme-switch .switch-thumb {
+      transform: translateX(26px);
+    }
+
+    /* Glassmorphism Social Icon Links */
+    .glass-socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .glass-social-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 11px 18px; border-radius: 14px;
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 600;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .glass-social-btn:hover {
+      transform: translateY(-2px); border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+  
+    /* === STRUCTURED CONTACT SECTION === */
+    .contact-grid-clean {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .contact-card-clean {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    a.contact-card-clean:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+    .cc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cc-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .cc-action {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .cc-value {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .contact-bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .contact-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .contact-cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .contact-cta-primary:hover {
+      transform: translateY(-2px);
+      background: var(--accent-hover);
+    }
+    .glass-socials-clean {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+  
+    /* === MEDIUM CIRCULAR TRANSPARENT CURSOR === */
+    @media (hover: hover) and (pointer: fine) {
+      body, a, button, .gallery-card, .hero-portrait-btn { cursor: none; }
+    }
+    .hamim-cursor-dot, .hamim-cursor-ring {
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+    .hamim-cursor-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+    }
+    .hamim-cursor-ring {
+      width: 26px;
+      height: 26px;
+      border: 1.5px solid rgba(59, 130, 246, 0.72);
+      background: rgba(59, 130, 246, 0.06);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      transition: width 0.2s ease, height 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.18s ease;
+    }
+    .hamim-cursor-ring.is-hover {
+      width: 48px;
+      height: 48px;
+      background: rgba(59, 130, 246, 0.14);
+      border-color: var(--accent);
+    }
+
+  
+    
+
+  
+    /* === INTERACTIVE FOLDER EXPLORER UI === */
+    .explorer-shell {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .explorer-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .explorer-nav-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .explorer-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .explorer-back-btn:hover:not(:disabled) {
+      transform: translateX(-2px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+    .explorer-back-btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .breadcrumb-trail {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+    .crumb-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .crumb-btn:hover { color: var(--text); background: var(--glass-bg); }
+    .crumb-btn.is-current { color: var(--accent); background: var(--accent-soft); }
+    .crumb-sep { color: var(--muted); font-size: 0.82rem; }
+    .explorer-search {
+      min-width: 220px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .explorer-search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .folder-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
+      animation: explorerFade 0.24s ease;
+    }
+    @keyframes explorerFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .folder-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      width: 100%;
+      padding: 22px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .folder-tile:hover, .folder-tile:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      box-shadow: 0 18px 36px rgba(37, 99, 235, 0.16);
+      outline: none;
+    }
+    .folder-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .folder-tab-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.32);
+      color: var(--accent);
+    }
+    .folder-tile-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .folder-tile h3 { font-size: 1.12rem; line-height: 1.25; }
+    .folder-tile p { font-size: 0.86rem; color: var(--muted); line-height: 1.45; }
+    .folder-tile-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .explorer-files-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 18px;
+      animation: explorerFade 0.24s ease;
+    }
+    .explorer-empty {
+      text-align: center;
+      padding: 42px 20px;
+      color: var(--muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: 16px;
+    }
+    @media (max-width: 640px) {
+      .explorer-shell { padding: 16px; border-radius: 16px; }
+      .explorer-search { width: 100%; }
+      .folder-cards-grid, .explorer-files-grid { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; }
+    }
+
+  
+    /* === FOLDER THUMBNAIL PREVIEWS === */
+    .folder-tile { padding: 0; overflow: hidden; }
+    .folder-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-elevated);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .folder-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.32s ease;
+    }
+    .folder-tile:hover .folder-thumb-wrap img { transform: scale(1.05); }
+    .folder-thumb-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(8, 11, 16, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .folder-thumb-count {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(37, 99, 235, 0.88);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .folder-tile-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 1;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="hamim-cursor-dot" id="hamimCursorDot" aria-hidden="true"></div>
+  <div class="hamim-cursor-ring" id="hamimCursorRing" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#about">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Shahriar Hamim</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#digonto-zatra">Digonto Zatra</a>
+        <a href="#videos">Videos</a>
+        <a href="#contact">Contact</a>
+              <button class="theme-switch" type="button" id="themeToggle" aria-label="Toggle light and dark mode">
+          <span class="switch-thumb" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / About -->
+    <section class="hero" id="about" style="border-top: none;">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Brand Designer &middot; Ad Creatives &middot; Marketing Systems</span>
+          <h1>Brand Identity, Ad Creatives &amp; Visual Systems That Convert.</h1>
+          <p class="hero-lead">
+            I&rsquo;m <strong>Shahriar Hamim</strong> &mdash; a visual designer and marketing strategist based in Chattogram, Bangladesh. I craft brand identities, high-converting static poster designs, AI product photography, and campaign reels for businesses and agencies.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#gallery">Explore Portfolio</a>
+            <a class="btn btn-secondary" href="#videos">Watch Video Reels</a>
+          </div>
+          <div class="highlights">
+            <div class="highlight-box">
+              <strong>11+ Brand Identities</strong>
+              <span>Logos, marks &amp; visual guidelines</span>
+            </div>
+            <div class="highlight-box">
+              <strong>Client Apparel &amp; Ads</strong>
+              <span>Curated multi-angle Cancer Guard sets</span>
+            </div>
+            <div class="highlight-box">
+              <strong>AI Visuals &amp; Reels</strong>
+              <span>Product scenes, posters &amp; motion ads</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="hero-portrait-btn" type="button" id="heroPortraitBtn" aria-label="Open portrait of Shahriar Hamim in lightbox">
+          <div class="hero-portrait-frame">
+            <img id="heroPortraitImg" src="./assets/portfolio_assets/1%20MY%20Picture%20/Screenshot%202025-11-19%20182741.png" alt="Rooftop portrait of Shahriar Hamim in purple panjabi" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-portrait-caption">
+            <strong>Shahriar Hamim</strong>
+            <span>View Portrait</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Filterable Portfolio Gallery -->
+    <section id="gallery">
+                  <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Interactive Vault</span>
+            <h2>Creative Folders</h2>
+            <p>Nothing is dumped on the main page. Tap any folder to step inside, explore subfolders, and inspect creatives in full screen.</p>
+          </div>
+        </div>
+
+        <div class="explorer-shell" id="folderExplorer">
+          <div class="explorer-topbar">
+            <div class="explorer-nav-left">
+              <button class="explorer-back-btn" type="button" id="explorerBackBtn" disabled>&larr; Back</button>
+              <div class="breadcrumb-trail" id="breadcrumbTrail" aria-label="Folder path"></div>
+            </div>
+            <input class="explorer-search" type="search" id="explorerSearch" placeholder="Search inside folders..." aria-label="Search portfolio items" />
+          </div>
+          <div id="explorerStage"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated Digonto Zatra Awareness Section -->
+    <section id="digonto-zatra">
+      <div class="wrap">
+        <div class="digonto-panel">
+          <div class="section-head" style="margin-bottom: 0;">
+            <div>
+              <span class="section-kicker teal">Digonto Zatra · Campaign &amp; Social Creatives</span>
+              <h2>Digonto Zatra Posters &amp; Ad Creatives</h2>
+              <p>Social media posters and ad campaign creatives crafted for Digonto Zatra, spanning New Year wildlife awareness and performance-marketing concepts.</p>
+            </div>
+            <span class="badge badge-awareness">Campaign / Awareness Concept</span>
+          </div>
+          <div class="digonto-grid" id="digontoGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section id="videos">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Motion &amp; Reels</span>
+            <h2>Video Showcase</h2>
+            <p>Direct HTML5 embeds with poster thumbnails (no autoplay) plus safe new-tab links and download options for smooth viewing on any device.</p>
+          </div>
+        </div>
+        <div class="videos-grid" id="videosGrid"></div>
+      </div>
+    </section>
+
+        <!-- Contact Section -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Get In Touch</span>
+            <h2>Contact</h2>
+            <p>Open for brand identity projects, ad creative packages, AI product visuals, and agency collaborations.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid-clean">
+          <a class="contact-card-clean" href="mailto:shahriarhamim8@gmail.com">
+            <div class="cc-top">
+              <span class="cc-label">Email</span>
+              <span class="cc-action">Send Mail &#8599;</span>
+            </div>
+            <span class="cc-value">shahriarhamim8@gmail.com</span>
+          </a>
+
+          <a class="contact-card-clean" href="https://wa.me/8801850647735" target="_blank" rel="noopener noreferrer">
+            <div class="cc-top">
+              <span class="cc-label">WhatsApp</span>
+              <span class="cc-action">Chat Now &#8599;</span>
+            </div>
+            <span class="cc-value">+880 1850-647735</span>
+          </a>
+        </div>
+
+        <div class="contact-bottom-bar">
+          <div class="contact-cta-group">
+            <a class="contact-cta-primary" href="https://wa.me/8801850647735" target="_blank" rel="noopener noreferrer">
+              Message on WhatsApp
+            </a>
+            <a class="glass-social-btn" href="mailto:shahriarhamim8@gmail.com">
+              Email Directly
+            </a>
+          </div>
+
+          <div class="glass-socials-clean" aria-label="Social media profiles">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="glass-social-btn" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+              <span>Facebook</span>
+            </a>
+            <a href="https://www.linkedin.com/in/shahriar-hamim-h25/" target="_blank" rel="noopener noreferrer" class="glass-social-btn" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-9.5 6.5H6.8V18h2.7V9.5zm-1.35-4a1.58 1.58 0 1 0 0 3.16 1.58 1.58 0 0 0 0-3.16zM18 13.1c0-2.4-1.28-3.52-2.99-3.52-1.38 0-2 .76-2.34 1.29V9.5h-2.7c.04.8 0 8.5 0 8.5h2.7v-4.75c0-.25.02-.5.1-.68.2-.5.67-1.02 1.45-1.02 1.02 0 1.43.78 1.43 1.92V18H18v-4.9z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="glass-social-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Shahriar Hamim. All rights reserved.</span>
+      <span>Brand Identity &middot; Ad Creatives &middot; AI Product Visuals</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-hidden="true">
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <span class="lightbox-counter" id="lbCounter">1 / 1</span>
+        <div class="lightbox-actions">
+          <a class="lb-btn" id="lbOpenFull" href="#" target="_blank" rel="noopener noreferrer">Open Full Image &#8599;</a>
+          <button class="lb-btn" id="lbClose" type="button" aria-label="Close lightbox">Close &times;</button>
+        </div>
+      </div>
+      <div class="lightbox-stage" id="lbStage">
+        <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous image">&#8249;</button>
+        <img id="lbImg" src="" alt="" />
+        <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next image">&#8250;</button>
+      </div>
+      <div class="lightbox-caption">
+        <div class="lightbox-caption-top">
+          <span class="badge" id="lbBadge"></span>
+          <h3 id="lbTitle"></h3>
+        </div>
+        <p id="lbDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const BASE = "./assets/portfolio_assets/";
+
+      function encodeAssetPath(relPath) {
+        return BASE + relPath.split("/").map(encodeURIComponent).join("/");
+      }
+
+      const CATEGORIES = [
+        { id: "all", label: "All", tone: "blue" },
+        { id: "clients", label: "Client Work", tone: "blue" },
+        { id: "logos", label: "Logos", tone: "blue" },
+        { id: "ads", label: "Ad Posters", tone: "blue" },
+        { id: "social", label: "Social Media", tone: "blue" },
+        { id: "digonto", label: "Digonto Zatra", tone: "teal" },
+        { id: "ai", label: "AI Visuals", tone: "blue" },
+        { id: "cars", label: "Cars Posters", tone: "amber" },
+        { id: "portraits", label: "My Portraits", tone: "blue" }
+      ];
+
+      const CLIENT_SUBFILTERS = [
+        { id: "all", label: "All Client Work" },
+        { id: "cg-marks", label: "Cancer Guard · Brand Marks" },
+        { id: "cg-p1", label: "CG · Black Scrubs (Prod 1)" },
+        { id: "cg-p2", label: "CG · Work Denim (Prod 2)" },
+        { id: "cg-p3", label: "CG · Navy Scrubs (Prod 3)" },
+        { id: "cg-bootcut", label: "CG · Bootcut Scrub" },
+        { id: "cg-office", label: "CG · Officewear" },
+        { id: "cg-elastic", label: "CG · Cargo Scrub (Women)" },
+        { id: "cg-eds", label: "CG · EDS Zip Fly (Men)" },
+        { id: "court-marriage", label: "Court Marriage Service" }
+      ];
+
+      const GALLERY_ITEMS = [
+        // 1 MY Picture (4)
+
+        // ads_posters / Go green post (4)
+        {
+          cat: "ads",
+          group: "Go Green Travel",
+          title: "Go Green Travel — Rangamati Day Tour",
+          desc: "Destination static poster design highlighting itinerary, pricing, and booking contact.",
+          path: "ads_posters/Go green post/1.png",
+          badge: "Ad Creative",
+          badgeClass: "badge-client"
+        },
+        {
+          cat: "ads",
+          group: "Go Green Travel",
+          title: "Go Green Travel — Cox's Bazar Day Tour",
+          desc: "Promotional travel poster showcasing coastal tour highlights and call to action.",
+          path: "ads_posters/Go green post/2.png",
+          badge: "Ad Creative",
+          badgeClass: "badge-client"
+        },
+        {
+          cat: "ads",
+          group: "Go Green Travel",
+          title: "Go Green Travel — Sitakunda Day Tour",
+          desc: "Hill-trail campaign poster with vibrant contrast and scannable package pricing.",
+          path: "ads_posters/Go green post/3.png",
+          badge: "Ad Creative",
+          badgeClass: "badge-client"
+        },
+        {
+          cat: "ads",
+          group: "Go Green Travel",
+          title: "Go Green Travel — Bandarban Day Tour",
+          desc: "High-impact scenic ad poster tailored for social feed bookings.",
+          path: "ads_posters/Go green post/4.png",
+          badge: "Ad Creative",
+          badgeClass: "badge-client"
+        },
+
+        // ai_visuals (14)
+        {
+          cat: "ai", sub: "ai-lily",
+          group: "Lily Hair Care · AI Product",
+          title: "Lily Almond & Honey — Warm Desk Scene",
+          desc: "AI-staged lifestyle product scene pairing warm morning tones and natural props.",
+          path: "ai_visuals/1.png",
+          badge: "AI Visual",
+          badgeClass: "badge-neutral"
+        },
+        {
+          cat: "ai", sub: "ai-lily",
+          group: "Lily Hair Care · AI Product",
+          title: "Lily Almond & Honey — Dark Botanical Flat-Lay",
+          desc: "Moody studio composition highlighting raw almond and honey ingredients.",
+          path: "ai_visuals/2.png",
+          badge: "AI Visual",
+          badgeClass: "badge-neutral"
+        },
+        {
+          cat: "ai", sub: "ai-lily",
+          group: "Lily Hair Care · AI Product",
+          title: "Lily Almond & Honey — Minimal Workspace",
+          desc: "Sunlit editorial desk setup tailored for everyday routine storytelling.",
+          path: "ai_visuals/3.png",
+          badge: "AI Visual",
+          badgeClass: "badge-neutral"
+        },
+        {
+          cat: "ai", sub: "ai-lily",
+          group: "Lily Hair Care · AI Product",
+          title: "Lily Almond & Honey — Stone Spa Flat-Lay",
+          desc: "Natural slate, fern, and wooden comb styling for organic brand feel.",
+          path: "ai_visuals/4.png",
+          badge: "AI Visual",
+          badgeClass: "badge-neutral"
+        },
+        {
+          cat: "ai", sub: "ai-lily",
+          group: "Lily Hair Care · AI Product",
+          title: "Lily Almond & Honey — Satin Vanity Scene",
+          desc: "Soft luxury drapery with candle glow and minimalist accessories.",
+          path: "ai_visuals/5.png",
+          badge: "AI Visual",
+          badgeClass: "badge-neutral"
+        },
+        {
+          cat: "ai", sub: "ai-lily",
+          group: "Lily Hair Care · AI Product",
+          title: "Lily Almond & Honey — Bathside Editorial",
+          desc: "Airy bathroom environment built for clean e-commerce product framing.",
+          path: "ai_visuals/6.png",
+          badge: "AI Visual",
+          badgeClass: "badge-neutral"
+        },
+        {
+          cat: "ai", sub: "ai-lily",
+          group: "Lily Hair Care · AI Product",
+          title: "Lily Almond & Honey — Mirror & Linen Shot",
+          desc: "Bright vanity angle pairing towel textures and whole almonds.",
+          path: "ai_visuals/7.png",
+          badge: "AI Visual",
+          badgeClass: "badge-neutral"
+        },
+        {
+          cat: "ai", sub: "ai-lily",
+          group: "Lily Hair Care · AI Product",
+          title: "Lily Almond & Honey — Spa Towel Composition",
+          desc: "Balanced product showcase designed for social carousels and ads.",
+          path: "ai_visuals/8.png",
+          badge: "AI Visual",
+          badgeClass: "badge-neutral"
+        },
+        {
+          cat: "ai", sub: "ai-lily",
+          group: "AI Apparel Visuals",
+          title: "Emerald Embroidered Suit",
+          desc: "AI-generated luxury interior mannequin shoot for clothing e-commerce.",
+          path: "ai_visuals/IMG-20251121-WA0016.jpg.jpeg",
+          badge: "AI Visual",
+          badgeClass: "badge-neutral"
+        },
+        {
+          cat: "ai", sub: "ai-lily",
+          group: "AI Apparel Visuals",
+          title: "Yellow Floral Shalwar Kameez — Look 1",
+          desc: "Daylight studio apparel staging with minimal botanical props.",
+          path: "ai_visuals/IMG-20251121-WA0018.jpg.jpeg",
+          badge: "AI Visual",
+          badgeClass: "badge-neutral"
+        },
+        {
+          cat: "ai", sub: "ai-lily",
+          group: "AI Apparel Visuals",
+          title: "Yellow Floral Shalwar Kameez — Look 2",
+          desc: "Alternate angle daylight catalogue shot for clothing store listings.",
+          path: "ai_visuals/IMG-20251121-WA0019.jpg.jpeg",
+          badge: "AI Visual",
+          badgeClass: "badge-neutral"
+        },
+        {
+          cat: "ai", sub: "ai-lily",
+          group: "AI Apparel Visuals",
+          title: "Burgundy Velvet Gown",
+          desc: "Warm chandelier-lit editorial scene emphasizing velvet embroidery texture.",
+          path: "ai_visuals/IMG-20251121-WA0021.jpg.jpeg",
+          badge: "AI Visual",
+          badgeClass: "badge-neutral"
+        },
+        {
+          cat: "ai", sub: "ai-lily",
+          group: "AI Apparel Visuals",
+          title: "Crimson Bridal Lehenga",
+          desc: "Grand ballroom AI product visualization for bridal fashion marketing.",
+          path: "ai_visuals/IMG-20251121-WA0022.jpg.jpeg",
+          badge: "AI Visual",
+          badgeClass: "badge-neutral"
+        },
+        {
+          cat: "ai", sub: "ai-lily",
+          group: "AI Apparel Visuals",
+          title: "Teal Embroidered Suit",
+          desc: "Rich heritage-toned interior mockup for festive apparel promotion.",
+          path: "ai_visuals/IMG-20251121-WA0025.jpg.jpeg",
+          badge: "AI Visual",
+          badgeClass: "badge-neutral"
+        },
+
+        // Cars Poster Design (6 - Spec / Concept Work)
+        {
+          cat: "cars",
+          group: "Automotive Concepts",
+          title: "Porsche 911 GT3 RS",
+          desc: "Independent automotive static poster design study exploring editorial typography.",
+          path: "Cars Poster Design /Cars.png",
+          badge: "Spec / Concept Work",
+          badgeClass: "badge-concept"
+        },
+        {
+          cat: "cars",
+          group: "Automotive Concepts",
+          title: "Toyota Supra — Performance Refined",
+          desc: "Bold crimson studio lighting and clean spec-sheet layout concept.",
+          path: "Cars Poster Design /Cars2.png",
+          badge: "Spec / Concept Work",
+          badgeClass: "badge-concept"
+        },
+        {
+          cat: "cars",
+          group: "Automotive Concepts",
+          title: "Ford Mustang — Mustang Freedom",
+          desc: "Dynamic street-energy composition layering headline typography behind the vehicle.",
+          path: "Cars Poster Design /cars3.png",
+          badge: "Spec / Concept Work",
+          badgeClass: "badge-concept"
+        },
+        {
+          cat: "cars",
+          group: "Automotive Concepts",
+          title: "Toyota Supra MK4",
+          desc: "High-contrast monochrome and ice-blue tribute poster concept.",
+          path: "Cars Poster Design /Cars4.png",
+          badge: "Spec / Concept Work",
+          badgeClass: "badge-concept"
+        },
+        {
+          cat: "cars",
+          group: "Automotive Concepts",
+          title: "BMW M4 Coupe",
+          desc: "Industrial concrete backdrop with inset detail angles and bold type.",
+          path: "Cars Poster Design /Cars5.png",
+          badge: "Spec / Concept Work",
+          badgeClass: "badge-concept"
+        },
+        {
+          cat: "cars",
+          group: "Automotive Concepts",
+          title: "Jeep Wrangler — Unleash Off-Road Freedom",
+          desc: "Adventure-focused automotive ad poster concept built for high visual contrast.",
+          path: "Cars Poster Design /Vehicles  creative design car.png",
+          badge: "Spec / Concept Work",
+          badgeClass: "badge-concept"
+        },
+
+        // Clients WOrk — Cancer Guard Brand Marks (3)
+        {
+          cat: "clients",
+          sub: "cg-marks",
+          group: "Cancer Guard · Brand Marks",
+          title: "Cancer Guard — Copper Shield Emblem",
+          desc: "Metallic copper brand mark combining shield geometry with a DNA helix monogram.",
+          path: "Clients WOrk/Cancer Guard Work/Logo Copper.png",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          lightMat: true
+        },
+        {
+          cat: "clients",
+          sub: "cg-marks",
+          group: "Cancer Guard · Brand Marks",
+          title: "Cancer Guard — Silver Shield Emblem",
+          desc: "Monochrome silver emblem variation engineered for dark apparel and print tags.",
+          path: "Clients WOrk/Cancer Guard Work/Logo Silver.png",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          lightMat: true
+        },
+        {
+          cat: "clients",
+          sub: "cg-marks",
+          group: "Cancer Guard · Brand Marks",
+          title: "Cancer Guard — Horizontal Gold Lockup",
+          desc: "Clean horizontal wordmark lockup for web headers, banners, and packaging.",
+          path: "Clients WOrk/Cancer Guard Work/image.png_202606262352.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          lightMat: true
+        },
+
+        // Cancer Guard — Product 1: Women's Black Scrub Pants (4 curated)
+        {
+          cat: "clients",
+          sub: "cg-p1",
+          group: "CG · Black Scrubs (Prod 1)",
+          title: "Front & Back Studio View",
+          desc: "Dual-angle e-commerce showcase showing fit consistency and rear badge placement.",
+          path: "Clients WOrk/Cancer Guard Work/Product 1/1st_image_logo_same_position_202607011540.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          portraitTop: true
+        },
+        {
+          cat: "clients",
+          sub: "cg-p1",
+          group: "CG · Black Scrubs (Prod 1)",
+          title: "Dynamic Action Fit",
+          desc: "Movement-focused lifestyle render demonstrating stretch and comfort.",
+          path: "Clients WOrk/Cancer Guard Work/Product 1/1st_image_logo_place_2K_202607020029.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          portraitTop: true
+        },
+        {
+          cat: "clients",
+          sub: "cg-p1",
+          group: "CG · Black Scrubs (Prod 1)",
+          title: "Front Pocket & Badge Detail",
+          desc: "Medium close-up emphasizing drawstring, pocket stitching, and Cancer Guard emblem.",
+          path: "Clients WOrk/Cancer Guard Work/Product 1/Black_medical_scrub_pants_studio_202607011646.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client"
+        },
+        {
+          cat: "clients",
+          sub: "cg-p1",
+          group: "CG · Black Scrubs (Prod 1)",
+          title: "Rear Copper Emblem Macro",
+          desc: "High-detail rear macro focusing on seam finish and metallic copper badge.",
+          path: "Clients WOrk/Cancer Guard Work/Product 1/eikhane_pichone_je_cancer_gurad_202606260024.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client"
+        },
+
+        // Cancer Guard — Product 2: Men's Reinforced Denim Work Pants (4 curated)
+        {
+          cat: "clients",
+          sub: "cg-p2",
+          group: "CG · Work Denim (Prod 2)",
+          title: "Full-Length Front Studio",
+          desc: "Clean catalogue front view highlighting reinforced knee panel construction.",
+          path: "Clients WOrk/Cancer Guard Work/Product 2/1.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          portraitTop: true
+        },
+        {
+          cat: "clients",
+          sub: "cg-p2",
+          group: "CG · Work Denim (Prod 2)",
+          title: "Three-Quarter Motion Angle",
+          desc: "Natural walking pose showing drape, panel contrast, and boot pairing.",
+          path: "Clients WOrk/Cancer Guard Work/Product 2/3.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          portraitTop: true
+        },
+        {
+          cat: "clients",
+          sub: "cg-p2",
+          group: "CG · Work Denim (Prod 2)",
+          title: "Full-Length Rear View",
+          desc: "Rear studio angle highlighting reinforced utility pockets and clean fit.",
+          path: "Clients WOrk/Cancer Guard Work/Product 2/7.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          portraitTop: true
+        },
+        {
+          cat: "clients",
+          sub: "cg-p2",
+          group: "CG · Work Denim (Prod 2)",
+          title: "Leather Brand Patch Macro",
+          desc: "Close-up detail shot showcasing the debossed Cancer Guard leather waistband patch.",
+          path: "Clients WOrk/Cancer Guard Work/Product 2/9.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client"
+        },
+
+        // Cancer Guard — Product 3: Men's Navy Cargo Scrub Pants (4 curated)
+        {
+          cat: "clients",
+          sub: "cg-p3",
+          group: "CG · Navy Scrubs (Prod 3)",
+          title: "Full-Length Front Studio",
+          desc: "Crisp front lookbook render for the men's navy cargo scrub line.",
+          path: "Clients WOrk/Cancer Guard Work/Product 3/1.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          portraitTop: true
+        },
+        {
+          cat: "clients",
+          sub: "cg-p3",
+          group: "CG · Navy Scrubs (Prod 3)",
+          title: "Seated Mobility Pose",
+          desc: "Editorial seated shot demonstrating comfort and tailored ankle fit.",
+          path: "Clients WOrk/Cancer Guard Work/Product 3/3.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          portraitTop: true
+        },
+        {
+          cat: "clients",
+          sub: "cg-p3",
+          group: "CG · Navy Scrubs (Prod 3)",
+          title: "Cargo Pocket Utility Detail",
+          desc: "In-use pocket close-up showing smartphone fit and woven emblem placement.",
+          path: "Clients WOrk/Cancer Guard Work/Product 3/6.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client"
+        },
+        {
+          cat: "clients",
+          sub: "cg-p3",
+          group: "CG · Navy Scrubs (Prod 3)",
+          title: "Rear Badge Close-Up",
+          desc: "Rear waistband and pocket finish with centered Cancer Guard emblem.",
+          path: "Clients WOrk/Cancer Guard Work/Product 3/eikhane_pichone_je_cancer_gurad_202606260042.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client"
+        },
+
+        // Cancer Guard — Women's Bootcut Scrub Pant (4 curated)
+        {
+          cat: "clients",
+          sub: "cg-bootcut",
+          group: "CG · Bootcut Scrub",
+          title: "Commercial Front View",
+          desc: "Studio front catalogue photograph highlighting the bootcut silhouette.",
+          path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_commercial_product_photograph_202606190153.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          portraitTop: true
+        },
+        {
+          cat: "clients",
+          sub: "cg-bootcut",
+          group: "CG · Bootcut Scrub",
+          title: "Catalogue Walking Profile",
+          desc: "Three-quarter movement shot capturing leg flare and drawstring fit.",
+          path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_fashion_catalogue_photograph_202606190152.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          portraitTop: true
+        },
+        {
+          cat: "clients",
+          sub: "cg-bootcut",
+          group: "CG · Bootcut Scrub",
+          title: "Zipper Pocket Macro Detail",
+          desc: "Macro utility shot illustrating secure side-zip storage and fabric weave.",
+          path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_close-up_macro_detail_shot_202606190155.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client"
+        },
+        {
+          cat: "clients",
+          sub: "cg-bootcut",
+          group: "CG · Bootcut Scrub",
+          title: "Isolated Flat-Lay Product Shot",
+          desc: "Clean standalone flat-lay ideal for e-commerce thumbnails and grids.",
+          path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/eta_full_pant_ta_daw_202606190203.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client"
+        },
+
+        // Cancer Guard — Women's Straight Leg Officewear Pants (4 curated)
+        {
+          cat: "clients",
+          sub: "cg-office",
+          group: "CG · Officewear",
+          title: "Classic Front Lookbook",
+          desc: "Tailored officewear silhouette presented in neutral commercial studio lighting.",
+          path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_classic_fashion_photograph_202606190049.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          portraitTop: true
+        },
+        {
+          cat: "clients",
+          sub: "cg-office",
+          group: "CG · Officewear",
+          title: "Walking Stride Profile",
+          desc: "Side-stride view emphasizing clean straight-leg drape and professional finish.",
+          path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_fashion_photograph_capturing_202606190030.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          portraitTop: true
+        },
+        {
+          cat: "clients",
+          sub: "cg-office",
+          group: "CG · Officewear",
+          title: "Seated Editorial Pose",
+          desc: "Relaxed studio cube pose showcasing crease resistance and fit.",
+          path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_medium-full_shot_taken_from_202606190032.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          portraitTop: true
+        },
+        {
+          cat: "clients",
+          sub: "cg-office",
+          group: "CG · Officewear",
+          title: "Rear Silhouette Fit",
+          desc: "Cropped rear-angle view highlighting waist contour and vertical leg line.",
+          path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_close-up,_cropped_shot_of_202606190039.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client"
+        },
+
+        // Cancer Guard — Elastic Waist Cargo Scrubs (Women) (4 curated)
+        {
+          cat: "clients",
+          sub: "cg-elastic",
+          group: "CG · Cargo Scrub (Women)",
+          title: "Full-Length Forest Green Front",
+          desc: "Full catalogue front view showcasing the elastic-waist cargo scrub fit.",
+          path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_classic_catalogue_shot_202606190215.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          portraitTop: true
+        },
+        {
+          cat: "clients",
+          sub: "cg-elastic",
+          group: "CG · Cargo Scrub (Women)",
+          title: "Dynamic Side-Step Pose",
+          desc: "Three-quarter angle emphasizing flexible drape and utility cargo pockets.",
+          path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_fashion_catalogue_photograph_202606190210.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          portraitTop: true
+        },
+        {
+          cat: "clients",
+          sub: "cg-elastic",
+          group: "CG · Cargo Scrub (Women)",
+          title: "Cargo Pocket & Emblem Detail",
+          desc: "High-detail studio crop highlighting pocket construction and subtle branding.",
+          path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_close-up,_high-detail_product_photograph_202606232134.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client"
+        },
+        {
+          cat: "clients",
+          sub: "cg-elastic",
+          group: "CG · Cargo Scrub (Women)",
+          title: "Rear Pocket Copper Badge",
+          desc: "Macro back-pocket stitch and metallic badge application on forest green twill.",
+          path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/ekhn_ei_brand_batch_er_202606232104.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client"
+        },
+
+        // Cancer Guard — Men's EDS Signature Zip Fly Cargo Scrub Pant (4 curated)
+        {
+          cat: "clients",
+          sub: "cg-eds",
+          group: "CG · EDS Zip Fly (Men)",
+          title: "Navy Colorway — Front Studio",
+          desc: "Core navy colorway photographed with consistent studio lighting and framing.",
+          path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190123.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          portraitTop: true
+        },
+        {
+          cat: "clients",
+          sub: "cg-eds",
+          group: "CG · EDS Zip Fly (Men)",
+          title: "Teal Colorway — Front Studio",
+          desc: "Teal variant prepared for multi-colorway product selector pages.",
+          path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_full-length_catalogue_photograph_capturing_202606190122.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          portraitTop: true
+        },
+        {
+          cat: "clients",
+          sub: "cg-eds",
+          group: "CG · EDS Zip Fly (Men)",
+          title: "Ceil Blue Colorway — Front Studio",
+          desc: "Light medical blue colorway maintaining identical pose and shadow geometry.",
+          path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_full-length_studio_product_photograph_202606190102.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          portraitTop: true
+        },
+        {
+          cat: "clients",
+          sub: "cg-eds",
+          group: "CG · EDS Zip Fly (Men)",
+          title: "HD Copper Pocket Badge Macro",
+          desc: "Ultra-sharp macro emphasizing woven texture and copper shield patch branding.",
+          path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_high-definition_close-up_product_photography_202606270252.jpeg",
+          badge: "Client Work",
+          badgeClass: "badge-client"
+        },
+
+        // Chattogram Court Marriage Service (4)
+        {
+          cat: "clients",
+          sub: "court-marriage",
+          group: "Chattogram Court Marriage Service",
+          title: "Facebook Cover Banner",
+          desc: "Branded page cover banner communicating legal clarity, trust, and direct contact info.",
+          path: "Clients WOrk/Client of court marriage/Chattogram Court Marriage Service Trusted Benner.png",
+          badge: "Client Work",
+          badgeClass: "badge-client",
+          bannerFit: true
+        },
+        {
+          cat: "clients",
+          sub: "court-marriage",
+          group: "Chattogram Court Marriage Service",
+          title: "Service Campaign Creative 1",
+          desc: "Social media campaign visual designed for audience trust and inquiries.",
+          path: "Clients WOrk/Client of court marriage/Your paragraph text (1).png",
+          badge: "Client Work",
+          badgeClass: "badge-client"
+        },
+        {
+          cat: "clients",
+          sub: "court-marriage",
+          group: "Chattogram Court Marriage Service",
+          title: "Service Campaign Creative 2",
+          desc: "Emotional storytelling post crafted for high organic reach on Facebook.",
+          path: "Clients WOrk/Client of court marriage/Your paragraph text (2).png",
+          badge: "Client Work",
+          badgeClass: "badge-client"
+        },
+        {
+          cat: "clients",
+          sub: "court-marriage",
+          group: "Chattogram Court Marriage Service",
+          title: "Nationwide Reach Campaign Creative",
+          desc: "Regional awareness poster covering Teknaf to Tetulia service accessibility.",
+          path: "Clients WOrk/Client of court marriage/Your paragraph text.png",
+          badge: "Client Work",
+          badgeClass: "badge-client"
+        },
+
+        // Logo (7 — all rendered on light showcase mats)
+        {
+          cat: "logos",
+          group: "Brand Identity",
+          title: "Cancer Guard",
+          desc: "Medical apparel brand mark merging a protective shield with a DNA helix monogram.",
+          path: "Logo/Cancer Guard.png",
+          badge: "Logo Design",
+          badgeClass: "badge-client",
+          lightMat: true
+        },
+        {
+          cat: "logos",
+          group: "Brand Identity",
+          title: "Tarakanda Healthcare & Rehabilitation Center",
+          desc: "Heart-shaped medical cross integrated with natural leaf elements symbolizing care and recovery.",
+          path: "Logo/Tarakanda Healthcare Rehabilitation Cente.png",
+          badge: "Logo Design",
+          badgeClass: "badge-client",
+          lightMat: true
+        },
+        {
+          cat: "logos",
+          group: "Brand Identity",
+          title: "ফুল বিতান (Phul Bitan)",
+          desc: "Modern e-commerce logo pairing a stylized shopping bag and floral motif for home bedding.",
+          path: "Logo/ফুল বিতান.png",
+          badge: "Logo Design",
+          badgeClass: "badge-client",
+          lightMat: true
+        },
+        {
+          cat: "logos",
+          group: "Brand Identity",
+          title: "Asol Haat (আসল হাট)",
+          desc: "Trust-driven commerce mark combining leaf freshness with a handshake emblem.",
+          path: "Logo/Asol Haat Logo.png",
+          badge: "Logo Design",
+          badgeClass: "badge-client",
+          lightMat: true
+        },
+        {
+          cat: "logos",
+          group: "Brand Identity",
+          title: "Chattogram Court Marriage Service",
+          desc: "Cultural and legal service identity crafted for clarity, dignity, and recognition.",
+          path: "Logo/CHATTOGRAM COURT MARRIAGE SERVICE  LOGO.png",
+          badge: "Logo Design",
+          badgeClass: "badge-client",
+          lightMat: true
+        },
+        {
+          cat: "logos",
+          group: "Brand Identity",
+          title: "Arafat's Diary",
+          desc: "Minimal camera-inspired creator mark built for a photography storytelling page.",
+          path: "Logo/ARAFAT’S DIARY.png",
+          badge: "Logo Design",
+          badgeClass: "badge-client",
+          lightMat: true
+        },
+        {
+          cat: "logos",
+          group: "Brand Identity",
+          title: "Old Money Bangladesh",
+          desc: "Clean typographic apparel wordmark designed for minimalist menswear branding.",
+          path: "Logo/0LD MONEY BANGLADESH .png",
+          badge: "Logo Design",
+          badgeClass: "badge-client",
+          lightMat: true
+        },
+
+        // Social media Poster (13 unique, excluding Digonto Zatra)
+        {
+          cat: "social",
+          group: "Collaborators Agency",
+          title: "Collaborators — We Build Brands That Stand Out",
+          desc: "Agency brand-positioning poster focused on strategy, design, and identity.",
+          path: "Social media Poster /Collaborators Poster/Poster .png",
+          badge: "Agency Work",
+          badgeClass: "badge-client"
+        },
+        {
+          cat: "social",
+          group: "Collaborators Agency",
+          title: "Collaborators — New Year New Possibilities",
+          desc: "Seasonal Bengali social creative tailored for brand engagement.",
+          path: "Social media Poster /Collaborators Poster/Poster.png",
+          badge: "Agency Work",
+          badgeClass: "badge-client"
+        },
+        {
+          cat: "social",
+          group: "Collaborators Agency",
+          title: "Collaborators — Eid Mubarak",
+          desc: "Festive greeting creative matching the agency's cohesive visual tone.",
+          path: "Social media Poster /Collaborators Poster/chatgpt image may 27, 2026, 09_24_59 pm.png",
+          badge: "Agency Work",
+          badgeClass: "badge-client"
+        },
+        {
+          cat: "social",
+          group: "Collaborators Agency",
+          title: "Collaborators — Grab The Popcorn, We Build Growth",
+          desc: "Playful visual-metaphor poster encouraging clients to focus on business while the agency drives growth.",
+          path: "Social media Poster /Collaborators Poster/collaborators popcorn theator poster -.jpeg",
+          badge: "Agency Work",
+          badgeClass: "badge-client"
+        },
+        {
+          cat: "social",
+          group: "Collaborators Agency",
+          title: "Collaborators — Shubho Noboborsho",
+          desc: "Pohela Boishakh celebration artwork with clean brand integration.",
+          path: "Social media Poster /Collaborators Poster/collaborators post.png",
+          badge: "Agency Work",
+          badgeClass: "badge-client"
+        },
+        {
+          cat: "social",
+          group: "Collaborators Agency",
+          title: "Collaborators — Take A Break, We Handle Growth",
+          desc: "Editorial character poster designed to stop the scroll and communicate agency value.",
+          path: "Social media Poster /Collaborators Poster/relax post collaborators.jpeg",
+          badge: "Agency Work",
+          badgeClass: "badge-client"
+        },
+        {
+          cat: "social",
+          group: "Sneaker Ad Concepts",
+          title: "Einstein's Genius Kicks",
+          desc: "Playful historical-mashup static poster design concept for sneaker marketing.",
+          path: "Social media Poster /EINSTINE Genius Kicks.png",
+          badge: "Spec / Concept Work",
+          badgeClass: "badge-concept"
+        },
+        {
+          cat: "social",
+          group: "Sneaker Ad Concepts",
+          title: "Gandhi's Got Game",
+          desc: "Bold creative direction study reimagining iconic sneakers with pop-culture storytelling.",
+          path: "Social media Poster /Gandhi’s Non-Violent Sneaker Slam.png",
+          badge: "Spec / Concept Work",
+          badgeClass: "badge-concept"
+        },
+        {
+          cat: "social",
+          group: "E-Commerce Social Ads",
+          title: "P9 Plus Max Wireless — 490TK Promo",
+          desc: "Clean conversion-focused product ad poster with clear pricing and CTA badge.",
+          path: "Social media Poster /P9 Plus Max Wireless .png",
+          badge: "Social Poster",
+          badgeClass: "badge-neutral"
+        },
+        {
+          cat: "social",
+          group: "Urban Tech · 11.11 Series",
+          title: "Urban Tech — AirPods 11.11 Offer (Alpine)",
+          desc: "Atmospheric mountain staging for seasonal electronics promotion.",
+          path: "Social media Poster /Your paragraph text (3).png",
+          badge: "Social Poster",
+          badgeClass: "badge-neutral"
+        },
+        {
+          cat: "social",
+          group: "Urban Tech · 11.11 Series",
+          title: "Urban Tech — AirPods 11.11 Offer (Matte Dark)",
+          desc: "Dark-mode feature-callout ad layout emphasizing battery and chipset specs.",
+          path: "Social media Poster /Your paragraph text ,.png",
+          badge: "Social Poster",
+          badgeClass: "badge-neutral"
+        },
+        {
+          cat: "social",
+          group: "Urban Tech · 11.11 Series",
+          title: "Urban Tech — AirPods 11.11 Offer (Minimal Stone)",
+          desc: "Elevated pedestal composition highlighting crisp white product silhouette.",
+          path: "Social media Poster /Your paragraph text 2.png",
+          badge: "Social Poster",
+          badgeClass: "badge-neutral"
+        },
+        {
+          cat: "social",
+          group: "Urban Tech · 11.11 Series",
+          title: "Urban Tech — AirPods Pro 11.11 Offer (Sky)",
+          desc: "Bright sky-toned hero poster with bold condensed backdrop typography.",
+          path: "Social media Poster /Your1.png",
+          badge: "Social Poster",
+          badgeClass: "badge-neutral"
+        },
+
+        // Digonto Zatra Awareness Posters (5 — Campaign / Awareness Concept)
+        {
+          cat: "digonto",
+          group: "Digonto Zatra",
+          title: "The Sky Lights Up. Their World Goes Dark.",
+          desc: "New Year fireworks wildlife awareness poster highlighting the hidden cost of noise and smoke on nesting birds.",
+          path: "Social media Poster /Digonto Zatra Posters/Somber_Nest_Still_Life_with_61ff7d2d_cleaned.jpg",
+          badge: "Campaign / Awareness Concept",
+          badgeClass: "badge-awareness"
+        },
+        {
+          cat: "digonto",
+          group: "Digonto Zatra",
+          title: "5 Sec To Win Their Attention",
+          desc: "Scroll-stopping hook-retention awareness visual explaining how strong first-frame hooks drive ad performance.",
+          path: "Social media Poster /Digonto Zatra Posters/Quala 5 sec.png",
+          badge: "Campaign / Awareness Concept",
+          badgeClass: "badge-awareness"
+        },
+        {
+          cat: "digonto",
+          group: "Digonto Zatra",
+          title: "Offers Attract, Value Builds Loyalty",
+          desc: "Visual metaphor poster contrasting short-term discount bait with sustainable brand trust.",
+          path: "Social media Poster /Digonto Zatra Posters/Red Offer att.png",
+          badge: "Campaign / Awareness Concept",
+          badgeClass: "badge-awareness"
+        },
+        {
+          cat: "digonto",
+          group: "Digonto Zatra",
+          title: "Wrong Direction, Wasted Budget",
+          desc: "Performance-marketing awareness concept illustrating how misaligned strategy drains ad spend.",
+          path: "Social media Poster /854046548_122114322177487961_264191808773168157_n.jpg",
+          badge: "Campaign / Awareness Concept",
+          badgeClass: "badge-awareness"
+        },
+        {
+          cat: "digonto",
+          group: "Digonto Zatra",
+          title: "Bad Targeting | Budget Buried",
+          desc: "Campaign-strategy awareness visual emphasizing audience precision before scaling paid media.",
+          path: "Social media Poster /854742395_122113983003487961_6392831285930490361_n.jpg",
+          badge: "Campaign / Awareness Concept",
+          badgeClass: "badge-awareness"
+        }
+      ];
+
+      const VIDEOS = [
+        {
+          title: "Digonto Zatra — Meta Advertising Explainer",
+          desc: "Clean Bengali motion explainer breaking down Meta Ads reach, platform placement, budgeting, and targeting strategy.",
+          path: "Videos/digonto_zatra_meta_ads_polished.mp4",
+          poster: "Videos/posters/digonto_zatra_meta_ads_polished.jpg",
+          badge: "Campaign / Awareness Concept",
+          badgeClass: "badge-awareness",
+          ratio: "16:9",
+          duration: "1:21",
+          vertical: false
+        },
+        {
+          title: "New Year Fireworks Wildlife Awareness Reel",
+          desc: "Captioned vertical storytelling reel illustrating how New Year fireworks impact birds and wildlife.",
+          path: "Videos/new_year_awareness_captioned.mp4",
+          poster: "Videos/posters/new_year_awareness_captioned.jpg",
+          badge: "Campaign / Awareness Concept",
+          badgeClass: "badge-awareness",
+          ratio: "9:16",
+          duration: "0:42",
+          vertical: true
+        },
+        {
+          title: "Urban Tong — AI Content & Funnel System Reel",
+          desc: "Fast-paced vertical showcase demonstrating an AI-assisted content pipeline, marketing funnel, and brand reveal.",
+          path: "Videos/202602211012.mp4",
+          poster: "Videos/posters/202602211012.jpg",
+          badge: "AI Video & Motion",
+          badgeClass: "badge-client",
+          ratio: "9:16",
+          duration: "1:00",
+          vertical: true
+        },
+        { title: "Red Panjabi UGC Reel", desc: "User-generated content video showcase featuring traditional panjabi styling.", path: "Videos/Red panjabi ugc.mp4", poster: "Videos/posters/Red panjabi ugc.jpg", badge: "UGC & Motion", badgeClass: "badge-client", ratio: "9:16", duration: "Reel", vertical: true }
+      ];
+
+      // State
+      let activeCategory = "all";
+      let activeSubfilter = "all";
+      let lbItems = [];
+      let lbIndex = 0;
+      let touchStartX = null;
+
+      // DOM refs
+      const filterBar = document.getElementById("filterBar");
+      const subfilterBar = document.getElementById("subfilterBar");
+      const contextBanner = document.getElementById("contextBanner");
+      const galleryCount = document.getElementById("galleryCount");
+      const galleryGrid = document.getElementById("galleryGrid");
+      const digontoGrid = document.getElementById("digontoGrid");
+      const videosGrid = document.getElementById("videosGrid");
+      const heroPortraitBtn = document.getElementById("heroPortraitBtn");
+
+      const lightbox = document.getElementById("lightbox");
+      const lbStage = document.getElementById("lbStage");
+      const lbImg = document.getElementById("lbImg");
+      const lbCounter = document.getElementById("lbCounter");
+      const lbOpenFull = document.getElementById("lbOpenFull");
+      const lbBadge = document.getElementById("lbBadge");
+      const lbTitle = document.getElementById("lbTitle");
+      const lbDesc = document.getElementById("lbDesc");
+      const lbClose = document.getElementById("lbClose");
+      const lbPrev = document.getElementById("lbPrev");
+      const lbNext = document.getElementById("lbNext");
+
+      function getCategoryCount(catId) {
+        if (catId === "all") return GALLERY_ITEMS.length;
+        return GALLERY_ITEMS.filter((item) => item.cat === catId).length;
+      }
+
+      function getSubfilterCount(subId) {
+        const clientItems = GALLERY_ITEMS.filter((item) => item.cat === "clients");
+        if (subId === "all") return clientItems.length;
+        return clientItems.filter((item) => item.sub === subId).length;
+      }
+
+      function getFilteredItems() {
+        if (activeCategory === "all") return GALLERY_ITEMS;
+        if (activeCategory === "clients" && activeSubfilter !== "all") {
+          return GALLERY_ITEMS.filter((item) => item.cat === "clients" && item.sub === activeSubfilter);
+        }
+        return GALLERY_ITEMS.filter((item) => item.cat === activeCategory);
+      }
+
+      function createCardElement(item, index, listRef) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gallery-card";
+        btn.setAttribute("aria-label", `Inspect ${item.title}`);
+
+        const media = document.createElement("div");
+        media.className = "card-media";
+        if (item.lightMat) media.classList.add("light-mat");
+        if (item.portraitTop) media.classList.add("portrait-top");
+        if (item.bannerFit) media.classList.add("banner-fit");
+
+        const img = document.createElement("img");
+        img.src = encodeAssetPath(item.path);
+        img.alt = item.title;
+        img.loading = "lazy";
+        img.decoding = "async";
+
+        const hint = document.createElement("span");
+        hint.className = "card-zoom-hint";
+        hint.textContent = "Inspect +";
+
+        media.appendChild(img);
+        media.appendChild(hint);
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+
+        const badge = document.createElement("span");
+        badge.className = `badge ${item.badgeClass || "badge-neutral"}`;
+        badge.textContent = item.badge || item.group;
+
+        const grp = document.createElement("span");
+        grp.className = "card-group";
+        grp.textContent = item.group;
+
+        top.appendChild(badge);
+        if (item.badge !== item.group) {
+          top.appendChild(grp);
+        }
+
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.textContent = item.title;
+
+        const desc = document.createElement("div");
+        desc.className = "card-desc";
+        desc.textContent = item.desc;
+
+        body.appendChild(top);
+        body.appendChild(title);
+        body.appendChild(desc);
+
+        btn.appendChild(media);
+        btn.appendChild(body);
+        btn.addEventListener("click", () => openLightbox(listRef, index));
+        return btn;
+      }
+
+      
+      
+      const FOLDER_TREE = [
+        {
+          id: "clients",
+          title: "Client Work",
+          desc: "Tap to enter client folders, apparel sets, and campaign deliverables.",
+          badge: "Client Vault",
+          cover: "Clients WOrk/Cancer Guard Work/Logo Copper.png",
+          children: [
+            {
+              id: "cg-marks",
+              title: "Cancer Guard · Brand Marks",
+              desc: "Shield emblems, metallic locks, and horizontal identity marks.",
+              cover: "Clients WOrk/Cancer Guard Work/Logo Copper.png",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-marks"
+            },
+            {
+              id: "cg-p1",
+              title: "CG · Black Scrubs (Prod 1)",
+              desc: "Multi-angle studio and action shots for women's black scrub pants.",
+              cover: "Clients WOrk/Cancer Guard Work/Product 1/1st_image_logo_same_position_202607011540.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-p1"
+            },
+            {
+              id: "cg-p2",
+              title: "CG · Work Denim (Prod 2)",
+              desc: "Reinforced denim workwear angles and leather patch close-ups.",
+              cover: "Clients WOrk/Cancer Guard Work/Product 2/1.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-p2"
+            },
+            {
+              id: "cg-p3",
+              title: "CG · Navy Scrubs (Prod 3)",
+              desc: "Navy cargo scrub lookbook, mobility poses, and pocket details.",
+              cover: "Clients WOrk/Cancer Guard Work/Product 3/1.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-p3"
+            },
+            {
+              id: "cg-bootcut",
+              title: "CG · Bootcut Scrub",
+              desc: "Commercial front, walking profile, macro zip, and flat-lay.",
+              cover: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_commercial_product_photograph_202606190153.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-bootcut"
+            },
+            {
+              id: "cg-office",
+              title: "CG · Officewear",
+              desc: "Straight-leg officewear lookbook and tailored fit studies.",
+              cover: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_classic_fashion_photograph_202606190049.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-office"
+            },
+            {
+              id: "cg-elastic",
+              title: "CG · Cargo Scrub (Women)",
+              desc: "Forest green cargo scrubs with pocket and copper badge details.",
+              cover: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_classic_catalogue_shot_202606190215.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-elastic"
+            },
+            {
+              id: "cg-eds",
+              title: "CG · EDS Zip Fly (Men)",
+              desc: "Navy, teal, ceil blue colorways, and HD badge macro.",
+              cover: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190123.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-eds"
+            },
+            {
+              id: "court-marriage",
+              title: "Chattogram Court Marriage Service",
+              desc: "Cover banner and campaign creatives for legal trust & reach.",
+              cover: "Clients WOrk/Client of court marriage/Chattogram Court Marriage Service Trusted Benner.png",
+              filter: (item) => item.cat === "clients" && item.sub === "court-marriage"
+            }
+          ]
+        },
+        {
+          id: "logos",
+          title: "Brand Logos",
+          desc: "Identity marks and wordmarks across healthcare, retail, and creators.",
+          badge: "Identity",
+          cover: "Logo/Cancer Guard.png",
+          filter: (item) => item.cat === "logos"
+        },
+        {
+          id: "ads",
+          title: "Ad Posters",
+          desc: "Destination tour posters and conversion-focused ad creatives.",
+          badge: "Campaigns",
+          cover: "ads_posters/Go green post/2.png",
+          filter: (item) => item.cat === "ads"
+        },
+        {
+          id: "social",
+          title: "Social Media Posters",
+          desc: "Collaborators agency posts, sneaker concepts, and seasonal promos.",
+          badge: "Social",
+          cover: "Social media Poster /Collaborators Poster/collaborators popcorn theator poster -.jpeg",
+          filter: (item) => item.cat === "social"
+        },
+        {
+          id: "ai",
+          title: "AI Visuals",
+          desc: "Separated into Lily Hair Care, AI Apparel, and your AI Image Gen folder.",
+          badge: "Generative",
+          cover: "ai_visuals/2.png",
+          children: [
+            {
+              id: "ai-lily",
+              title: "Lily Hair Care (Products)",
+              desc: "AI-staged lifestyle scenes and flat-lays for Lily Almond & Honey.",
+              cover: "ai_visuals/2.png",
+              filter: (item) => item.cat === "ai" && item.sub === "ai-lily"
+            },
+            {
+              id: "ai-apparel",
+              title: "AI Apparel & Fashion",
+              desc: "Embroidered suits, shalwar kameez, gowns, and bridal lookbooks.",
+              cover: "ai_visuals/IMG-20251121-WA0016.jpg.jpeg",
+              filter: (item) => item.cat === "ai" && item.sub === "ai-apparel"
+            },
+            {
+              id: "ai-gen",
+              title: "AI Image Gen",
+              desc: "Folder: AI Image Gen",
+              cover: "ai_visuals/1.png",
+              filter: (item) => item.cat === "ai-gen"
+            }
+          ]
+        },
+        {
+          id: "cars",
+          title: "Cars Posters",
+          desc: "Automotive concept studies and editorial typography posters.",
+          badge: "Spec Work",
+          cover: "Cars Poster Design /Cars.png",
+          filter: (item) => item.cat === "cars"
+        }
+      ];
+
+      const explorerBackBtn = document.getElementById("explorerBackBtn");
+      const breadcrumbTrail = document.getElementById("breadcrumbTrail");
+      const explorerSearch = document.getElementById("explorerSearch");
+      const explorerStage = document.getElementById("explorerStage");
+      let navStack = []; // [] = Root, [folder], [folder, subfolder]
+
+      function countNodeItems(node) {
+        if (typeof node.filter === "function") {
+          return GALLERY_ITEMS.filter(node.filter).length;
+        }
+        if (Array.isArray(node.children)) {
+          return node.children.reduce((acc, ch) => acc + countNodeItems(ch), 0);
+        }
+        return 0;
+      }
+
+      function resolveNodeCover(node) {
+        if (node.cover) return encodeAssetPath(node.cover);
+        if (typeof node.filter === "function") {
+          const first = GALLERY_ITEMS.find(node.filter);
+          if (first) return encodeAssetPath(first.path);
+        }
+        if (Array.isArray(node.children)) {
+          for (const ch of node.children) {
+            const c = resolveNodeCover(ch);
+            if (c) return c;
+          }
+        }
+        return "";
+      }
+
+      function createFolderTile(node, onOpen) {
+        const total = countNodeItems(node);
+        const coverSrc = resolveNodeCover(node);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "folder-tile";
+        btn.innerHTML = `
+          <div class="folder-thumb-wrap">
+            ${coverSrc ? `<img src="${coverSrc}" alt="${node.title} preview" loading="lazy" decoding="async" />` : ""}
+            <span class="folder-thumb-badge">${node.badge || "Folder"}</span>
+            <span class="folder-thumb-count">${total} ${total === 1 ? "item" : "items"}</span>
+          </div>
+          <div class="folder-tile-body">
+            <div>
+              <h3>${node.title}</h3>
+              <p style="margin-top: 6px;">${node.desc}</p>
+            </div>
+            <div class="folder-tile-footer">
+              <span>${node.children ? "Open Subfolders" : "Open Folder"}</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        `;
+        btn.addEventListener("click", () => onOpen(node));
+        return btn;
+      }
+
+      function renderBreadcrumb() {
+        if (!breadcrumbTrail) return;
+        breadcrumbTrail.innerHTML = "";
+
+        const rootBtn = document.createElement("button");
+        rootBtn.type = "button";
+        rootBtn.className = "crumb-btn" + (navStack.length === 0 ? " is-current" : "");
+        rootBtn.textContent = "All Folders";
+        rootBtn.addEventListener("click", () => {
+          navStack = [];
+          renderExplorer();
+        });
+        breadcrumbTrail.appendChild(rootBtn);
+
+        navStack.forEach((node, idx) => {
+          const sep = document.createElement("span");
+          sep.className = "crumb-sep";
+          sep.textContent = "/";
+          breadcrumbTrail.appendChild(sep);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "crumb-btn" + (idx === navStack.length - 1 ? " is-current" : "");
+          btn.textContent = node.title;
+          btn.addEventListener("click", () => {
+            navStack = navStack.slice(0, idx + 1);
+            renderExplorer();
+          });
+          breadcrumbTrail.appendChild(btn);
+        });
+
+        if (explorerBackBtn) {
+          explorerBackBtn.disabled = navStack.length === 0;
+        }
+      }
+
+      function renderExplorer() {
+        if (!explorerStage) return;
+        renderBreadcrumb();
+
+        const query = (explorerSearch ? explorerSearch.value : "").trim().toLowerCase();
+        explorerStage.innerHTML = "";
+
+        if (query) {
+          const matches = GALLERY_ITEMS.filter((item) =>
+            (item.title && item.title.toLowerCase().includes(query)) ||
+            (item.group && item.group.toLowerCase().includes(query)) ||
+            (item.desc && item.desc.toLowerCase().includes(query))
+          );
+          if (!matches.length) {
+            explorerStage.innerHTML = `<div class="explorer-empty">No matching creatives found for "<strong>${query}</strong>".</div>`;
+            return;
+          }
+          const grid = document.createElement("div");
+          grid.className = "explorer-files-grid";
+          matches.forEach((item, idx) => grid.appendChild(createCardElement(item, idx, matches)));
+          explorerStage.appendChild(grid);
+          return;
+        }
+
+        const currentNode = navStack[navStack.length - 1];
+
+        if (!currentNode) {
+          const grid = document.createElement("div");
+          grid.className = "folder-cards-grid";
+          FOLDER_TREE.forEach((node) => {
+            grid.appendChild(createFolderTile(node, (opened) => {
+              navStack = [opened];
+              renderExplorer();
+              document.getElementById("folderExplorer").scrollIntoView({ behavior: "smooth", block: "start" });
+            }));
+          });
+          explorerStage.appendChild(grid);
+          return;
+        }
+
+        if (Array.isArray(currentNode.children)) {
+          const grid = document.createElement("div");
+          grid.className = "folder-cards-grid";
+          currentNode.children.forEach((child) => {
+            grid.appendChild(createFolderTile(child, (openedChild) => {
+              navStack = [...navStack, openedChild];
+              renderExplorer();
+              document.getElementById("folderExplorer").scrollIntoView({ behavior: "smooth", block: "start" });
+            }));
+          });
+          explorerStage.appendChild(grid);
+          return;
+        }
+
+        const items = typeof currentNode.filter === "function" ? GALLERY_ITEMS.filter(currentNode.filter) : [];
+        const grid = document.createElement("div");
+        grid.className = "explorer-files-grid";
+        items.forEach((item, idx) => grid.appendChild(createCardElement(item, idx, items)));
+        explorerStage.appendChild(grid);
+      }
+
+      if (explorerBackBtn) {
+        explorerBackBtn.addEventListener("click", () => {
+          if (navStack.length > 0) {
+            navStack.pop();
+            renderExplorer();
+          }
+        });
+      }
+      if (explorerSearch) {
+        explorerSearch.addEventListener("input", renderExplorer);
+      }
+
+
+      function renderDigontoSection() {
+        const digontoItems = GALLERY_ITEMS.filter((item) => item.cat === "digonto");
+        digontoGrid.innerHTML = "";
+        const frag = document.createDocumentFragment();
+        digontoItems.forEach((item, idx) => {
+          frag.appendChild(createCardElement(item, idx, digontoItems));
+        });
+        digontoGrid.appendChild(frag);
+      }
+
+      function renderVideos() {
+        videosGrid.innerHTML = "";
+        const allVideoEls = [];
+        VIDEOS.forEach((vid) => {
+          const encodedVideo = encodeAssetPath(vid.path);
+          const encodedPoster = encodeAssetPath(vid.poster);
+
+          const card = document.createElement("article");
+          card.className = "video-card";
+
+          const stage = document.createElement("div");
+          stage.className = vid.vertical ? "video-stage vertical" : "video-stage";
+
+          const videoEl = document.createElement("video");
+          videoEl.controls = true;
+          videoEl.playsInline = true;
+          videoEl.preload = "none";
+          videoEl.poster = encodedPoster;
+          videoEl.setAttribute("aria-label", vid.title);
+
+          const sourceEl = document.createElement("source");
+          sourceEl.src = encodedVideo;
+          sourceEl.type = "video/mp4";
+          videoEl.appendChild(sourceEl);
+
+          videoEl.addEventListener("play", () => {
+            allVideoEls.forEach((other) => {
+              if (other !== videoEl && !other.paused) other.pause();
+            });
+          });
+          allVideoEls.push(videoEl);
+
+          stage.appendChild(videoEl);
+
+          const body = document.createElement("div");
+          body.className = "video-body";
+
+          const metaRow = document.createElement("div");
+          metaRow.className = "video-meta-row";
+
+          const badge = document.createElement("span");
+          badge.className = `badge ${vid.badgeClass}`;
+          badge.textContent = vid.badge;
+
+          const specs = document.createElement("span");
+          specs.className = "video-specs";
+          specs.textContent = `${vid.ratio} · ${vid.duration}`;
+
+          metaRow.appendChild(badge);
+          metaRow.appendChild(specs);
+
+          const h3 = document.createElement("h3");
+          h3.textContent = vid.title;
+
+          const p = document.createElement("p");
+          p.textContent = vid.desc;
+
+          const links = document.createElement("div");
+          links.className = "video-links";
+
+          const openLink = document.createElement("a");
+          openLink.className = "video-link";
+          openLink.href = encodedVideo;
+          openLink.target = "_blank";
+          openLink.rel = "noopener noreferrer";
+          openLink.innerHTML = "Open MP4 in New Tab &#8599;";
+
+          const dlLink = document.createElement("a");
+          dlLink.className = "video-link";
+          dlLink.href = encodedVideo;
+          dlLink.setAttribute("download", "");
+          dlLink.textContent = "Download";
+
+          links.appendChild(openLink);
+          links.appendChild(dlLink);
+
+          body.appendChild(metaRow);
+          body.appendChild(h3);
+          body.appendChild(p);
+          body.appendChild(links);
+
+          card.appendChild(stage);
+          card.appendChild(body);
+          videosGrid.appendChild(card);
+        });
+      }
+
+      // Lightbox logic
+      function renderLightboxSlide() {
+        const item = lbItems[lbIndex];
+        if (!item) return;
+        const url = encodeAssetPath(item.path);
+        lbImg.src = url;
+        lbImg.alt = item.title;
+        lbStage.classList.toggle("light-mat", Boolean(item.lightMat));
+        lbCounter.textContent = `${lbIndex + 1} / ${lbItems.length}`;
+        lbOpenFull.href = url;
+        lbBadge.className = `badge ${item.badgeClass || "badge-neutral"}`;
+        lbBadge.textContent = item.badge || item.group;
+        lbTitle.textContent = item.title;
+        lbDesc.textContent = item.desc;
+        lbPrev.style.display = lbItems.length > 1 ? "inline-flex" : "none";
+        lbNext.style.display = lbItems.length > 1 ? "inline-flex" : "none";
+      }
+
+      function openLightbox(items, index) {
+        if (!items || !items.length) return;
+        lbItems = items;
+        lbIndex = index;
+        renderLightboxSlide();
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        lbImg.src = "";
+      }
+
+      function stepLightbox(delta) {
+        if (lbItems.length <= 1) return;
+        lbIndex = (lbIndex + delta + lbItems.length) % lbItems.length;
+        renderLightboxSlide();
+      }
+
+      lbClose.addEventListener("click", closeLightbox);
+      lbPrev.addEventListener("click", () => stepLightbox(-1));
+      lbNext.addEventListener("click", () => stepLightbox(1));
+
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!lightbox.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowLeft") stepLightbox(-1);
+        else if (e.key === "ArrowRight") stepLightbox(1);
+      });
+
+      lbStage.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+
+      lbStage.addEventListener("touchend", (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 48) stepLightbox(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      // Hero portrait click opens portraits set
+      heroPortraitBtn.addEventListener("click", () => {
+        const single = [{ cat: "hero", group: "Profile", title: "Rooftop Portrait", desc: "Shahriar Hamim", path: "1 MY Picture /Screenshot 2025-11-19 182741.png", badge: "Portrait", badgeClass: "badge-neutral", portraitTop: true }];
+        openLightbox(single, 0);
+      });
+
+// Initial render
+      renderExplorer();
+      renderDigontoSection();
+      renderVideos();
+    })();
+  </script>
+
+  <script id="hamim-theme-js">
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeToggle");
+      const saved = localStorage.getItem("hamim_theme") || "dark";
+      root.setAttribute("data-theme", saved);
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          localStorage.setItem("hamim_theme", next);
+        });
+      }
+    })();
+  </script>
+
+  <script id="hamim-medium-cursor-js">
+    (function () {
+      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+      const dot = document.getElementById("hamimCursorDot");
+      const ring = document.getElementById("hamimCursorRing");
+      if (!dot || !ring) return;
+
+      let mx = -100, my = -100, rx = -100, ry = -100, active = false;
+      window.addEventListener("mousemove", (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        dot.style.left = mx + "px";
+        dot.style.top = my + "px";
+        if (!active) {
+          rx = mx; ry = my; active = true;
+          dot.style.opacity = "1";
+          ring.style.opacity = "1";
+        }
+      });
+      window.addEventListener("mouseleave", () => {
+        active = false;
+        dot.style.opacity = "0";
+        ring.style.opacity = "0";
+      });
+      (function tick() {
+        rx += (mx - rx) * 0.22;
+        ry += (my - ry) * 0.22;
+        ring.style.left = rx + "px";
+        ring.style.top = ry + "px";
+        requestAnimationFrame(tick);
+      })();
+
+      const hoverSelector = "a, button, .gallery-card, .hero-portrait-btn, .filter-btn, .glass-social-btn";
+      document.addEventListener("mouseover", (e) => {
+        if (e.target.closest(hoverSelector)) ring.classList.add("is-hover");
+      });
+      document.addEventListener("mouseout", (e) => {
+        if (e.target.closest(hoverSelector)) ring.classList.remove("is-hover");
+      });
+    })();
+  </script>
+</body>
+</html>
