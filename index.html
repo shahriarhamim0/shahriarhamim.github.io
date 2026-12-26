@@ -1628,35 +1628,36 @@
         { id: "ads", label: "Ad Posters", tone: "blue" },
         { id: "social", label: "Social Media", tone: "blue" },
         { id: "digonto", label: "Digonto Zatra", tone: "teal" },
+        { id: "ai", label: "AI Visuals", tone: "blue" },
+        { id: "cars", label: "Cars Posters", tone: "amber" },
+        { id: "portraits", label: "My Portraits", tone: "blue" }
+      ];
+
+      const CLIENT_SUBFILTERS = [
+        { id: "all", label: "All Client Work" },
+        { id: "cg-marks", label: "Cancer Guard · Brand Marks" },
+        { id: "cg-p1", label: "CG · Black Scrubs (Prod 1)" },
+        { id: "cg-p2", label: "CG · Work Denim (Prod 2)" },
+        { id: "cg-p3", label: "CG · Navy Scrubs (Prod 3)" },
+        { id: "cg-bootcut", label: "CG · Bootcut Scrub" },
+        { id: "cg-office", label: "CG · Officewear" },
+        { id: "cg-elastic", label: "CG · Cargo Scrub (Women)" },
+        { id: "cg-eds", label: "CG · EDS Zip Fly (Men)" },
+        { id: "court-marriage", label: "Court Marriage Service" }
+      ];
+
+      const GALLERY_ITEMS = [
+        // 1 MY Picture (4)
+
+        // ads_posters / Go green post (4)
         {
-          id: "ai",
-          title: "AI Visuals",
-          desc: "Separated into Lily Hair Care, AI Apparel, and your AI Image Gen folder.",
-          badge: "Generative",
-          cover: "ai_visuals/2.png",
-          children: [
-            {
-              id: "ai-lily",
-              title: "Lily Hair Care (Products)",
-              desc: "AI-staged lifestyle scenes and flat-lays for Lily Almond & Honey.",
-              cover: "ai_visuals/2.png",
-              filter: (item) => item.cat === "ai" && item.sub === "ai-lily"
-            },
-            {
-              id: "ai-apparel",
-              title: "AI Apparel & Fashion",
-              desc: "Embroidered suits, shalwar kameez, gowns, and bridal lookbooks.",
-              cover: "ai_visuals/IMG-20251121-WA0016.jpg.jpeg",
-              filter: (item) => item.cat === "ai" && item.sub === "ai-apparel"
-            },
-            {
-              id: "ai-gen",
-              title: "AI Image Gen (assets/portfolio_assets/AI Image Gen)",
-              desc: "All images imported from your AI Image Gen folder.",
-              cover: "ai_visuals/1.png",
-              filter: (item) => item.cat === "ai-gen"
-            }
-          ]
+          cat: "ads",
+          group: "Go Green Travel",
+          title: "Go Green Travel — Rangamati Day Tour",
+          desc: "Destination static poster design highlighting itinerary, pricing, and booking contact.",
+          path: "ads_posters/Go green post/1.png",
+          badge: "Ad Creative",
+          badgeClass: "badge-client"
         },
         {
           cat: "ads",
@@ -1688,8 +1689,8 @@
 
         // ai_visuals (14)
         {
-          cat: "ai",
-          sub: "ai-lily", group: "Lily Hair Care",
+          cat: "ai", sub: "ai-lily",
+          group: "Lily Hair Care · AI Product",
           title: "Lily Almond & Honey — Warm Desk Scene",
           desc: "AI-staged lifestyle product scene pairing warm morning tones and natural props.",
           path: "ai_visuals/1.png",
@@ -1697,8 +1698,8 @@
           badgeClass: "badge-neutral"
         },
         {
-          cat: "ai",
-          sub: "ai-lily", group: "Lily Hair Care",
+          cat: "ai", sub: "ai-lily",
+          group: "Lily Hair Care · AI Product",
           title: "Lily Almond & Honey — Dark Botanical Flat-Lay",
           desc: "Moody studio composition highlighting raw almond and honey ingredients.",
           path: "ai_visuals/2.png",
@@ -1706,8 +1707,8 @@
           badgeClass: "badge-neutral"
         },
         {
-          cat: "ai",
-          sub: "ai-lily", group: "Lily Hair Care",
+          cat: "ai", sub: "ai-lily",
+          group: "Lily Hair Care · AI Product",
           title: "Lily Almond & Honey — Minimal Workspace",
           desc: "Sunlit editorial desk setup tailored for everyday routine storytelling.",
           path: "ai_visuals/3.png",
@@ -1715,8 +1716,8 @@
           badgeClass: "badge-neutral"
         },
         {
-          cat: "ai",
-          sub: "ai-lily", group: "Lily Hair Care",
+          cat: "ai", sub: "ai-lily",
+          group: "Lily Hair Care · AI Product",
           title: "Lily Almond & Honey — Stone Spa Flat-Lay",
           desc: "Natural slate, fern, and wooden comb styling for organic brand feel.",
           path: "ai_visuals/4.png",
@@ -1724,8 +1725,8 @@
           badgeClass: "badge-neutral"
         },
         {
-          cat: "ai",
-          sub: "ai-lily", group: "Lily Hair Care",
+          cat: "ai", sub: "ai-lily",
+          group: "Lily Hair Care · AI Product",
           title: "Lily Almond & Honey — Satin Vanity Scene",
           desc: "Soft luxury drapery with candle glow and minimalist accessories.",
           path: "ai_visuals/5.png",
@@ -1733,8 +1734,8 @@
           badgeClass: "badge-neutral"
         },
         {
-          cat: "ai",
-          sub: "ai-lily", group: "Lily Hair Care",
+          cat: "ai", sub: "ai-lily",
+          group: "Lily Hair Care · AI Product",
           title: "Lily Almond & Honey — Bathside Editorial",
           desc: "Airy bathroom environment built for clean e-commerce product framing.",
           path: "ai_visuals/6.png",
@@ -1742,8 +1743,8 @@
           badgeClass: "badge-neutral"
         },
         {
-          cat: "ai",
-          sub: "ai-lily", group: "Lily Hair Care",
+          cat: "ai", sub: "ai-lily",
+          group: "Lily Hair Care · AI Product",
           title: "Lily Almond & Honey — Mirror & Linen Shot",
           desc: "Bright vanity angle pairing towel textures and whole almonds.",
           path: "ai_visuals/7.png",
@@ -1751,8 +1752,8 @@
           badgeClass: "badge-neutral"
         },
         {
-          cat: "ai",
-          sub: "ai-lily", group: "Lily Hair Care",
+          cat: "ai", sub: "ai-lily",
+          group: "Lily Hair Care · AI Product",
           title: "Lily Almond & Honey — Spa Towel Composition",
           desc: "Balanced product showcase designed for social carousels and ads.",
           path: "ai_visuals/8.png",
@@ -1760,8 +1761,8 @@
           badgeClass: "badge-neutral"
         },
         {
-          cat: "ai",
-          sub: "ai-apparel", group: "AI Apparel & Fashion",
+          cat: "ai", sub: "ai-lily",
+          group: "AI Apparel Visuals",
           title: "Emerald Embroidered Suit",
           desc: "AI-generated luxury interior mannequin shoot for clothing e-commerce.",
           path: "ai_visuals/IMG-20251121-WA0016.jpg.jpeg",
@@ -1769,8 +1770,8 @@
           badgeClass: "badge-neutral"
         },
         {
-          cat: "ai",
-          sub: "ai-apparel", group: "AI Apparel & Fashion",
+          cat: "ai", sub: "ai-lily",
+          group: "AI Apparel Visuals",
           title: "Yellow Floral Shalwar Kameez — Look 1",
           desc: "Daylight studio apparel staging with minimal botanical props.",
           path: "ai_visuals/IMG-20251121-WA0018.jpg.jpeg",
@@ -1778,8 +1779,8 @@
           badgeClass: "badge-neutral"
         },
         {
-          cat: "ai",
-          sub: "ai-apparel", group: "AI Apparel & Fashion",
+          cat: "ai", sub: "ai-lily",
+          group: "AI Apparel Visuals",
           title: "Yellow Floral Shalwar Kameez — Look 2",
           desc: "Alternate angle daylight catalogue shot for clothing store listings.",
           path: "ai_visuals/IMG-20251121-WA0019.jpg.jpeg",
@@ -1787,8 +1788,8 @@
           badgeClass: "badge-neutral"
         },
         {
-          cat: "ai",
-          sub: "ai-apparel", group: "AI Apparel & Fashion",
+          cat: "ai", sub: "ai-lily",
+          group: "AI Apparel Visuals",
           title: "Burgundy Velvet Gown",
           desc: "Warm chandelier-lit editorial scene emphasizing velvet embroidery texture.",
           path: "ai_visuals/IMG-20251121-WA0021.jpg.jpeg",
@@ -1796,8 +1797,8 @@
           badgeClass: "badge-neutral"
         },
         {
-          cat: "ai",
-          sub: "ai-apparel", group: "AI Apparel & Fashion",
+          cat: "ai", sub: "ai-lily",
+          group: "AI Apparel Visuals",
           title: "Crimson Bridal Lehenga",
           desc: "Grand ballroom AI product visualization for bridal fashion marketing.",
           path: "ai_visuals/IMG-20251121-WA0022.jpg.jpeg",
@@ -1805,8 +1806,8 @@
           badgeClass: "badge-neutral"
         },
         {
-          cat: "ai",
-          sub: "ai-apparel", group: "AI Apparel & Fashion",
+          cat: "ai", sub: "ai-lily",
+          group: "AI Apparel Visuals",
           title: "Teal Embroidered Suit",
           desc: "Rich heritage-toned interior mockup for festive apparel promotion.",
           path: "ai_visuals/IMG-20251121-WA0025.jpg.jpeg",
@@ -2747,10 +2748,32 @@
         {
           id: "ai",
           title: "AI Visuals",
-          desc: "Lifestyle product staging, flat-lays, and AI apparel lookbooks.",
+          desc: "Separated into Lily Hair Care, AI Apparel, and your AI Image Gen folder.",
           badge: "Generative",
           cover: "ai_visuals/2.png",
-          filter: (item) => item.cat === "ai"
+          children: [
+            {
+              id: "ai-lily",
+              title: "Lily Hair Care (Products)",
+              desc: "AI-staged lifestyle scenes and flat-lays for Lily Almond & Honey.",
+              cover: "ai_visuals/2.png",
+              filter: (item) => item.cat === "ai" && item.sub === "ai-lily"
+            },
+            {
+              id: "ai-apparel",
+              title: "AI Apparel & Fashion",
+              desc: "Embroidered suits, shalwar kameez, gowns, and bridal lookbooks.",
+              cover: "ai_visuals/IMG-20251121-WA0016.jpg.jpeg",
+              filter: (item) => item.cat === "ai" && item.sub === "ai-apparel"
+            },
+            {
+              id: "ai-gen",
+              title: "AI Image Gen (assets/portfolio_assets/AI Image Gen)",
+              desc: "All images imported from your AI Image Gen folder.",
+              cover: "ai_visuals/1.png",
+              filter: (item) => item.cat === "ai-gen"
+            }
+          ]
         },
         {
           id: "cars",
