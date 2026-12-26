@@ -1458,7 +1458,7 @@
 
         <button class="hero-portrait-btn" type="button" id="heroPortraitBtn" aria-label="Open portrait of Shahriar Hamim in lightbox">
           <div class="hero-portrait-frame">
-            <img id="heroPortraitImg" class="hero-portrait-real" src="./assets/portfolio_assets/1%20MY%20Picture%20/portrait.jpg" alt="Rooftop portrait of Shahriar Hamim in purple panjabi" loading="eager" decoding="async" />
+            <img id="heroPortraitImg" src="./assets/portfolio_assets/1%20MY%20Picture%20/Screenshot%202025-11-19%20182741.png" alt="Rooftop portrait of Shahriar Hamim in purple panjabi" loading="eager" decoding="async" />
           </div>
           <div class="hero-portrait-caption">
             <strong>Shahriar Hamim</strong>
@@ -1628,33 +1628,448 @@
         { id: "ads", label: "Ad Posters", tone: "blue" },
         { id: "social", label: "Social Media", tone: "blue" },
         { id: "digonto", label: "Digonto Zatra", tone: "teal" },
+        { id: "ai", label: "AI Visuals", tone: "blue" },
+        { id: "cars", label: "Cars Posters", tone: "amber" },
+        { id: "portraits", label: "My Portraits", tone: "blue" }
+      ];
+
+      const CLIENT_SUBFILTERS = [
+        { id: "all", label: "All Client Work" },
+        { id: "cg-marks", label: "Cancer Guard · Brand Marks" },
+        { id: "cg-p1", label: "CG · Black Scrubs (Prod 1)" },
+        { id: "cg-p2", label: "CG · Work Denim (Prod 2)" },
+        { id: "cg-p3", label: "CG · Navy Scrubs (Prod 3)" },
+        { id: "cg-bootcut", label: "CG · Bootcut Scrub" },
+        { id: "cg-office", label: "CG · Officewear" },
+        { id: "cg-elastic", label: "CG · Cargo Scrub (Women)" },
+        { id: "cg-eds", label: "CG · EDS Zip Fly (Men)" },
+        { id: "court-marriage", label: "Court Marriage Service" }
+      ];
+
+      const GALLERY_ITEMS = [
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A close up, high detail product photograph 202606232134", desc: "Cancer Guard Work — A close up, high detail product photograph 202606232134", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_close-up,_high-detail_product_photograph_202606232134.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A cropped rear angle detail photograph 202606190222", desc: "Cancer Guard Work — A cropped rear angle detail photograph 202606190222", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_cropped_rear-angle_detail_photograph_202606190222.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full length classic catalogue shot 202606190215", desc: "Cancer Guard Work — A full length classic catalogue shot 202606190215", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_classic_catalogue_shot_202606190215.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full length commercial product photograph 202606190211", desc: "Cancer Guard Work — A full length commercial product photograph 202606190211", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_commercial_product_photograph_202606190211.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full length fashion catalogue photograph 202606190210", desc: "Cancer Guard Work — A full length fashion catalogue photograph 202606190210", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_fashion_catalogue_photograph_202606190210.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A low angle, close up product photograph 202606190215", desc: "Cancer Guard Work — A low angle, close up product photograph 202606190215", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_low-angle,_close-up_product_photograph_202606190215.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A three quarter length fashion photograph 202606190214", desc: "Cancer Guard Work — A three quarter length fashion photograph 202606190214", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_three-quarter_length_fashion_photograph_202606190214.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A three quarter length fashion photograph 202606260012", desc: "Cancer Guard Work — A three quarter length fashion photograph 202606260012", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_three-quarter_length_fashion_photograph_202606260012.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "Green scrub pants waistband detail 202606190221", desc: "Cancer Guard Work — Green scrub pants waistband detail 202606190221", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/Green_scrub_pants_waistband_detail_202606190221.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "ei pant er pichone dui 202606260008", desc: "Cancer Guard Work — ei pant er pichone dui 202606260008", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/ei_pant_er_pichone_dui_202606260008.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "ekhn ei brand batch er 202606232104", desc: "Cancer Guard Work — ekhn ei brand batch er 202606232104", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/ekhn_ei_brand_batch_er_202606232104.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "etar pant e aro close 202606190217", desc: "Cancer Guard Work — etar pant e aro close 202606190217", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/etar_pant_e_aro_close_202606190217.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "remove the logo 2K 202606190213", desc: "Cancer Guard Work — remove the logo 2K 202606190213", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/remove_the_logo_2K_202606190213.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "Logo Copper", desc: "Cancer Guard Work — Logo Copper", path: "Clients WOrk/Cancer Guard Work/Logo Copper.png", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "Logo Silver", desc: "Cancer Guard Work — Logo Silver", path: "Clients WOrk/Cancer Guard Work/Logo Silver.png", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A dynamic full length shot taken 202606190109", desc: "Cancer Guard Work — A dynamic full length shot taken 202606190109", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_dynamic_full-length_shot_taken_202606190109.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full length catalogue photograph capturing 202606190122", desc: "Cancer Guard Work — A full length catalogue photograph capturing 202606190122", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_full-length_catalogue_photograph_capturing_202606190122.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full length studio product photograph 202606190102", desc: "Cancer Guard Work — A full length studio product photograph 202606190102", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_full-length_studio_product_photograph_202606190102.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A high definition close up product photography 202606270252", desc: "Cancer Guard Work — A high definition close up product photography 202606270252", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_high-definition_close-up_product_photography_202606270252.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A low angle, full length product photograph 202606190123", desc: "Cancer Guard Work — A low angle, full length product photograph 202606190123", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_low-angle,_full-length_product_photograph_202606190123.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A medium full studio photograph capturing 202606190128", desc: "Cancer Guard Work — A medium full studio photograph capturing 202606190128", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_medium-full_studio_photograph_capturing_202606190128.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A medium shot product photograph capturing 202606190111", desc: "Cancer Guard Work — A medium shot product photograph capturing 202606190111", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_medium-shot_product_photograph_capturing_202606190111.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A medium shot product photograph capturing 202606190112", desc: "Cancer Guard Work — A medium shot product photograph capturing 202606190112", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_medium-shot_product_photograph_capturing_202606190112.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A realistic product mockup photo 202606270027", desc: "Cancer Guard Work — A realistic product mockup photo 202606270027", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_realistic_product_mockup_photo_202606270027.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A realistic product mockup photo 202606270225", desc: "Cancer Guard Work — A realistic product mockup photo 202606270225", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_realistic_product_mockup_photo_202606270225.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A three quarter length fashion photograph 202606190105", desc: "Cancer Guard Work — A three quarter length fashion photograph 202606190105", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_three-quarter_length_fashion_photograph_202606190105.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A three quarter length studio photograph 202606190119", desc: "Cancer Guard Work — A three quarter length studio photograph 202606190119", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_three-quarter_length_studio_photograph_202606190119.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "Modify the provided first reference 202606270138", desc: "Cancer Guard Work — Modify the provided first reference 202606270138", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/Modify_the_provided_first_reference_202606270138.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "Scrub pants waistband fly constr… 202606190131", desc: "Cancer Guard Work — Scrub pants waistband fly constr… 202606190131", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/Scrub_pants_waistband_fly_constr…_202606190131.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "change the 1st image pant 202606270254", desc: "Cancer Guard Work — change the 1st image pant 202606270254", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/change_the_1st_image_pant_202606270254.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "change the 1st image pant 202606270256", desc: "Cancer Guard Work — change the 1st image pant 202606270256", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/change_the_1st_image_pant_202606270256.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "ei pant tar color ta 202606190123", desc: "Cancer Guard Work — ei pant tar color ta 202606190123", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190123.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "ei pant tar color ta 202606190125 (1)", desc: "Cancer Guard Work — ei pant tar color ta 202606190125 (1)", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190125 (1).jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "ei pant tar color ta 202606190126", desc: "Cancer Guard Work — ei pant tar color ta 202606190126", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190126.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "ei pant tar color ta 202606190129", desc: "Cancer Guard Work — ei pant tar color ta 202606190129", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190129.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "ei pant tar color ta 202606190140", desc: "Cancer Guard Work — ei pant tar color ta 202606190140", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190140.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "ekhn 1st imag er angle 202607011510", desc: "Cancer Guard Work — ekhn 1st imag er angle 202607011510", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ekhn_1st_imag_er_angle_202607011510.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "remove the logo , and 202606190100", desc: "Cancer Guard Work — remove the logo , and 202606190100", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/remove_the_logo_,_and_202606190100.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "remove the logo 2K 202606190104", desc: "Cancer Guard Work — remove the logo 2K 202606190104", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/remove_the_logo_2K_202606190104.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: ".1", desc: "Cancer Guard Work — .1", path: "Clients WOrk/Cancer Guard Work/Product 1/.1.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "1st image logo place 2K 202607020029", desc: "Cancer Guard Work — 1st image logo place 2K 202607020029", path: "Clients WOrk/Cancer Guard Work/Product 1/1st_image_logo_place_2K_202607020029.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "1st image logo same position 202607011540", desc: "Cancer Guard Work — 1st image logo same position 202607011540", path: "Clients WOrk/Cancer Guard Work/Product 1/1st_image_logo_same_position_202607011540.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "2.", desc: "Cancer Guard Work — 2.", path: "Clients WOrk/Cancer Guard Work/Product 1/2..jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "3", desc: "Cancer Guard Work — 3", path: "Clients WOrk/Cancer Guard Work/Product 1/3.jpg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "4", desc: "Cancer Guard Work — 4", path: "Clients WOrk/Cancer Guard Work/Product 1/4.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "5", desc: "Cancer Guard Work — 5", path: "Clients WOrk/Cancer Guard Work/Product 1/5.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "6", desc: "Cancer Guard Work — 6", path: "Clients WOrk/Cancer Guard Work/Product 1/6.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "7", desc: "Cancer Guard Work — 7", path: "Clients WOrk/Cancer Guard Work/Product 1/7.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "8", desc: "Cancer Guard Work — 8", path: "Clients WOrk/Cancer Guard Work/Product 1/8.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "Black medical scrub pants studio 202607011646", desc: "Cancer Guard Work — Black medical scrub pants studio 202607011646", path: "Clients WOrk/Cancer Guard Work/Product 1/Black_medical_scrub_pants_studio_202607011646.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "eikhane pichone je cancer gurad 202606260024", desc: "Cancer Guard Work — eikhane pichone je cancer gurad 202606260024", path: "Clients WOrk/Cancer Guard Work/Product 1/eikhane_pichone_je_cancer_gurad_202606260024.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "1", desc: "Cancer Guard Work — 1", path: "Clients WOrk/Cancer Guard Work/Product 2/1.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "10", desc: "Cancer Guard Work — 10", path: "Clients WOrk/Cancer Guard Work/Product 2/10.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "2", desc: "Cancer Guard Work — 2", path: "Clients WOrk/Cancer Guard Work/Product 2/2.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "3", desc: "Cancer Guard Work — 3", path: "Clients WOrk/Cancer Guard Work/Product 2/3.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "4", desc: "Cancer Guard Work — 4", path: "Clients WOrk/Cancer Guard Work/Product 2/4.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "5", desc: "Cancer Guard Work — 5", path: "Clients WOrk/Cancer Guard Work/Product 2/5.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "6", desc: "Cancer Guard Work — 6", path: "Clients WOrk/Cancer Guard Work/Product 2/6.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "7.0", desc: "Cancer Guard Work — 7.0", path: "Clients WOrk/Cancer Guard Work/Product 2/7.0.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "7", desc: "Cancer Guard Work — 7", path: "Clients WOrk/Cancer Guard Work/Product 2/7.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "7", desc: "Cancer Guard Work — 7", path: "Clients WOrk/Cancer Guard Work/Product 2/7.png", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "8", desc: "Cancer Guard Work — 8", path: "Clients WOrk/Cancer Guard Work/Product 2/8.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "9", desc: "Cancer Guard Work — 9", path: "Clients WOrk/Cancer Guard Work/Product 2/9.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "Logo copper color convert 202606232305", desc: "Cancer Guard Work — Logo copper color convert 202606232305", path: "Clients WOrk/Cancer Guard Work/Product 2/Logo_copper_color_convert_202606232305.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "1", desc: "Cancer Guard Work — 1", path: "Clients WOrk/Cancer Guard Work/Product 3/1.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "10", desc: "Cancer Guard Work — 10", path: "Clients WOrk/Cancer Guard Work/Product 3/10.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "2", desc: "Cancer Guard Work — 2", path: "Clients WOrk/Cancer Guard Work/Product 3/2.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "3", desc: "Cancer Guard Work — 3", path: "Clients WOrk/Cancer Guard Work/Product 3/3.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "4", desc: "Cancer Guard Work — 4", path: "Clients WOrk/Cancer Guard Work/Product 3/4.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "5", desc: "Cancer Guard Work — 5", path: "Clients WOrk/Cancer Guard Work/Product 3/5.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "6", desc: "Cancer Guard Work — 6", path: "Clients WOrk/Cancer Guard Work/Product 3/6.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "7", desc: "Cancer Guard Work — 7", path: "Clients WOrk/Cancer Guard Work/Product 3/7.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "8", desc: "Cancer Guard Work — 8", path: "Clients WOrk/Cancer Guard Work/Product 3/8.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "9", desc: "Cancer Guard Work — 9", path: "Clients WOrk/Cancer Guard Work/Product 3/9.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "eikhane pichone je cancer gurad 202606260042", desc: "Cancer Guard Work — eikhane pichone je cancer gurad 202606260042", path: "Clients WOrk/Cancer Guard Work/Product 3/eikhane_pichone_je_cancer_gurad_202606260042.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A close up, cropped shot of 202606190039", desc: "Cancer Guard Work — A close up, cropped shot of 202606190039", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_close-up,_cropped_shot_of_202606190039.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full length classic fashion photograph 202606190049", desc: "Cancer Guard Work — A full length classic fashion photograph 202606190049", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_classic_fashion_photograph_202606190049.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full length fashion photograph capturing 202606190030", desc: "Cancer Guard Work — A full length fashion photograph capturing 202606190030", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_fashion_photograph_capturing_202606190030.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full length photograph taken from 202606190040", desc: "Cancer Guard Work — A full length photograph taken from 202606190040", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_photograph_taken_from_202606190040.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A medium full shot capturing the 202606190042", desc: "Cancer Guard Work — A medium full shot capturing the 202606190042", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_medium-full_shot_capturing_the_202606190042.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A medium full shot taken from 202606190032", desc: "Cancer Guard Work — A medium full shot taken from 202606190032", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_medium-full_shot_taken_from_202606190032.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "Untitled design (9)", desc: "Cancer Guard Work — Untitled design (9)", path: "Clients WOrk/Cancer Guard Work/Untitled design (9).png", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A close up macro detail shot 202606190155", desc: "Cancer Guard Work — A close up macro detail shot 202606190155", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_close-up_macro_detail_shot_202606190155.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A close up rear angle photograph focusing 202606190203", desc: "Cancer Guard Work — A close up rear angle photograph focusing 202606190203", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_close-up_rear-angle_photograph_focusing_202606190203.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full length classic catalogue shot 202606190205", desc: "Cancer Guard Work — A full length classic catalogue shot 202606190205", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_classic_catalogue_shot_202606190205.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full length commercial product photograph 202606190153", desc: "Cancer Guard Work — A full length commercial product photograph 202606190153", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_commercial_product_photograph_202606190153.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full length fashion catalogue photograph 202606190152", desc: "Cancer Guard Work — A full length fashion catalogue photograph 202606190152", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_fashion_catalogue_photograph_202606190152.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A full length studio photograph capturing 202606190158", desc: "Cancer Guard Work — A full length studio photograph capturing 202606190158", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_studio_photograph_capturing_202606190158.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A low angle, close up product photograph 202606190156", desc: "Cancer Guard Work — A low angle, close up product photograph 202606190156", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_low-angle,_close-up_product_photograph_202606190156.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "A medium close up shot focusing 202606190201", desc: "Cancer Guard Work — A medium close up shot focusing 202606190201", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_medium-close_up_shot_focusing_202606190201.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "eta full pant ta daw 202606190203", desc: "Cancer Guard Work — eta full pant ta daw 202606190203", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/eta_full_pant_ta_daw_202606190203.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "clients", sub: "client-sub-0", group: "Cancer Guard Work", title: "image.png 202606262352", desc: "Cancer Guard Work — image.png 202606262352", path: "Clients WOrk/Cancer Guard Work/image.png_202606262352.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
+        { cat: "court-marriage", sub: "court-marriage", group: "Chattogram Court Marriage Service", title: "Chattogram Court Marriage Service Trusted Benner", desc: "Chattogram Court Marriage Service — Chattogram Court Marriage Service Trusted Benner", path: "Chattogram Court Marriage Service/Chattogram Court Marriage Service Trusted Benner.png", badge: "Client Folder", badgeClass: "badge-neutral" },
+        { cat: "court-marriage", sub: "court-marriage", group: "Chattogram Court Marriage Service", title: "Your paragraph text (1)", desc: "Chattogram Court Marriage Service — Your paragraph text (1)", path: "Chattogram Court Marriage Service/Your paragraph text (1).png", badge: "Client Folder", badgeClass: "badge-neutral" },
+        { cat: "court-marriage", sub: "court-marriage", group: "Chattogram Court Marriage Service", title: "Your paragraph text (2)", desc: "Chattogram Court Marriage Service — Your paragraph text (2)", path: "Chattogram Court Marriage Service/Your paragraph text (2).png", badge: "Client Folder", badgeClass: "badge-neutral" },
+        { cat: "court-marriage", sub: "court-marriage", group: "Chattogram Court Marriage Service", title: "Your paragraph text", desc: "Chattogram Court Marriage Service — Your paragraph text", path: "Chattogram Court Marriage Service/Your paragraph text.png", badge: "Client Folder", badgeClass: "badge-neutral" },
+        { cat: "logos", sub: "logos", group: "Brand Logos", title: "0LD MONEY BANGLADESH", desc: "Brand Logos — 0LD MONEY BANGLADESH", path: "Logo/0LD MONEY BANGLADESH .png", badge: "Identity", badgeClass: "badge-neutral" },
+        { cat: "logos", sub: "logos", group: "Brand Logos", title: "ARAFAT’S DIARY", desc: "Brand Logos — ARAFAT’S DIARY", path: "Logo/ARAFAT’S DIARY.png", badge: "Identity", badgeClass: "badge-neutral" },
+        { cat: "logos", sub: "logos", group: "Brand Logos", title: "Asol Haat Logo", desc: "Brand Logos — Asol Haat Logo", path: "Logo/Asol Haat Logo.png", badge: "Identity", badgeClass: "badge-neutral" },
+        { cat: "logos", sub: "logos", group: "Brand Logos", title: "CHATTOGRAM COURT MARRIAGE SERVICE LOGO", desc: "Brand Logos — CHATTOGRAM COURT MARRIAGE SERVICE LOGO", path: "Logo/CHATTOGRAM COURT MARRIAGE SERVICE  LOGO.png", badge: "Identity", badgeClass: "badge-neutral" },
+        { cat: "logos", sub: "logos", group: "Brand Logos", title: "Cancer Guard", desc: "Brand Logos — Cancer Guard", path: "Logo/Cancer Guard.png", badge: "Identity", badgeClass: "badge-neutral" },
+        { cat: "logos", sub: "logos", group: "Brand Logos", title: "Tarakanda Healthcare Rehabilitation Cente", desc: "Brand Logos — Tarakanda Healthcare Rehabilitation Cente", path: "Logo/Tarakanda Healthcare Rehabilitation Cente.png", badge: "Identity", badgeClass: "badge-neutral" },
+        { cat: "logos", sub: "logos", group: "Brand Logos", title: "ফুল বিতান", desc: "Brand Logos — ফুল বিতান", path: "Logo/ফুল বিতান.png", badge: "Identity", badgeClass: "badge-neutral" },
+        { cat: "ads", sub: "ads", group: "Ad Posters", title: "1", desc: "Ad Posters — 1", path: "ads_posters/Go green post/1.png", badge: "Campaigns", badgeClass: "badge-neutral" },
+        { cat: "ads", sub: "ads", group: "Ad Posters", title: "2", desc: "Ad Posters — 2", path: "ads_posters/Go green post/2.png", badge: "Campaigns", badgeClass: "badge-neutral" },
+        { cat: "ads", sub: "ads", group: "Ad Posters", title: "3", desc: "Ad Posters — 3", path: "ads_posters/Go green post/3.png", badge: "Campaigns", badgeClass: "badge-neutral" },
+        { cat: "ads", sub: "ads", group: "Ad Posters", title: "4", desc: "Ad Posters — 4", path: "ads_posters/Go green post/4.png", badge: "Campaigns", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "854046548 122114322177487961 264191808773168157 n", desc: "Social Media Posters — 854046548 122114322177487961 264191808773168157 n", path: "Social media Poster /854046548_122114322177487961_264191808773168157_n.jpg", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "854742395 122113983003487961 6392831285930490361 n", desc: "Social Media Posters — 854742395 122113983003487961 6392831285930490361 n", path: "Social media Poster /854742395_122113983003487961_6392831285930490361_n.jpg", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Poster", desc: "Social Media Posters — Poster", path: "Social media Poster /Collaborators Poster/Poster .png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Poster", desc: "Social Media Posters — Poster", path: "Social media Poster /Collaborators Poster/Poster.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "chatgpt image may 27, 2026, 09 24 59 pm", desc: "Social Media Posters — chatgpt image may 27, 2026, 09 24 59 pm", path: "Social media Poster /Collaborators Poster/chatgpt image may 27, 2026, 09_24_59 pm.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "collaborators popcorn theator poster", desc: "Social Media Posters — collaborators popcorn theator poster", path: "Social media Poster /Collaborators Poster/collaborators popcorn theator poster -.jpeg", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "collaborators post", desc: "Social Media Posters — collaborators post", path: "Social media Poster /Collaborators Poster/collaborators post.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "relax post collaborators", desc: "Social Media Posters — relax post collaborators", path: "Social media Poster /Collaborators Poster/relax post collaborators.jpeg", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Quala 5 sec", desc: "Social Media Posters — Quala 5 sec", path: "Social media Poster /Digonto Zatra Posters/Quala 5 sec.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Red Offer att", desc: "Social Media Posters — Red Offer att", path: "Social media Poster /Digonto Zatra Posters/Red Offer att.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Somber Nest Still Life with 61ff7d2d cleaned", desc: "Social Media Posters — Somber Nest Still Life with 61ff7d2d cleaned", path: "Social media Poster /Digonto Zatra Posters/Somber_Nest_Still_Life_with_61ff7d2d_cleaned.jpg", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "EINSTINE Genius Kicks", desc: "Social Media Posters — EINSTINE Genius Kicks", path: "Social media Poster /EINSTINE Genius Kicks.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Gandhi’s Non Violent Sneaker Slam", desc: "Social Media Posters — Gandhi’s Non Violent Sneaker Slam", path: "Social media Poster /Gandhi’s Non-Violent Sneaker Slam.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "P9 Plus Max Wireless", desc: "Social Media Posters — P9 Plus Max Wireless", path: "Social media Poster /P9 Plus Max Wireless .png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Quala 5 sec", desc: "Social Media Posters — Quala 5 sec", path: "Social media Poster /Quala 5 sec.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Red Offer att", desc: "Social Media Posters — Red Offer att", path: "Social media Poster /Red Offer att.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Somber Nest Still Life with 61ff7d2d cleaned", desc: "Social Media Posters — Somber Nest Still Life with 61ff7d2d cleaned", path: "Social media Poster /Somber_Nest_Still_Life_with_61ff7d2d_cleaned.jpg", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Your paragraph text (3)", desc: "Social Media Posters — Your paragraph text (3)", path: "Social media Poster /Your paragraph text (3).png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Your paragraph text ,", desc: "Social Media Posters — Your paragraph text ,", path: "Social media Poster /Your paragraph text ,.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Your paragraph text 2", desc: "Social Media Posters — Your paragraph text 2", path: "Social media Poster /Your paragraph text 2.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "social", sub: "social", group: "Social Media Posters", title: "Your1", desc: "Social Media Posters — Your1", path: "Social media Poster /Your1.png", badge: "Social", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-sub-0", group: "Ai Apprale & fashion", title: "IMG 20251121 WA0016.jpg", desc: "Ai Apprale & fashion — IMG 20251121 WA0016.jpg", path: "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0016.jpg.jpeg", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-sub-0", group: "Ai Apprale & fashion", title: "IMG 20251121 WA0018.jpg", desc: "Ai Apprale & fashion — IMG 20251121 WA0018.jpg", path: "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0018.jpg.jpeg", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-sub-0", group: "Ai Apprale & fashion", title: "IMG 20251121 WA0019.jpg", desc: "Ai Apprale & fashion — IMG 20251121 WA0019.jpg", path: "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0019.jpg.jpeg", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-sub-0", group: "Ai Apprale & fashion", title: "IMG 20251121 WA0021.jpg", desc: "Ai Apprale & fashion — IMG 20251121 WA0021.jpg", path: "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0021.jpg.jpeg", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-sub-0", group: "Ai Apprale & fashion", title: "IMG 20251121 WA0022.jpg", desc: "Ai Apprale & fashion — IMG 20251121 WA0022.jpg", path: "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0022.jpg.jpeg", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-sub-0", group: "Ai Apprale & fashion", title: "IMG 20251121 WA0025.jpg", desc: "Ai Apprale & fashion — IMG 20251121 WA0025.jpg", path: "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0025.jpg.jpeg", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-sub-2", group: "Lily Hair care", title: "1", desc: "Lily Hair care — 1", path: "ai_visuals/Lily Hair care/1.png", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-sub-2", group: "Lily Hair care", title: "2", desc: "Lily Hair care — 2", path: "ai_visuals/Lily Hair care/2.png", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-sub-2", group: "Lily Hair care", title: "3", desc: "Lily Hair care — 3", path: "ai_visuals/Lily Hair care/3.png", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-sub-2", group: "Lily Hair care", title: "4", desc: "Lily Hair care — 4", path: "ai_visuals/Lily Hair care/4.png", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-sub-2", group: "Lily Hair care", title: "5", desc: "Lily Hair care — 5", path: "ai_visuals/Lily Hair care/5.png", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-sub-2", group: "Lily Hair care", title: "6", desc: "Lily Hair care — 6", path: "ai_visuals/Lily Hair care/6.png", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-sub-2", group: "Lily Hair care", title: "7", desc: "Lily Hair care — 7", path: "ai_visuals/Lily Hair care/7.png", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "ai", sub: "ai-sub-2", group: "Lily Hair care", title: "8", desc: "Lily Hair care — 8", path: "ai_visuals/Lily Hair care/8.png", badge: "AI Visual", badgeClass: "badge-neutral" },
+        { cat: "cars", sub: "cars", group: "Cars Posters", title: "Cars", desc: "Cars Posters — Cars", path: "Cars Poster Design /Cars.png", badge: "Spec Work", badgeClass: "badge-neutral" },
+        { cat: "cars", sub: "cars", group: "Cars Posters", title: "Cars2", desc: "Cars Posters — Cars2", path: "Cars Poster Design /Cars2.png", badge: "Spec Work", badgeClass: "badge-neutral" },
+        { cat: "cars", sub: "cars", group: "Cars Posters", title: "Cars4", desc: "Cars Posters — Cars4", path: "Cars Poster Design /Cars4.png", badge: "Spec Work", badgeClass: "badge-neutral" },
+        { cat: "cars", sub: "cars", group: "Cars Posters", title: "Cars5", desc: "Cars Posters — Cars5", path: "Cars Poster Design /Cars5.png", badge: "Spec Work", badgeClass: "badge-neutral" },
+        { cat: "cars", sub: "cars", group: "Cars Posters", title: "Vehicles creative design car", desc: "Cars Posters — Vehicles creative design car", path: "Cars Poster Design /Vehicles  creative design car.png", badge: "Spec Work", badgeClass: "badge-neutral" },
+        { cat: "cars", sub: "cars", group: "Cars Posters", title: "cars3", desc: "Cars Posters — cars3", path: "Cars Poster Design /cars3.png", badge: "Spec Work", badgeClass: "badge-neutral" }
+      ];
+
+      const VIDEOS = [
+        {
+          title: "Digonto Zatra — Meta Advertising Explainer",
+          desc: "Clean Bengali motion explainer breaking down Meta Ads reach, platform placement, budgeting, and targeting strategy.",
+          path: "Videos/digonto_zatra_meta_ads_polished.mp4",
+          poster: "Videos/posters/digonto_zatra_meta_ads_polished.jpg",
+          badge: "Campaign / Awareness Concept",
+          badgeClass: "badge-awareness",
+          ratio: "16:9",
+          duration: "1:21",
+          vertical: false
+        },
+        {
+          title: "New Year Fireworks Wildlife Awareness Reel",
+          desc: "Captioned vertical storytelling reel illustrating how New Year fireworks impact birds and wildlife.",
+          path: "Videos/new_year_awareness_captioned.mp4",
+          poster: "Videos/posters/new_year_awareness_captioned.jpg",
+          badge: "Campaign / Awareness Concept",
+          badgeClass: "badge-awareness",
+          ratio: "9:16",
+          duration: "0:42",
+          vertical: true
+        },
+        {
+          title: "Urban Tong — AI Content & Funnel System Reel",
+          desc: "Fast-paced vertical showcase demonstrating an AI-assisted content pipeline, marketing funnel, and brand reveal.",
+          path: "Videos/202602211012.mp4",
+          poster: "Videos/posters/202602211012.jpg",
+          badge: "AI Video & Motion",
+          badgeClass: "badge-client",
+          ratio: "9:16",
+          duration: "1:00",
+          vertical: true
+        },
+        { title: "Red Panjabi UGC Reel", desc: "User-generated content video showcase featuring traditional panjabi styling.", path: "Videos/Red panjabi ugc.mp4", poster: "Videos/posters/Red panjabi ugc.jpg", badge: "UGC & Motion", badgeClass: "badge-client", ratio: "9:16", duration: "Reel", vertical: true }
+      ];
+
+      // State
+      let activeCategory = "all";
+      let activeSubfilter = "all";
+      let lbItems = [];
+      let lbIndex = 0;
+      let touchStartX = null;
+
+      // DOM refs
+      const filterBar = document.getElementById("filterBar");
+      const subfilterBar = document.getElementById("subfilterBar");
+      const contextBanner = document.getElementById("contextBanner");
+      const galleryCount = document.getElementById("galleryCount");
+      const galleryGrid = document.getElementById("galleryGrid");
+      const digontoGrid = document.getElementById("digontoGrid");
+      const videosGrid = document.getElementById("videosGrid");
+      const heroPortraitBtn = document.getElementById("heroPortraitBtn");
+
+      const lightbox = document.getElementById("lightbox");
+      const lbStage = document.getElementById("lbStage");
+      const lbImg = document.getElementById("lbImg");
+      const lbCounter = document.getElementById("lbCounter");
+      const lbOpenFull = document.getElementById("lbOpenFull");
+      const lbBadge = document.getElementById("lbBadge");
+      const lbTitle = document.getElementById("lbTitle");
+      const lbDesc = document.getElementById("lbDesc");
+      const lbClose = document.getElementById("lbClose");
+      const lbPrev = document.getElementById("lbPrev");
+      const lbNext = document.getElementById("lbNext");
+
+      function getCategoryCount(catId) {
+        if (catId === "all") return GALLERY_ITEMS.length;
+        return GALLERY_ITEMS.filter((item) => item.cat === catId).length;
+      }
+
+      function getSubfilterCount(subId) {
+        const clientItems = GALLERY_ITEMS.filter((item) => item.cat === "clients");
+        if (subId === "all") return clientItems.length;
+        return clientItems.filter((item) => item.sub === subId).length;
+      }
+
+      function getFilteredItems() {
+        if (activeCategory === "all") return GALLERY_ITEMS;
+        if (activeCategory === "clients" && activeSubfilter !== "all") {
+          return GALLERY_ITEMS.filter((item) => item.cat === "clients" && item.sub === activeSubfilter);
+        }
+        return GALLERY_ITEMS.filter((item) => item.cat === activeCategory);
+      }
+
+      function createCardElement(item, index, listRef) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gallery-card";
+        btn.setAttribute("aria-label", `Inspect ${item.title}`);
+
+        const media = document.createElement("div");
+        media.className = "card-media";
+        if (item.lightMat) media.classList.add("light-mat");
+        if (item.portraitTop) media.classList.add("portrait-top");
+        if (item.bannerFit) media.classList.add("banner-fit");
+
+        const img = document.createElement("img");
+        img.src = encodeAssetPath(item.path);
+        img.alt = item.title;
+        img.loading = "lazy";
+        img.decoding = "async";
+
+        const hint = document.createElement("span");
+        hint.className = "card-zoom-hint";
+        hint.textContent = "Inspect +";
+
+        media.appendChild(img);
+        media.appendChild(hint);
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+
+        const badge = document.createElement("span");
+        badge.className = `badge ${item.badgeClass || "badge-neutral"}`;
+        badge.textContent = item.badge || item.group;
+
+        const grp = document.createElement("span");
+        grp.className = "card-group";
+        grp.textContent = item.group;
+
+        top.appendChild(badge);
+        if (item.badge !== item.group) {
+          top.appendChild(grp);
+        }
+
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.textContent = item.title;
+
+        const desc = document.createElement("div");
+        desc.className = "card-desc";
+        desc.textContent = item.desc;
+
+        body.appendChild(top);
+        body.appendChild(title);
+        body.appendChild(desc);
+
+        btn.appendChild(media);
+        btn.appendChild(body);
+        btn.addEventListener("click", () => openLightbox(listRef, index));
+        return btn;
+      }
+
+      
+      
+      const FOLDER_TREE = [
+        {
+          id: "clients",
+          title: "Client Work",
+          desc: "Tap to enter client folders, apparel sets, and campaign deliverables.",
+          badge: "Client Vault",
+          cover: "Clients WOrk/Cancer Guard Work/Logo Copper.png",
+          children: [
+            {
+              id: "cg-marks",
+              title: "Cancer Guard · Brand Marks",
+              desc: "Shield emblems, metallic locks, and horizontal identity marks.",
+              cover: "Clients WOrk/Cancer Guard Work/Logo Copper.png",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-marks"
+            },
+            {
+              id: "cg-p1",
+              title: "CG · Black Scrubs (Prod 1)",
+              desc: "Multi-angle studio and action shots for women's black scrub pants.",
+              cover: "Clients WOrk/Cancer Guard Work/Product 1/1st_image_logo_same_position_202607011540.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-p1"
+            },
+            {
+              id: "cg-p2",
+              title: "CG · Work Denim (Prod 2)",
+              desc: "Reinforced denim workwear angles and leather patch close-ups.",
+              cover: "Clients WOrk/Cancer Guard Work/Product 2/1.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-p2"
+            },
+            {
+              id: "cg-p3",
+              title: "CG · Navy Scrubs (Prod 3)",
+              desc: "Navy cargo scrub lookbook, mobility poses, and pocket details.",
+              cover: "Clients WOrk/Cancer Guard Work/Product 3/1.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-p3"
+            },
+            {
+              id: "cg-bootcut",
+              title: "CG · Bootcut Scrub",
+              desc: "Commercial front, walking profile, macro zip, and flat-lay.",
+              cover: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_commercial_product_photograph_202606190153.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-bootcut"
+            },
+            {
+              id: "cg-office",
+              title: "CG · Officewear",
+              desc: "Straight-leg officewear lookbook and tailored fit studies.",
+              cover: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_classic_fashion_photograph_202606190049.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-office"
+            },
+            {
+              id: "cg-elastic",
+              title: "CG · Cargo Scrub (Women)",
+              desc: "Forest green cargo scrubs with pocket and copper badge details.",
+              cover: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_classic_catalogue_shot_202606190215.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-elastic"
+            },
+            {
+              id: "cg-eds",
+              title: "CG · EDS Zip Fly (Men)",
+              desc: "Navy, teal, ceil blue colorways, and HD badge macro.",
+              cover: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190123.jpeg",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-eds"
+            },
+            {
+              id: "court-marriage",
+              title: "Chattogram Court Marriage Service",
+              desc: "Cover banner and campaign creatives for legal trust & reach.",
+              cover: "Clients WOrk/Client of court marriage/Chattogram Court Marriage Service Trusted Benner.png",
+              filter: (item) => item.cat === "clients" && item.sub === "court-marriage"
+            }
+          ]
+        },
+        {
+          id: "logos",
+          title: "Brand Logos",
+          desc: "Identity marks and wordmarks across healthcare, retail, and creators.",
+          badge: "Identity",
+          cover: "Logo/Cancer Guard.png",
+          filter: (item) => item.cat === "logos"
+        },
+        {
+          id: "ads",
+          title: "Ad Posters",
+          desc: "Destination tour posters and conversion-focused ad creatives.",
+          badge: "Campaigns",
+          cover: "ads_posters/Go green post/2.png",
+          filter: (item) => item.cat === "ads"
+        },
+        {
+          id: "social",
+          title: "Social Media Posters",
+          desc: "Collaborators agency posts, sneaker concepts, and seasonal promos.",
+          badge: "Social",
+          cover: "Social media Poster /Collaborators Poster/collaborators popcorn theator poster -.jpeg",
+          filter: (item) => item.cat === "social"
+        },
         {
           id: "ai",
           title: "AI Visuals",
-          desc: "Your AI Visuals subfolders with live images.",
+          desc: "Separated into Lily Hair Care, AI Apparel, and your AI Image Gen folder.",
           badge: "Generative",
-          cover: "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0016.jpg.jpeg",
+          cover: "ai_visuals/2.png",
           children: [
             {
-              id: "ai-sub-0",
-              title: "Ai Apprale & fashion ",
-              desc: "6 images in Ai Apprale & fashion ",
-              cover: "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0016.jpg.jpeg",
-              filter: (item) => item.cat === "ai" && item.sub === "ai-sub-0"
+              id: "ai-lily",
+              title: "Lily Hair Care (Products)",
+              desc: "AI-staged lifestyle scenes and flat-lays for Lily Almond & Honey.",
+              cover: "ai_visuals/2.png",
+              filter: (item) => item.cat === "ai" && item.sub === "ai-lily"
             },
             {
-              id: "ai-sub-1",
-              title: "Ai Product Image ",
-              desc: "0 images in Ai Product Image ",
-              cover: "ai_visuals/Lily Hair care/1.png",
-              filter: (item) => item.cat === "ai" && item.sub === "ai-sub-1"
+              id: "ai-apparel",
+              title: "AI Apparel & Fashion",
+              desc: "Embroidered suits, shalwar kameez, gowns, and bridal lookbooks.",
+              cover: "ai_visuals/IMG-20251121-WA0016.jpg.jpeg",
+              filter: (item) => item.cat === "ai" && item.sub === "ai-apparel"
             },
             {
-              id: "ai-sub-2",
-              title: "Lily Hair care",
-              desc: "8 images in Lily Hair care",
-              cover: "ai_visuals/Lily Hair care/1.png",
-              filter: (item) => item.cat === "ai" && item.sub === "ai-sub-2"
+              id: "ai-gen",
+              title: "AI Image Gen",
+              desc: "Folder: AI Image Gen",
+              cover: "ai_visuals/1.png",
+              filter: (item) => item.cat === "ai-gen"
             }
           ]
         },
@@ -2003,7 +2418,7 @@
 
       // Hero portrait click opens portraits set
       heroPortraitBtn.addEventListener("click", () => {
-        const single = [{ cat: "hero", group: "Profile", title: "Rooftop Portrait", desc: "Shahriar Hamim", path: "1 MY Picture/Screenshot 2025-11-19 182741.png", badge: "Portrait", badgeClass: "badge-neutral", portraitTop: true }];
+        const single = [{ cat: "hero", group: "Profile", title: "Rooftop Portrait", desc: "Shahriar Hamim", path: "1 MY Picture /Screenshot 2025-11-19 182741.png", badge: "Portrait", badgeClass: "badge-neutral", portraitTop: true }];
         openLightbox(single, 0);
       });
 
