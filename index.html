@@ -1176,80 +1176,175 @@
     }
 
   
-    /* === FOLDER-BY-FOLDER SECTIONS === */
-    .folder-sections-wrap { display: flex; flex-direction: column; gap: 28px; }
-    .folder-shelf {
+    
+
+  
+    /* === INTERACTIVE FOLDER EXPLORER UI === */
+    .explorer-shell {
       background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
-      border-radius: 18px;
+      border-radius: 22px;
       padding: 24px;
       box-shadow: var(--shadow);
     }
-    .folder-shelf-head {
+    .explorer-topbar {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 14px;
       padding-bottom: 16px;
+      margin-bottom: 22px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
     }
-    .folder-shelf-title-group { display: flex; flex-direction: column; gap: 4px; }
-    .folder-path-pill {
+    .explorer-nav-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .explorer-back-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(59, 130, 246, 0.28);
-      padding: 4px 10px;
-      border-radius: 999px;
-      width: fit-content;
-    }
-    .folder-shelf h3 { font-size: clamp(1.25rem, 2.2vw, 1.65rem); letter-spacing: -0.02em; }
-    .folder-shelf-desc { font-size: 0.9rem; color: var(--muted); max-width: 720px; }
-    .folder-shelf-actions { display: flex; align-items: center; gap: 10px; }
-    .folder-count-pill {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-soft);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: 999px;
-    }
-    .folder-toggle-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
       padding: 8px 14px;
       border-radius: 10px;
-      font-size: 0.84rem;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.86rem;
       font-weight: 600;
-      transition: background 0.16s ease, border-color 0.16s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     }
-    .folder-toggle-btn:hover { background: var(--surface-hover); border-color: var(--accent); }
-    .folder-shelf.is-collapsed .folder-shelf-body { display: none; }
-    .folder-grid-large {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 18px;
+    .explorer-back-btn:hover:not(:disabled) {
+      transform: translateX(-2px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
     }
-    .folder-sub-label {
-      margin: 18px 0 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+    .explorer-back-btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .breadcrumb-trail {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+    .crumb-btn {
+      background: transparent;
+      border: none;
       color: var(--muted);
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      transition: color 0.15s ease, background 0.15s ease;
     }
-    .folder-sub-label:first-child { margin-top: 0; }
+    .crumb-btn:hover { color: var(--text); background: var(--glass-bg); }
+    .crumb-btn.is-current { color: var(--accent); background: var(--accent-soft); }
+    .crumb-sep { color: var(--muted); font-size: 0.82rem; }
+    .explorer-search {
+      min-width: 220px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .explorer-search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .folder-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
+      animation: explorerFade 0.24s ease;
+    }
+    @keyframes explorerFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .folder-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      width: 100%;
+      padding: 22px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .folder-tile:hover, .folder-tile:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      box-shadow: 0 18px 36px rgba(37, 99, 235, 0.16);
+      outline: none;
+    }
+    .folder-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .folder-tab-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.32);
+      color: var(--accent);
+    }
+    .folder-tile-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .folder-tile h3 { font-size: 1.12rem; line-height: 1.25; }
+    .folder-tile p { font-size: 0.86rem; color: var(--muted); line-height: 1.45; }
+    .folder-tile-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .explorer-files-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 18px;
+      animation: explorerFade 0.24s ease;
+    }
+    .explorer-empty {
+      text-align: center;
+      padding: 42px 20px;
+      color: var(--muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: 16px;
+    }
     @media (max-width: 640px) {
-      .folder-shelf { padding: 16px; }
-      .folder-grid-large { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; }
+      .explorer-shell { padding: 16px; border-radius: 16px; }
+      .explorer-search { width: 100%; }
+      .folder-cards-grid, .explorer-files-grid { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; }
     }
 
   </style>
@@ -1323,19 +1418,25 @@
 
     <!-- Filterable Portfolio Gallery -->
     <section id="gallery">
-            <div class="wrap">
+                  <div class="wrap">
         <div class="section-head">
           <div>
-            <span class="section-kicker">Folder Archive</span>
+            <span class="section-kicker">Interactive Vault</span>
             <h2>Creative Folders</h2>
-            <p>Every folder is organized into its own dedicated section. Open or collapse any folder shelf and click any piece for full-screen inspection.</p>
-          </div>
-          <div class="folder-shelf-actions">
-            <button class="btn btn-secondary" type="button" id="expandAllFolders">Expand All</button>
-            <button class="btn btn-secondary" type="button" id="collapseAllFolders">Collapse Others</button>
+            <p>Nothing is dumped on the main page. Tap any folder to step inside, explore subfolders, and inspect creatives in full screen.</p>
           </div>
         </div>
-        <div class="folder-sections-wrap" id="folderSectionsWrap"></div>
+
+        <div class="explorer-shell" id="folderExplorer">
+          <div class="explorer-topbar">
+            <div class="explorer-nav-left">
+              <button class="explorer-back-btn" type="button" id="explorerBackBtn" disabled>&larr; Back</button>
+              <div class="breadcrumb-trail" id="breadcrumbTrail" aria-label="Folder path"></div>
+            </div>
+            <input class="explorer-search" type="search" id="explorerSearch" placeholder="Search inside folders..." aria-label="Search portfolio items" />
+          </div>
+          <div id="explorerStage"></div>
+        </div>
       </div>
     </section>
 
@@ -2494,165 +2595,257 @@
       }
 
       
-      const FOLDER_SHELVES = [
+      
+      const FOLDER_TREE = [
         {
-          id: "shelf-clients",
-          cat: "clients",
-          title: "Client Work & Apparel Campaigns",
-          folder: "assets/portfolio_assets/Clients WOrk",
-          desc: "Cancer Guard brand marks, multi-angle scrub & workwear sets, and Chattogram Court Marriage Service creatives.",
-          defaultOpen: true,
-          groupBySub: true
+          id: "clients",
+          title: "Client Work",
+          desc: "Tap to enter client folders, apparel sets, and campaign deliverables.",
+          badge: "Client Vault",
+          children: [
+            {
+              id: "cg-marks",
+              title: "Cancer Guard · Brand Marks",
+              desc: "Shield emblems, metallic locks, and horizontal identity marks.",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-marks"
+            },
+            {
+              id: "cg-p1",
+              title: "CG · Black Scrubs (Prod 1)",
+              desc: "Multi-angle studio and action shots for women's black scrub pants.",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-p1"
+            },
+            {
+              id: "cg-p2",
+              title: "CG · Work Denim (Prod 2)",
+              desc: "Reinforced denim workwear angles and leather patch close-ups.",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-p2"
+            },
+            {
+              id: "cg-p3",
+              title: "CG · Navy Scrubs (Prod 3)",
+              desc: "Navy cargo scrub lookbook, mobility poses, and pocket details.",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-p3"
+            },
+            {
+              id: "cg-bootcut",
+              title: "CG · Bootcut Scrub",
+              desc: "Commercial front, walking profile, macro zip, and flat-lay.",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-bootcut"
+            },
+            {
+              id: "cg-office",
+              title: "CG · Officewear",
+              desc: "Straight-leg officewear lookbook and tailored fit studies.",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-office"
+            },
+            {
+              id: "cg-elastic",
+              title: "CG · Cargo Scrub (Women)",
+              desc: "Forest green cargo scrubs with pocket and copper badge details.",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-elastic"
+            },
+            {
+              id: "cg-eds",
+              title: "CG · EDS Zip Fly (Men)",
+              desc: "Navy, teal, ceil blue colorways, and HD badge macro.",
+              filter: (item) => item.cat === "clients" && item.sub === "cg-eds"
+            },
+            {
+              id: "court-marriage",
+              title: "Chattogram Court Marriage Service",
+              desc: "Cover banner and campaign creatives for legal trust & reach.",
+              filter: (item) => item.cat === "clients" && item.sub === "court-marriage"
+            }
+          ]
         },
         {
-          id: "shelf-logos",
-          cat: "logos",
-          title: "Brand Identities & Logos",
-          folder: "assets/portfolio_assets/Logo",
-          desc: "Logos, emblems, and wordmarks crafted for healthcare, commerce, apparel, and creator brands.",
-          defaultOpen: true,
-          groupBySub: false
+          id: "logos",
+          title: "Brand Logos",
+          desc: "Identity marks and wordmarks across healthcare, retail, and creators.",
+          badge: "Identity",
+          filter: (item) => item.cat === "logos"
         },
         {
-          id: "shelf-ads",
-          cat: "ads",
-          title: "Ad Posters & Tour Campaigns",
-          folder: "assets/portfolio_assets/ads_posters",
-          desc: "High-contrast promotional posters and destination tour creatives built for conversion.",
-          defaultOpen: false,
-          groupBySub: false
+          id: "ads",
+          title: "Ad Posters",
+          desc: "Destination tour posters and conversion-focused ad creatives.",
+          badge: "Campaigns",
+          filter: (item) => item.cat === "ads"
         },
         {
-          id: "shelf-social",
-          cat: "social",
+          id: "social",
           title: "Social Media Posters",
-          folder: "assets/portfolio_assets/Social media Poster",
-          desc: "Collaborators agency campaigns, sneaker ad concepts, and seasonal e-commerce creatives.",
-          defaultOpen: false,
-          groupBySub: false
+          desc: "Collaborators agency posts, sneaker concepts, and seasonal promos.",
+          badge: "Social",
+          filter: (item) => item.cat === "social"
         },
         {
-          id: "shelf-ai",
-          cat: "ai",
-          title: "AI Product & Apparel Visuals",
-          folder: "assets/portfolio_assets/ai_visuals",
-          desc: "Lifestyle product staging, flat-lays, and AI-assisted fashion lookbooks.",
-          defaultOpen: false,
-          groupBySub: false
+          id: "ai",
+          title: "AI Visuals",
+          desc: "Lifestyle product staging, flat-lays, and AI apparel lookbooks.",
+          badge: "Generative",
+          filter: (item) => item.cat === "ai"
         },
         {
-          id: "shelf-cars",
-          cat: "cars",
-          title: "Automotive Concept Posters",
-          folder: "assets/portfolio_assets/Cars Poster Design",
-          desc: "Spec and creative-direction poster studies exploring typography and lighting.",
-          defaultOpen: false,
-          groupBySub: false
+          id: "cars",
+          title: "Cars Posters",
+          desc: "Automotive concept studies and editorial typography posters.",
+          badge: "Spec Work",
+          filter: (item) => item.cat === "cars"
         }
       ];
 
-      const folderSectionsWrap = document.getElementById("folderSectionsWrap");
-      const expandAllBtn = document.getElementById("expandAllFolders");
-      const collapseAllBtn = document.getElementById("collapseAllFolders");
+      const explorerBackBtn = document.getElementById("explorerBackBtn");
+      const breadcrumbTrail = document.getElementById("breadcrumbTrail");
+      const explorerSearch = document.getElementById("explorerSearch");
+      const explorerStage = document.getElementById("explorerStage");
+      let navStack = []; // [] = Root, [folder], [folder, subfolder]
 
-      function setShelfState(shelfEl, open) {
-        shelfEl.classList.toggle("is-collapsed", !open);
-        const btn = shelfEl.querySelector(".folder-toggle-btn");
-        if (btn) btn.textContent = open ? "Collapse" : "Open Folder";
+      function countNodeItems(node) {
+        if (typeof node.filter === "function") {
+          return GALLERY_ITEMS.filter(node.filter).length;
+        }
+        if (Array.isArray(node.children)) {
+          return node.children.reduce((acc, ch) => acc + countNodeItems(ch), 0);
+        }
+        return 0;
       }
 
-      function renderFolderSections() {
-        if (!folderSectionsWrap) return;
-        folderSectionsWrap.innerHTML = "";
+      function createFolderTile(node, onOpen) {
+        const total = countNodeItems(node);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "folder-tile";
+        btn.innerHTML = `
+          <div>
+            <div class="folder-tile-top">
+              <span class="folder-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+                </svg>
+              </span>
+              <span class="folder-tile-meta">${total} ${total === 1 ? "item" : "items"}</span>
+            </div>
+            <h3 style="margin-top: 14px;">${node.title}</h3>
+            <p style="margin-top: 6px;">${node.desc}</p>
+          </div>
+          <div class="folder-tile-footer">
+            <span>${node.children ? "Open Subfolders" : "Open Folder"}</span>
+            <span>&rarr;</span>
+          </div>
+        `;
+        btn.addEventListener("click", () => onOpen(node));
+        return btn;
+      }
 
-        FOLDER_SHELVES.forEach((shelf) => {
-          const items = GALLERY_ITEMS.filter((item) => item.cat === shelf.cat);
-          if (!items.length) return;
+      function renderBreadcrumb() {
+        if (!breadcrumbTrail) return;
+        breadcrumbTrail.innerHTML = "";
 
-          const section = document.createElement("article");
-          section.className = "folder-shelf" + (shelf.defaultOpen ? "" : " is-collapsed");
-          section.id = shelf.id;
+        const rootBtn = document.createElement("button");
+        rootBtn.type = "button";
+        rootBtn.className = "crumb-btn" + (navStack.length === 0 ? " is-current" : "");
+        rootBtn.textContent = "All Folders";
+        rootBtn.addEventListener("click", () => {
+          navStack = [];
+          renderExplorer();
+        });
+        breadcrumbTrail.appendChild(rootBtn);
 
-          const head = document.createElement("div");
-          head.className = "folder-shelf-head";
+        navStack.forEach((node, idx) => {
+          const sep = document.createElement("span");
+          sep.className = "crumb-sep";
+          sep.textContent = "/";
+          breadcrumbTrail.appendChild(sep);
 
-          const titleGroup = document.createElement("div");
-          titleGroup.className = "folder-shelf-title-group";
-          titleGroup.innerHTML = `
-            <span class="folder-path-pill">${shelf.folder}</span>
-            <h3>${shelf.title}</h3>
-            <p class="folder-shelf-desc">${shelf.desc}</p>
-          `;
-
-          const actions = document.createElement("div");
-          actions.className = "folder-shelf-actions";
-
-          const countPill = document.createElement("span");
-          countPill.className = "folder-count-pill";
-          countPill.textContent = `${items.length} files`;
-
-          const toggleBtn = document.createElement("button");
-          toggleBtn.type = "button";
-          toggleBtn.className = "folder-toggle-btn";
-          toggleBtn.textContent = shelf.defaultOpen ? "Collapse" : "Open Folder";
-          toggleBtn.addEventListener("click", () => {
-            setShelfState(section, section.classList.contains("is-collapsed"));
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "crumb-btn" + (idx === navStack.length - 1 ? " is-current" : "");
+          btn.textContent = node.title;
+          btn.addEventListener("click", () => {
+            navStack = navStack.slice(0, idx + 1);
+            renderExplorer();
           });
-
-          actions.appendChild(countPill);
-          actions.appendChild(toggleBtn);
-          head.appendChild(titleGroup);
-          head.appendChild(actions);
-
-          const body = document.createElement("div");
-          body.className = "folder-shelf-body";
-
-          if (shelf.groupBySub) {
-            const groups = [];
-            const map = new Map();
-            items.forEach((item) => {
-              const key = item.group || "Client Work";
-              if (!map.has(key)) {
-                const arr = [];
-                map.set(key, arr);
-                groups.push({ key, arr });
-              }
-              map.get(key).push(item);
-            });
-
-            groups.forEach((g) => {
-              const subLabel = document.createElement("div");
-              subLabel.className = "folder-sub-label";
-              subLabel.textContent = `${g.key} (${g.arr.length})`;
-              body.appendChild(subLabel);
-
-              const grid = document.createElement("div");
-              grid.className = "folder-grid-large";
-              g.arr.forEach((item, idx) => grid.appendChild(createCardElement(item, idx, g.arr)));
-              body.appendChild(grid);
-            });
-          } else {
-            const grid = document.createElement("div");
-            grid.className = "folder-grid-large";
-            items.forEach((item, idx) => grid.appendChild(createCardElement(item, idx, items)));
-            body.appendChild(grid);
-          }
-
-          section.appendChild(head);
-          section.appendChild(body);
-          folderSectionsWrap.appendChild(section);
+          breadcrumbTrail.appendChild(btn);
         });
 
-        if (expandAllBtn) {
-          expandAllBtn.onclick = () => {
-            folderSectionsWrap.querySelectorAll(".folder-shelf").forEach((el) => setShelfState(el, true));
-          };
+        if (explorerBackBtn) {
+          explorerBackBtn.disabled = navStack.length === 0;
         }
-        if (collapseAllBtn) {
-          collapseAllBtn.onclick = () => {
-            folderSectionsWrap.querySelectorAll(".folder-shelf").forEach((el, idx) => setShelfState(el, idx === 0));
-          };
+      }
+
+      function renderExplorer() {
+        if (!explorerStage) return;
+        renderBreadcrumb();
+
+        const query = (explorerSearch ? explorerSearch.value : "").trim().toLowerCase();
+        explorerStage.innerHTML = "";
+
+        if (query) {
+          const matches = GALLERY_ITEMS.filter((item) =>
+            (item.title && item.title.toLowerCase().includes(query)) ||
+            (item.group && item.group.toLowerCase().includes(query)) ||
+            (item.desc && item.desc.toLowerCase().includes(query))
+          );
+          if (!matches.length) {
+            explorerStage.innerHTML = `<div class="explorer-empty">No matching creatives found for "<strong>${query}</strong>".</div>`;
+            return;
+          }
+          const grid = document.createElement("div");
+          grid.className = "explorer-files-grid";
+          matches.forEach((item, idx) => grid.appendChild(createCardElement(item, idx, matches)));
+          explorerStage.appendChild(grid);
+          return;
         }
+
+        const currentNode = navStack[navStack.length - 1];
+
+        if (!currentNode) {
+          const grid = document.createElement("div");
+          grid.className = "folder-cards-grid";
+          FOLDER_TREE.forEach((node) => {
+            grid.appendChild(createFolderTile(node, (opened) => {
+              navStack = [opened];
+              renderExplorer();
+              document.getElementById("folderExplorer").scrollIntoView({ behavior: "smooth", block: "start" });
+            }));
+          });
+          explorerStage.appendChild(grid);
+          return;
+        }
+
+        if (Array.isArray(currentNode.children)) {
+          const grid = document.createElement("div");
+          grid.className = "folder-cards-grid";
+          currentNode.children.forEach((child) => {
+            grid.appendChild(createFolderTile(child, (openedChild) => {
+              navStack = [...navStack, openedChild];
+              renderExplorer();
+              document.getElementById("folderExplorer").scrollIntoView({ behavior: "smooth", block: "start" });
+            }));
+          });
+          explorerStage.appendChild(grid);
+          return;
+        }
+
+        const items = typeof currentNode.filter === "function" ? GALLERY_ITEMS.filter(currentNode.filter) : [];
+        const grid = document.createElement("div");
+        grid.className = "explorer-files-grid";
+        items.forEach((item, idx) => grid.appendChild(createCardElement(item, idx, items)));
+        explorerStage.appendChild(grid);
+      }
+
+      if (explorerBackBtn) {
+        explorerBackBtn.addEventListener("click", () => {
+          if (navStack.length > 0) {
+            navStack.pop();
+            renderExplorer();
+          }
+        });
+      }
+      if (explorerSearch) {
+        explorerSearch.addEventListener("input", renderExplorer);
       }
 
 
@@ -2828,7 +3021,7 @@
       });
 
 // Initial render
-      renderFolderSections();
+      renderExplorer();
       renderDigontoSection();
       renderVideos();
     })();
