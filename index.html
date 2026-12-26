@@ -1621,9 +1621,9 @@
       function encodeAssetPath(relPath) {
         if (!relPath) return "";
         if (/^https?:\/\//i.test(relPath)) return relPath;
-        const clean = decodeURIComponent(String(relPath))
-          .replace(/^\.\//, "")
-          .replace(/^assets\/portfolio_assets\//, "");
+        const s = String(relPath).replace(/^\.\//, "");
+        if (s.startsWith("assets/portfolio_assets/") && /%[0-9A-Fa-f]{2}/.test(s)) return s;
+        const clean = s.replace(/^assets\/portfolio_assets\//, "");
         return "assets/portfolio_assets/" + clean.split("/").map(encodeURIComponent).join("/");
       }
 
@@ -1929,7 +1929,7 @@
           title: "Client Work",
           desc: "Tap to enter client folders, apparel sets, and campaign deliverables.",
           badge: "Client Vault",
-          cover: "Clients WOrk/Cancer Guard Work/Logo Copper.png",
+          cover: "assets/portfolio_assets/ai_visuals/Ai%20Apprale%20%26%20fashion%20/IMG-20251121-WA0016.jpg.jpeg",
           children: [
             {
               id: "cg-marks",
