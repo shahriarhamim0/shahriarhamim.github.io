@@ -1407,6 +1407,9 @@
       /* folder-cover-hide */
       .inspect-badge, .hover-tooltip, .inspect-plus { display: none !important; pointer-events: none !important; }
       #explorerGrid .folder-card > img, .folder-card .folder-cover, .folder-card .folder-thumb { display: none !important; }
+
+      /* clean-folder-cards */
+      #explorerGrid .folder-card > img, .folder-card .folder-cover, .folder-card .folder-thumb, .inspect-badge, .hover-tooltip { display: none !important; }
 </style>
 </head>
 <body>
@@ -1466,7 +1469,7 @@
 
         <button class="hero-portrait-btn" type="button" id="heroPortraitBtn" aria-label="Open portrait of Shahriar Hamim in lightbox">
           <div class="hero-portrait-frame">
-            <img id="heroPortraitImg" src="./assets/portfolio_assets/1%20MY%20Picture%20/portrait.jpg" alt="Rooftop portrait of Shahriar Hamim in purple panjabi" loading="eager" decoding="async" />
+            <img id="heroPortraitImg" src="assets/portfolio_assets/1%20MY%20Picture%20/portrait.jpg" alt="Rooftop portrait of Shahriar Hamim in purple panjabi" loading="eager" decoding="async" />
           </div>
           <div class="hero-portrait-caption">
             <strong>Shahriar Hamim</strong>
@@ -1628,10 +1631,10 @@
       function encodeAssetPath(relPath) {
         if (!relPath) return "";
         if (/^https?:\/\//i.test(relPath)) return relPath;
-        const s = String(relPath).replace(/^\.\//, "");
-        if (s.startsWith("assets/portfolio_assets/") && /%[0-9A-Fa-f]{2}/.test(s)) return s;
-        const clean = s.replace(/^assets\/portfolio_assets\//, "");
-        return "assets/portfolio_assets/" + clean.split("/").map(encodeURIComponent).join("/");
+        const decoded = decodeURIComponent(String(relPath))
+          .replace(/^\.\//, "")
+          .replace(/^assets\/portfolio_assets\//, "");
+        return "assets/portfolio_assets/" + decoded.split("/").map(encodeURIComponent).join("/");
       }
 
       const CATEGORIES = [
@@ -1660,155 +1663,1497 @@
       ];
 
       const GALLERY_ITEMS = [
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "A close up, high detail product photograph 202606232134", desc: "CG · Work Denim & Cargo — A close up, high detail product photograph 202606232134", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_close-up,_high-detail_product_photograph_202606232134.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "A cropped rear angle detail photograph 202606190222", desc: "CG · Work Denim & Cargo — A cropped rear angle detail photograph 202606190222", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_cropped_rear-angle_detail_photograph_202606190222.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "A full length classic catalogue shot 202606190215", desc: "CG · Work Denim & Cargo — A full length classic catalogue shot 202606190215", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_classic_catalogue_shot_202606190215.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "A full length commercial product photograph 202606190211", desc: "CG · Work Denim & Cargo — A full length commercial product photograph 202606190211", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_commercial_product_photograph_202606190211.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "A full length fashion catalogue photograph 202606190210", desc: "CG · Work Denim & Cargo — A full length fashion catalogue photograph 202606190210", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_fashion_catalogue_photograph_202606190210.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "A low angle, close up product photograph 202606190215", desc: "CG · Work Denim & Cargo — A low angle, close up product photograph 202606190215", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_low-angle,_close-up_product_photograph_202606190215.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "A three quarter length fashion photograph 202606190214", desc: "CG · Work Denim & Cargo — A three quarter length fashion photograph 202606190214", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_three-quarter_length_fashion_photograph_202606190214.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "A three quarter length fashion photograph 202606260012", desc: "CG · Work Denim & Cargo — A three quarter length fashion photograph 202606260012", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_three-quarter_length_fashion_photograph_202606260012.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "Green scrub pants waistband detail 202606190221", desc: "CG · Work Denim & Cargo — Green scrub pants waistband detail 202606190221", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/Green_scrub_pants_waistband_detail_202606190221.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "ei pant er pichone dui 202606260008", desc: "CG · Work Denim & Cargo — ei pant er pichone dui 202606260008", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/ei_pant_er_pichone_dui_202606260008.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "ekhn ei brand batch er 202606232104", desc: "CG · Work Denim & Cargo — ekhn ei brand batch er 202606232104", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/ekhn_ei_brand_batch_er_202606232104.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "etar pant e aro close 202606190217", desc: "CG · Work Denim & Cargo — etar pant e aro close 202606190217", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/etar_pant_e_aro_close_202606190217.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "remove the logo 2K 202606190213", desc: "CG · Work Denim & Cargo — remove the logo 2K 202606190213", path: "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/remove_the_logo_2K_202606190213.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "A dynamic full length shot taken 202606190109", desc: "CG · Work Denim & Cargo — A dynamic full length shot taken 202606190109", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_dynamic_full-length_shot_taken_202606190109.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "A full length catalogue photograph capturing 202606190122", desc: "CG · Work Denim & Cargo — A full length catalogue photograph capturing 202606190122", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_full-length_catalogue_photograph_capturing_202606190122.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "A full length studio product photograph 202606190102", desc: "CG · Work Denim & Cargo — A full length studio product photograph 202606190102", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_full-length_studio_product_photograph_202606190102.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "A high definition close up product photography 202606270252", desc: "CG · Work Denim & Cargo — A high definition close up product photography 202606270252", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_high-definition_close-up_product_photography_202606270252.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "A low angle, full length product photograph 202606190123", desc: "CG · Work Denim & Cargo — A low angle, full length product photograph 202606190123", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_low-angle,_full-length_product_photograph_202606190123.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "A medium full studio photograph capturing 202606190128", desc: "CG · Work Denim & Cargo — A medium full studio photograph capturing 202606190128", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_medium-full_studio_photograph_capturing_202606190128.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "A medium shot product photograph capturing 202606190111", desc: "CG · Work Denim & Cargo — A medium shot product photograph capturing 202606190111", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_medium-shot_product_photograph_capturing_202606190111.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "A medium shot product photograph capturing 202606190112", desc: "CG · Work Denim & Cargo — A medium shot product photograph capturing 202606190112", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_medium-shot_product_photograph_capturing_202606190112.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "A realistic product mockup photo 202606270027", desc: "CG · Work Denim & Cargo — A realistic product mockup photo 202606270027", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_realistic_product_mockup_photo_202606270027.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "A realistic product mockup photo 202606270225", desc: "CG · Work Denim & Cargo — A realistic product mockup photo 202606270225", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_realistic_product_mockup_photo_202606270225.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "A three quarter length fashion photograph 202606190105", desc: "CG · Work Denim & Cargo — A three quarter length fashion photograph 202606190105", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_three-quarter_length_fashion_photograph_202606190105.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "A three quarter length studio photograph 202606190119", desc: "CG · Work Denim & Cargo — A three quarter length studio photograph 202606190119", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_three-quarter_length_studio_photograph_202606190119.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "Modify the provided first reference 202606270138", desc: "CG · Work Denim & Cargo — Modify the provided first reference 202606270138", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/Modify_the_provided_first_reference_202606270138.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "Scrub pants waistband fly constr… 202606190131", desc: "CG · Work Denim & Cargo — Scrub pants waistband fly constr… 202606190131", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/Scrub_pants_waistband_fly_constr…_202606190131.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "change the 1st image pant 202606270254", desc: "CG · Work Denim & Cargo — change the 1st image pant 202606270254", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/change_the_1st_image_pant_202606270254.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "change the 1st image pant 202606270256", desc: "CG · Work Denim & Cargo — change the 1st image pant 202606270256", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/change_the_1st_image_pant_202606270256.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "ei pant tar color ta 202606190123", desc: "CG · Work Denim & Cargo — ei pant tar color ta 202606190123", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190123.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "ei pant tar color ta 202606190125 (1)", desc: "CG · Work Denim & Cargo — ei pant tar color ta 202606190125 (1)", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190125 (1).jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "ei pant tar color ta 202606190126", desc: "CG · Work Denim & Cargo — ei pant tar color ta 202606190126", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190126.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "ei pant tar color ta 202606190129", desc: "CG · Work Denim & Cargo — ei pant tar color ta 202606190129", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190129.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "ei pant tar color ta 202606190140", desc: "CG · Work Denim & Cargo — ei pant tar color ta 202606190140", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190140.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "ekhn 1st imag er angle 202607011510", desc: "CG · Work Denim & Cargo — ekhn 1st imag er angle 202607011510", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ekhn_1st_imag_er_angle_202607011510.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "remove the logo , and 202606190100", desc: "CG · Work Denim & Cargo — remove the logo , and 202606190100", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/remove_the_logo_,_and_202606190100.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "remove the logo 2K 202606190104", desc: "CG · Work Denim & Cargo — remove the logo 2K 202606190104", path: "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/remove_the_logo_2K_202606190104.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-black-scrubs", group: "CG \u00b7 Black Scrubs (Prod 1)", title: ".1", desc: "CG · Black Scrubs (Prod 1) — .1", path: "Clients WOrk/Cancer Guard Work/Product 1/.1.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-black-scrubs", group: "CG \u00b7 Black Scrubs (Prod 1)", title: "1st image logo place 2K 202607020029", desc: "CG · Black Scrubs (Prod 1) — 1st image logo place 2K 202607020029", path: "Clients WOrk/Cancer Guard Work/Product 1/1st_image_logo_place_2K_202607020029.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-black-scrubs", group: "CG \u00b7 Black Scrubs (Prod 1)", title: "1st image logo same position 202607011540", desc: "CG · Black Scrubs (Prod 1) — 1st image logo same position 202607011540", path: "Clients WOrk/Cancer Guard Work/Product 1/1st_image_logo_same_position_202607011540.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-black-scrubs", group: "CG \u00b7 Black Scrubs (Prod 1)", title: "2.", desc: "CG · Black Scrubs (Prod 1) — 2.", path: "Clients WOrk/Cancer Guard Work/Product 1/2..jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-black-scrubs", group: "CG \u00b7 Black Scrubs (Prod 1)", title: "3", desc: "CG · Black Scrubs (Prod 1) — 3", path: "Clients WOrk/Cancer Guard Work/Product 1/3.jpg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-black-scrubs", group: "CG \u00b7 Black Scrubs (Prod 1)", title: "4", desc: "CG · Black Scrubs (Prod 1) — 4", path: "Clients WOrk/Cancer Guard Work/Product 1/4.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-black-scrubs", group: "CG \u00b7 Black Scrubs (Prod 1)", title: "5", desc: "CG · Black Scrubs (Prod 1) — 5", path: "Clients WOrk/Cancer Guard Work/Product 1/5.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-black-scrubs", group: "CG \u00b7 Black Scrubs (Prod 1)", title: "6", desc: "CG · Black Scrubs (Prod 1) — 6", path: "Clients WOrk/Cancer Guard Work/Product 1/6.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-black-scrubs", group: "CG \u00b7 Black Scrubs (Prod 1)", title: "7", desc: "CG · Black Scrubs (Prod 1) — 7", path: "Clients WOrk/Cancer Guard Work/Product 1/7.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-black-scrubs", group: "CG \u00b7 Black Scrubs (Prod 1)", title: "8", desc: "CG · Black Scrubs (Prod 1) — 8", path: "Clients WOrk/Cancer Guard Work/Product 1/8.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-black-scrubs", group: "CG \u00b7 Black Scrubs (Prod 1)", title: "Black medical scrub pants studio 202607011646", desc: "CG · Black Scrubs (Prod 1) — Black medical scrub pants studio 202607011646", path: "Clients WOrk/Cancer Guard Work/Product 1/Black_medical_scrub_pants_studio_202607011646.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-black-scrubs", group: "CG \u00b7 Black Scrubs (Prod 1)", title: "eikhane pichone je cancer gurad 202606260024", desc: "CG · Black Scrubs (Prod 1) — eikhane pichone je cancer gurad 202606260024", path: "Clients WOrk/Cancer Guard Work/Product 1/eikhane_pichone_je_cancer_gurad_202606260024.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-product-2", group: "CG \u00b7 Product 2", title: "1", desc: "CG · Product 2 — 1", path: "Clients WOrk/Cancer Guard Work/Product 2/1.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-product-2", group: "CG \u00b7 Product 2", title: "10", desc: "CG · Product 2 — 10", path: "Clients WOrk/Cancer Guard Work/Product 2/10.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-product-2", group: "CG \u00b7 Product 2", title: "2", desc: "CG · Product 2 — 2", path: "Clients WOrk/Cancer Guard Work/Product 2/2.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-product-2", group: "CG \u00b7 Product 2", title: "3", desc: "CG · Product 2 — 3", path: "Clients WOrk/Cancer Guard Work/Product 2/3.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-product-2", group: "CG \u00b7 Product 2", title: "4", desc: "CG · Product 2 — 4", path: "Clients WOrk/Cancer Guard Work/Product 2/4.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-product-2", group: "CG \u00b7 Product 2", title: "5", desc: "CG · Product 2 — 5", path: "Clients WOrk/Cancer Guard Work/Product 2/5.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-product-2", group: "CG \u00b7 Product 2", title: "6", desc: "CG · Product 2 — 6", path: "Clients WOrk/Cancer Guard Work/Product 2/6.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-product-2", group: "CG \u00b7 Product 2", title: "7.0", desc: "CG · Product 2 — 7.0", path: "Clients WOrk/Cancer Guard Work/Product 2/7.0.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-product-2", group: "CG \u00b7 Product 2", title: "7", desc: "CG · Product 2 — 7", path: "Clients WOrk/Cancer Guard Work/Product 2/7.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-product-2", group: "CG \u00b7 Product 2", title: "7", desc: "CG · Product 2 — 7", path: "Clients WOrk/Cancer Guard Work/Product 2/7.png", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-product-2", group: "CG \u00b7 Product 2", title: "8", desc: "CG · Product 2 — 8", path: "Clients WOrk/Cancer Guard Work/Product 2/8.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-product-2", group: "CG \u00b7 Product 2", title: "9", desc: "CG · Product 2 — 9", path: "Clients WOrk/Cancer Guard Work/Product 2/9.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-product-2", group: "CG \u00b7 Product 2", title: "Logo copper color convert 202606232305", desc: "CG · Product 2 — Logo copper color convert 202606232305", path: "Clients WOrk/Cancer Guard Work/Product 2/Logo_copper_color_convert_202606232305.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-navy-scrubs", group: "CG \u00b7 Navy Scrubs (Prod 3)", title: "1", desc: "CG · Navy Scrubs (Prod 3) — 1", path: "Clients WOrk/Cancer Guard Work/Product 3/1.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-navy-scrubs", group: "CG \u00b7 Navy Scrubs (Prod 3)", title: "10", desc: "CG · Navy Scrubs (Prod 3) — 10", path: "Clients WOrk/Cancer Guard Work/Product 3/10.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-navy-scrubs", group: "CG \u00b7 Navy Scrubs (Prod 3)", title: "2", desc: "CG · Navy Scrubs (Prod 3) — 2", path: "Clients WOrk/Cancer Guard Work/Product 3/2.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-navy-scrubs", group: "CG \u00b7 Navy Scrubs (Prod 3)", title: "3", desc: "CG · Navy Scrubs (Prod 3) — 3", path: "Clients WOrk/Cancer Guard Work/Product 3/3.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-navy-scrubs", group: "CG \u00b7 Navy Scrubs (Prod 3)", title: "4", desc: "CG · Navy Scrubs (Prod 3) — 4", path: "Clients WOrk/Cancer Guard Work/Product 3/4.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-navy-scrubs", group: "CG \u00b7 Navy Scrubs (Prod 3)", title: "5", desc: "CG · Navy Scrubs (Prod 3) — 5", path: "Clients WOrk/Cancer Guard Work/Product 3/5.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-navy-scrubs", group: "CG \u00b7 Navy Scrubs (Prod 3)", title: "6", desc: "CG · Navy Scrubs (Prod 3) — 6", path: "Clients WOrk/Cancer Guard Work/Product 3/6.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-navy-scrubs", group: "CG \u00b7 Navy Scrubs (Prod 3)", title: "7", desc: "CG · Navy Scrubs (Prod 3) — 7", path: "Clients WOrk/Cancer Guard Work/Product 3/7.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-navy-scrubs", group: "CG \u00b7 Navy Scrubs (Prod 3)", title: "8", desc: "CG · Navy Scrubs (Prod 3) — 8", path: "Clients WOrk/Cancer Guard Work/Product 3/8.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-navy-scrubs", group: "CG \u00b7 Navy Scrubs (Prod 3)", title: "9", desc: "CG · Navy Scrubs (Prod 3) — 9", path: "Clients WOrk/Cancer Guard Work/Product 3/9.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-navy-scrubs", group: "CG \u00b7 Navy Scrubs (Prod 3)", title: "eikhane pichone je cancer gurad 202606260042", desc: "CG · Navy Scrubs (Prod 3) — eikhane pichone je cancer gurad 202606260042", path: "Clients WOrk/Cancer Guard Work/Product 3/eikhane_pichone_je_cancer_gurad_202606260042.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-officewear", group: "CG \u00b7 Officewear", title: "A close up, cropped shot of 202606190039", desc: "CG · Officewear — A close up, cropped shot of 202606190039", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_close-up,_cropped_shot_of_202606190039.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-officewear", group: "CG \u00b7 Officewear", title: "A full length classic fashion photograph 202606190049", desc: "CG · Officewear — A full length classic fashion photograph 202606190049", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_classic_fashion_photograph_202606190049.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-officewear", group: "CG \u00b7 Officewear", title: "A full length fashion photograph capturing 202606190030", desc: "CG · Officewear — A full length fashion photograph capturing 202606190030", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_fashion_photograph_capturing_202606190030.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-officewear", group: "CG \u00b7 Officewear", title: "A full length photograph taken from 202606190040", desc: "CG · Officewear — A full length photograph taken from 202606190040", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_photograph_taken_from_202606190040.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-officewear", group: "CG \u00b7 Officewear", title: "A medium full shot capturing the 202606190042", desc: "CG · Officewear — A medium full shot capturing the 202606190042", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_medium-full_shot_capturing_the_202606190042.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-officewear", group: "CG \u00b7 Officewear", title: "A medium full shot taken from 202606190032", desc: "CG · Officewear — A medium full shot taken from 202606190032", path: "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_medium-full_shot_taken_from_202606190032.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "Untitled design (9)", desc: "CG · Work Denim & Cargo — Untitled design (9)", path: "Clients WOrk/Cancer Guard Work/Untitled design (9).png", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-bootcut", group: "CG \u00b7 Bootcut Scrub", title: "A close up macro detail shot 202606190155", desc: "CG · Bootcut Scrub — A close up macro detail shot 202606190155", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_close-up_macro_detail_shot_202606190155.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-bootcut", group: "CG \u00b7 Bootcut Scrub", title: "A close up rear angle photograph focusing 202606190203", desc: "CG · Bootcut Scrub — A close up rear angle photograph focusing 202606190203", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_close-up_rear-angle_photograph_focusing_202606190203.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-bootcut", group: "CG \u00b7 Bootcut Scrub", title: "A full length classic catalogue shot 202606190205", desc: "CG · Bootcut Scrub — A full length classic catalogue shot 202606190205", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_classic_catalogue_shot_202606190205.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-bootcut", group: "CG \u00b7 Bootcut Scrub", title: "A full length commercial product photograph 202606190153", desc: "CG · Bootcut Scrub — A full length commercial product photograph 202606190153", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_commercial_product_photograph_202606190153.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-bootcut", group: "CG \u00b7 Bootcut Scrub", title: "A full length fashion catalogue photograph 202606190152", desc: "CG · Bootcut Scrub — A full length fashion catalogue photograph 202606190152", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_fashion_catalogue_photograph_202606190152.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-bootcut", group: "CG \u00b7 Bootcut Scrub", title: "A full length studio photograph capturing 202606190158", desc: "CG · Bootcut Scrub — A full length studio photograph capturing 202606190158", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_studio_photograph_capturing_202606190158.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-bootcut", group: "CG \u00b7 Bootcut Scrub", title: "A low angle, close up product photograph 202606190156", desc: "CG · Bootcut Scrub — A low angle, close up product photograph 202606190156", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_low-angle,_close-up_product_photograph_202606190156.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-bootcut", group: "CG \u00b7 Bootcut Scrub", title: "A medium close up shot focusing 202606190201", desc: "CG · Bootcut Scrub — A medium close up shot focusing 202606190201", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_medium-close_up_shot_focusing_202606190201.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-bootcut", group: "CG \u00b7 Bootcut Scrub", title: "eta full pant ta daw 202606190203", desc: "CG · Bootcut Scrub — eta full pant ta daw 202606190203", path: "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/eta_full_pant_ta_daw_202606190203.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "clients", sub: "cg-work-denim", group: "CG \u00b7 Work Denim & Cargo", title: "image.png 202606262352", desc: "CG · Work Denim & Cargo — image.png 202606262352", path: "Clients WOrk/Cancer Guard Work/image.png_202606262352.jpeg", badge: "Client Work", badgeClass: "badge-neutral" },
-        { cat: "digonto", sub: "digonto", group: "Digonto Zatra", title: "Wrong Direction — Wasted Budget", desc: "Digonto Zatra — Compass ad creative on misdirected budget", path: "Social media Poster /Digonto Zatra Posters/854046548_122114322177487961_264191808773168157_n.jpg", badge: "Digonto Zatra", badgeClass: "badge-neutral" },
-        { cat: "digonto", sub: "digonto", group: "Digonto Zatra", title: "Bad Targeting — Campaign Over", desc: "Digonto Zatra — Buried budget & ad targeting creative", path: "Social media Poster /Digonto Zatra Posters/854742395_122113983003487961_6392831285930490361_n.jpg", badge: "Digonto Zatra", badgeClass: "badge-neutral" },
-        { cat: "court-marriage", sub: "court-marriage", group: "Chattogram Court Marriage Service", title: "Chattogram Court Marriage Service Trusted Benner", desc: "Chattogram Court Marriage Service — Chattogram Court Marriage Service Trusted Benner", path: "Chattogram Court Marriage Service/Chattogram Court Marriage Service Trusted Benner.png", badge: "Client Folder", badgeClass: "badge-neutral" },
-        { cat: "court-marriage", sub: "court-marriage", group: "Chattogram Court Marriage Service", title: "Your paragraph text (1)", desc: "Chattogram Court Marriage Service — Your paragraph text (1)", path: "Chattogram Court Marriage Service/Your paragraph text (1).png", badge: "Client Folder", badgeClass: "badge-neutral" },
-        { cat: "court-marriage", sub: "court-marriage", group: "Chattogram Court Marriage Service", title: "Your paragraph text (2)", desc: "Chattogram Court Marriage Service — Your paragraph text (2)", path: "Chattogram Court Marriage Service/Your paragraph text (2).png", badge: "Client Folder", badgeClass: "badge-neutral" },
-        { cat: "court-marriage", sub: "court-marriage", group: "Chattogram Court Marriage Service", title: "Your paragraph text", desc: "Chattogram Court Marriage Service — Your paragraph text", path: "Chattogram Court Marriage Service/Your paragraph text.png", badge: "Client Folder", badgeClass: "badge-neutral" },
-        { cat: "logos", sub: "logos", group: "Brand Logos", title: "0LD MONEY BANGLADESH", desc: "Brand Logos — 0LD MONEY BANGLADESH", path: "Logo/0LD MONEY BANGLADESH .png", badge: "Identity", badgeClass: "badge-neutral" },
-        { cat: "logos", sub: "logos", group: "Brand Logos", title: "ARAFAT’S DIARY", desc: "Brand Logos — ARAFAT’S DIARY", path: "Logo/ARAFAT’S DIARY.png", badge: "Identity", badgeClass: "badge-neutral" },
-        { cat: "logos", sub: "logos", group: "Brand Logos", title: "Asol Haat Logo", desc: "Brand Logos — Asol Haat Logo", path: "Logo/Asol Haat Logo.png", badge: "Identity", badgeClass: "badge-neutral" },
-        { cat: "logos", sub: "logos", group: "Brand Logos", title: "CHATTOGRAM COURT MARRIAGE SERVICE  LOGO", desc: "Brand Logos — CHATTOGRAM COURT MARRIAGE SERVICE  LOGO", path: "Logo/CHATTOGRAM COURT MARRIAGE SERVICE  LOGO.png", badge: "Identity", badgeClass: "badge-neutral" },
-        { cat: "logos", sub: "logos", group: "Brand Logos", title: "Cancer Guard", desc: "Brand Logos — Cancer Guard", path: "Logo/Cancer Guard.png", badge: "Identity", badgeClass: "badge-neutral" },
-        { cat: "logos", sub: "logos", group: "Brand Logos", title: "Tarakanda Healthcare Rehabilitation Cente", desc: "Brand Logos — Tarakanda Healthcare Rehabilitation Cente", path: "Logo/Tarakanda Healthcare Rehabilitation Cente.png", badge: "Identity", badgeClass: "badge-neutral" },
-        { cat: "logos", sub: "logos", group: "Brand Logos", title: "ফুল বিতান", desc: "Brand Logos — ফুল বিতান", path: "Logo/ফুল বিতান.png", badge: "Identity", badgeClass: "badge-neutral" },
-        { cat: "ads", sub: "ads", group: "Ad Posters", title: "1", desc: "Ad Posters — 1", path: "ads_posters/Go green post/1.png", badge: "Campaigns", badgeClass: "badge-neutral" },
-        { cat: "ads", sub: "ads", group: "Ad Posters", title: "2", desc: "Ad Posters — 2", path: "ads_posters/Go green post/2.png", badge: "Campaigns", badgeClass: "badge-neutral" },
-        { cat: "ads", sub: "ads", group: "Ad Posters", title: "3", desc: "Ad Posters — 3", path: "ads_posters/Go green post/3.png", badge: "Campaigns", badgeClass: "badge-neutral" },
-        { cat: "ads", sub: "ads", group: "Ad Posters", title: "4", desc: "Ad Posters — 4", path: "ads_posters/Go green post/4.png", badge: "Campaigns", badgeClass: "badge-neutral" },
-        { cat: "social", sub: "social", group: "Social Media Posters", title: "Wrong Direction — Wasted Budget", desc: "Digonto Zatra — Compass ad creative on misdirected budget", path: "Social media Poster /854046548_122114322177487961_264191808773168157_n.jpg", badge: "Social", badgeClass: "badge-neutral" },
-        { cat: "social", sub: "social", group: "Social Media Posters", title: "Bad Targeting — Campaign Over", desc: "Digonto Zatra — Buried budget & ad targeting creative", path: "Social media Poster /854742395_122113983003487961_6392831285930490361_n.jpg", badge: "Social", badgeClass: "badge-neutral" },
-        { cat: "social", sub: "social", group: "Social Media Posters", title: "Poster", desc: "Social Media Posters — Poster", path: "Social media Poster /Collaborators Poster/Poster .png", badge: "Social", badgeClass: "badge-neutral" },
-        { cat: "social", sub: "social", group: "Social Media Posters", title: "Poster", desc: "Social Media Posters — Poster", path: "Social media Poster /Collaborators Poster/Poster.png", badge: "Social", badgeClass: "badge-neutral" },
-        { cat: "social", sub: "social", group: "Social Media Posters", title: "chatgpt image may 27, 2026, 09 24 59 pm", desc: "Social Media Posters — chatgpt image may 27, 2026, 09 24 59 pm", path: "Social media Poster /Collaborators Poster/chatgpt image may 27, 2026, 09_24_59 pm.png", badge: "Social", badgeClass: "badge-neutral" },
-        { cat: "social", sub: "social", group: "Social Media Posters", title: "collaborators popcorn theator poster -", desc: "Social Media Posters — collaborators popcorn theator poster -", path: "Social media Poster /Collaborators Poster/collaborators popcorn theator poster -.jpeg", badge: "Social", badgeClass: "badge-neutral" },
-        { cat: "social", sub: "social", group: "Social Media Posters", title: "collaborators post", desc: "Social Media Posters — collaborators post", path: "Social media Poster /Collaborators Poster/collaborators post.png", badge: "Social", badgeClass: "badge-neutral" },
-        { cat: "social", sub: "social", group: "Social Media Posters", title: "relax post collaborators", desc: "Social Media Posters — relax post collaborators", path: "Social media Poster /Collaborators Poster/relax post collaborators.jpeg", badge: "Social", badgeClass: "badge-neutral" },
-        { cat: "social", sub: "social", group: "Social Media Posters", title: "EINSTINE Genius Kicks", desc: "Social Media Posters — EINSTINE Genius Kicks", path: "Social media Poster /EINSTINE Genius Kicks.png", badge: "Social", badgeClass: "badge-neutral" },
-        { cat: "social", sub: "social", group: "Social Media Posters", title: "Gandhi’s Non-Violent Sneaker Slam", desc: "Social Media Posters — Gandhi’s Non-Violent Sneaker Slam", path: "Social media Poster /Gandhi’s Non-Violent Sneaker Slam.png", badge: "Social", badgeClass: "badge-neutral" },
-        { cat: "social", sub: "social", group: "Social Media Posters", title: "P9 Plus Max Wireless", desc: "Social Media Posters — P9 Plus Max Wireless", path: "Social media Poster /P9 Plus Max Wireless .png", badge: "Social", badgeClass: "badge-neutral" },
-        { cat: "social", sub: "social", group: "Social Media Posters", title: "Quala 5 sec", desc: "Social Media Posters — Quala 5 sec", path: "Social media Poster /Quala 5 sec.png", badge: "Social", badgeClass: "badge-neutral" },
-        { cat: "social", sub: "social", group: "Social Media Posters", title: "Red Offer att", desc: "Social Media Posters — Red Offer att", path: "Social media Poster /Red Offer att.png", badge: "Social", badgeClass: "badge-neutral" },
-        { cat: "social", sub: "social", group: "Social Media Posters", title: "Somber Nest Still Life with 61ff7d2d cleaned", desc: "Social Media Posters — Somber Nest Still Life with 61ff7d2d cleaned", path: "Social media Poster /Somber_Nest_Still_Life_with_61ff7d2d_cleaned.jpg", badge: "Social", badgeClass: "badge-neutral" },
-        { cat: "social", sub: "social", group: "Social Media Posters", title: "Your paragraph text (3)", desc: "Social Media Posters — Your paragraph text (3)", path: "Social media Poster /Your paragraph text (3).png", badge: "Social", badgeClass: "badge-neutral" },
-        { cat: "social", sub: "social", group: "Social Media Posters", title: "Your paragraph text ,", desc: "Social Media Posters — Your paragraph text ,", path: "Social media Poster /Your paragraph text ,.png", badge: "Social", badgeClass: "badge-neutral" },
-        { cat: "social", sub: "social", group: "Social Media Posters", title: "Your paragraph text 2", desc: "Social Media Posters — Your paragraph text 2", path: "Social media Poster /Your paragraph text 2.png", badge: "Social", badgeClass: "badge-neutral" },
-        { cat: "social", sub: "social", group: "Social Media Posters", title: "Your1", desc: "Social Media Posters — Your1", path: "Social media Poster /Your1.png", badge: "Social", badgeClass: "badge-neutral" },
-        { cat: "digonto", sub: "digonto", group: "Digonto Zatra", title: "Quala 5 sec", desc: "Digonto Zatra — Quala 5 sec", path: "Social media Poster /Digonto Zatra Posters/Quala 5 sec.png", badge: "Digonto Zatra", badgeClass: "badge-neutral" },
-        { cat: "digonto", sub: "digonto", group: "Digonto Zatra", title: "Red Offer att", desc: "Digonto Zatra — Red Offer att", path: "Social media Poster /Digonto Zatra Posters/Red Offer att.png", badge: "Digonto Zatra", badgeClass: "badge-neutral" },
-        { cat: "digonto", sub: "digonto", group: "Digonto Zatra", title: "Somber Nest Still Life with 61ff7d2d cleaned", desc: "Digonto Zatra — Somber Nest Still Life with 61ff7d2d cleaned", path: "Social media Poster /Digonto Zatra Posters/Somber_Nest_Still_Life_with_61ff7d2d_cleaned.jpg", badge: "Digonto Zatra", badgeClass: "badge-neutral" },
-        { cat: "ai", sub: "ai-apparel", group: "Ai Apprale & fashion", title: "IMG-20251121-WA0016.jpg", desc: "Ai Apprale & fashion — IMG-20251121-WA0016.jpg", path: "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0016.jpg.jpeg", badge: "AI Apparel", badgeClass: "badge-neutral" },
-        { cat: "ai", sub: "ai-apparel", group: "Ai Apprale & fashion", title: "IMG-20251121-WA0018.jpg", desc: "Ai Apprale & fashion — IMG-20251121-WA0018.jpg", path: "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0018.jpg.jpeg", badge: "AI Apparel", badgeClass: "badge-neutral" },
-        { cat: "ai", sub: "ai-apparel", group: "Ai Apprale & fashion", title: "IMG-20251121-WA0019.jpg", desc: "Ai Apprale & fashion — IMG-20251121-WA0019.jpg", path: "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0019.jpg.jpeg", badge: "AI Apparel", badgeClass: "badge-neutral" },
-        { cat: "ai", sub: "ai-apparel", group: "Ai Apprale & fashion", title: "IMG-20251121-WA0021.jpg", desc: "Ai Apprale & fashion — IMG-20251121-WA0021.jpg", path: "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0021.jpg.jpeg", badge: "AI Apparel", badgeClass: "badge-neutral" },
-        { cat: "ai", sub: "ai-apparel", group: "Ai Apprale & fashion", title: "IMG-20251121-WA0022.jpg", desc: "Ai Apprale & fashion — IMG-20251121-WA0022.jpg", path: "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0022.jpg.jpeg", badge: "AI Apparel", badgeClass: "badge-neutral" },
-        { cat: "ai", sub: "ai-apparel", group: "Ai Apprale & fashion", title: "IMG-20251121-WA0025.jpg", desc: "Ai Apprale & fashion — IMG-20251121-WA0025.jpg", path: "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0025.jpg.jpeg", badge: "AI Apparel", badgeClass: "badge-neutral" },
-        { cat: "ai", sub: "ai-lily", group: "Lily Hair care", title: "1", desc: "Lily Hair care — 1", path: "ai_visuals/Lily Hair care/1.png", badge: "Lily Hair Care", badgeClass: "badge-neutral" },
-        { cat: "ai", sub: "ai-lily", group: "Lily Hair care", title: "2", desc: "Lily Hair care — 2", path: "ai_visuals/Lily Hair care/2.png", badge: "Lily Hair Care", badgeClass: "badge-neutral" },
-        { cat: "ai", sub: "ai-lily", group: "Lily Hair care", title: "3", desc: "Lily Hair care — 3", path: "ai_visuals/Lily Hair care/3.png", badge: "Lily Hair Care", badgeClass: "badge-neutral" },
-        { cat: "ai", sub: "ai-lily", group: "Lily Hair care", title: "4", desc: "Lily Hair care — 4", path: "ai_visuals/Lily Hair care/4.png", badge: "Lily Hair Care", badgeClass: "badge-neutral" },
-        { cat: "ai", sub: "ai-lily", group: "Lily Hair care", title: "5", desc: "Lily Hair care — 5", path: "ai_visuals/Lily Hair care/5.png", badge: "Lily Hair Care", badgeClass: "badge-neutral" },
-        { cat: "ai", sub: "ai-lily", group: "Lily Hair care", title: "6", desc: "Lily Hair care — 6", path: "ai_visuals/Lily Hair care/6.png", badge: "Lily Hair Care", badgeClass: "badge-neutral" },
-        { cat: "ai", sub: "ai-lily", group: "Lily Hair care", title: "7", desc: "Lily Hair care — 7", path: "ai_visuals/Lily Hair care/7.png", badge: "Lily Hair Care", badgeClass: "badge-neutral" },
-        { cat: "ai", sub: "ai-lily", group: "Lily Hair care", title: "8", desc: "Lily Hair care — 8", path: "ai_visuals/Lily Hair care/8.png", badge: "Lily Hair Care", badgeClass: "badge-neutral" },
-        { cat: "cars", sub: "cars", group: "Cars Posters", title: "Cars", desc: "Cars Posters — Cars", path: "Cars Poster Design /Cars.png", badge: "Spec Work", badgeClass: "badge-neutral" },
-        { cat: "cars", sub: "cars", group: "Cars Posters", title: "Cars2", desc: "Cars Posters — Cars2", path: "Cars Poster Design /Cars2.png", badge: "Spec Work", badgeClass: "badge-neutral" },
-        { cat: "cars", sub: "cars", group: "Cars Posters", title: "Cars4", desc: "Cars Posters — Cars4", path: "Cars Poster Design /Cars4.png", badge: "Spec Work", badgeClass: "badge-neutral" },
-        { cat: "cars", sub: "cars", group: "Cars Posters", title: "Cars5", desc: "Cars Posters — Cars5", path: "Cars Poster Design /Cars5.png", badge: "Spec Work", badgeClass: "badge-neutral" },
-        { cat: "cars", sub: "cars", group: "Cars Posters", title: "Vehicles  creative design car", desc: "Cars Posters — Vehicles  creative design car", path: "Cars Poster Design /Vehicles  creative design car.png", badge: "Spec Work", badgeClass: "badge-neutral" },
-        { cat: "cars", sub: "cars", group: "Cars Posters", title: "cars3", desc: "Cars Posters — cars3", path: "Cars Poster Design /cars3.png", badge: "Spec Work", badgeClass: "badge-neutral" }
-      ];
+        {
+                "cat": "digonto",
+                "sub": "digonto",
+                "group": "Digonto Zatra",
+                "title": "Wrong Direction — Wasted Budget",
+                "desc": "Digonto Zatra — Wrong Direction — Wasted Budget",
+                "path": "Social media Poster /Digonto Zatra Posters/854046548_122114322177487961_264191808773168157_n.jpg",
+                "badge": "Digonto Zatra",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "digonto",
+                "sub": "digonto",
+                "group": "Digonto Zatra",
+                "title": "Bad Targeting — Campaign Over",
+                "desc": "Digonto Zatra — Bad Targeting — Campaign Over",
+                "path": "Social media Poster /Digonto Zatra Posters/854742395_122113983003487961_6392831285930490361_n.jpg",
+                "badge": "Digonto Zatra",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "digonto",
+                "sub": "digonto",
+                "group": "Digonto Zatra",
+                "title": "Quala 5 sec",
+                "desc": "Digonto Zatra — Quala 5 sec",
+                "path": "Social media Poster /Digonto Zatra Posters/Quala 5 sec.png",
+                "badge": "Digonto Zatra",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "digonto",
+                "sub": "digonto",
+                "group": "Digonto Zatra",
+                "title": "Red Offer att",
+                "desc": "Digonto Zatra — Red Offer att",
+                "path": "Social media Poster /Digonto Zatra Posters/Red Offer att.png",
+                "badge": "Digonto Zatra",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "digonto",
+                "sub": "digonto",
+                "group": "Digonto Zatra",
+                "title": "Somber Nest Still Life with 61ff7d2d cleaned",
+                "desc": "Digonto Zatra — Somber Nest Still Life with 61ff7d2d cleaned",
+                "path": "Social media Poster /Digonto Zatra Posters/Somber_Nest_Still_Life_with_61ff7d2d_cleaned.jpg",
+                "badge": "Digonto Zatra",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "ai",
+                "sub": "ai-apprale-fashion",
+                "group": "Ai Apprale & fashion",
+                "title": "IMG 20251121 WA0016.jpg",
+                "desc": "Ai Apprale & fashion — IMG 20251121 WA0016.jpg",
+                "path": "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0016.jpg.jpeg",
+                "badge": "AI Visuals",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "ai",
+                "sub": "ai-apprale-fashion",
+                "group": "Ai Apprale & fashion",
+                "title": "IMG 20251121 WA0018.jpg",
+                "desc": "Ai Apprale & fashion — IMG 20251121 WA0018.jpg",
+                "path": "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0018.jpg.jpeg",
+                "badge": "AI Visuals",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "ai",
+                "sub": "ai-apprale-fashion",
+                "group": "Ai Apprale & fashion",
+                "title": "IMG 20251121 WA0019.jpg",
+                "desc": "Ai Apprale & fashion — IMG 20251121 WA0019.jpg",
+                "path": "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0019.jpg.jpeg",
+                "badge": "AI Visuals",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "ai",
+                "sub": "ai-apprale-fashion",
+                "group": "Ai Apprale & fashion",
+                "title": "IMG 20251121 WA0021.jpg",
+                "desc": "Ai Apprale & fashion — IMG 20251121 WA0021.jpg",
+                "path": "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0021.jpg.jpeg",
+                "badge": "AI Visuals",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "ai",
+                "sub": "ai-apprale-fashion",
+                "group": "Ai Apprale & fashion",
+                "title": "IMG 20251121 WA0022.jpg",
+                "desc": "Ai Apprale & fashion — IMG 20251121 WA0022.jpg",
+                "path": "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0022.jpg.jpeg",
+                "badge": "AI Visuals",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "ai",
+                "sub": "ai-apprale-fashion",
+                "group": "Ai Apprale & fashion",
+                "title": "IMG 20251121 WA0025.jpg",
+                "desc": "Ai Apprale & fashion — IMG 20251121 WA0025.jpg",
+                "path": "ai_visuals/Ai Apprale & fashion /IMG-20251121-WA0025.jpg.jpeg",
+                "badge": "AI Visuals",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "ai",
+                "sub": "lily-hair-care",
+                "group": "Lily Hair care",
+                "title": "1",
+                "desc": "Lily Hair care — 1",
+                "path": "ai_visuals/Lily Hair care/1.png",
+                "badge": "AI Visuals",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "ai",
+                "sub": "lily-hair-care",
+                "group": "Lily Hair care",
+                "title": "2",
+                "desc": "Lily Hair care — 2",
+                "path": "ai_visuals/Lily Hair care/2.png",
+                "badge": "AI Visuals",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "ai",
+                "sub": "lily-hair-care",
+                "group": "Lily Hair care",
+                "title": "3",
+                "desc": "Lily Hair care — 3",
+                "path": "ai_visuals/Lily Hair care/3.png",
+                "badge": "AI Visuals",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "ai",
+                "sub": "lily-hair-care",
+                "group": "Lily Hair care",
+                "title": "4",
+                "desc": "Lily Hair care — 4",
+                "path": "ai_visuals/Lily Hair care/4.png",
+                "badge": "AI Visuals",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "ai",
+                "sub": "lily-hair-care",
+                "group": "Lily Hair care",
+                "title": "5",
+                "desc": "Lily Hair care — 5",
+                "path": "ai_visuals/Lily Hair care/5.png",
+                "badge": "AI Visuals",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "ai",
+                "sub": "lily-hair-care",
+                "group": "Lily Hair care",
+                "title": "6",
+                "desc": "Lily Hair care — 6",
+                "path": "ai_visuals/Lily Hair care/6.png",
+                "badge": "AI Visuals",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "ai",
+                "sub": "lily-hair-care",
+                "group": "Lily Hair care",
+                "title": "7",
+                "desc": "Lily Hair care — 7",
+                "path": "ai_visuals/Lily Hair care/7.png",
+                "badge": "AI Visuals",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "ai",
+                "sub": "lily-hair-care",
+                "group": "Lily Hair care",
+                "title": "8",
+                "desc": "Lily Hair care — 8",
+                "path": "ai_visuals/Lily Hair care/8.png",
+                "badge": "AI Visuals",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-cancer-guard-work",
+                "group": "CG · Cancer Guard Work",
+                "title": "Logo Copper",
+                "desc": "CG · Cancer Guard Work — Logo Copper",
+                "path": "Clients WOrk/Cancer Guard Work/Logo Copper.png",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-cancer-guard-work",
+                "group": "CG · Cancer Guard Work",
+                "title": "Logo Silver",
+                "desc": "CG · Cancer Guard Work — Logo Silver",
+                "path": "Clients WOrk/Cancer Guard Work/Logo Silver.png",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-cancer-guard-work",
+                "group": "CG · Cancer Guard Work",
+                "title": "Untitled design (9)",
+                "desc": "CG · Cancer Guard Work — Untitled design (9)",
+                "path": "Clients WOrk/Cancer Guard Work/Untitled design (9).png",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-cancer-guard-work",
+                "group": "CG · Cancer Guard Work",
+                "title": "image.png 202606262352",
+                "desc": "CG · Cancer Guard Work — image.png 202606262352",
+                "path": "Clients WOrk/Cancer Guard Work/image.png_202606262352.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "A close up, high detail product photograph 202606232134",
+                "desc": "CG · Work Denim & Cargo — A close up, high detail product photograph 202606232134",
+                "path": "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_close-up,_high-detail_product_photograph_202606232134.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "A cropped rear angle detail photograph 202606190222",
+                "desc": "CG · Work Denim & Cargo — A cropped rear angle detail photograph 202606190222",
+                "path": "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_cropped_rear-angle_detail_photograph_202606190222.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "A full length classic catalogue shot 202606190215",
+                "desc": "CG · Work Denim & Cargo — A full length classic catalogue shot 202606190215",
+                "path": "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_classic_catalogue_shot_202606190215.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "A full length commercial product photograph 202606190211",
+                "desc": "CG · Work Denim & Cargo — A full length commercial product photograph 202606190211",
+                "path": "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_commercial_product_photograph_202606190211.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "A full length fashion catalogue photograph 202606190210",
+                "desc": "CG · Work Denim & Cargo — A full length fashion catalogue photograph 202606190210",
+                "path": "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_full-length_fashion_catalogue_photograph_202606190210.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "A low angle, close up product photograph 202606190215",
+                "desc": "CG · Work Denim & Cargo — A low angle, close up product photograph 202606190215",
+                "path": "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_low-angle,_close-up_product_photograph_202606190215.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "A three quarter length fashion photograph 202606190214",
+                "desc": "CG · Work Denim & Cargo — A three quarter length fashion photograph 202606190214",
+                "path": "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_three-quarter_length_fashion_photograph_202606190214.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "A three quarter length fashion photograph 202606260012",
+                "desc": "CG · Work Denim & Cargo — A three quarter length fashion photograph 202606260012",
+                "path": "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/A_three-quarter_length_fashion_photograph_202606260012.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "Green scrub pants waistband detail 202606190221",
+                "desc": "CG · Work Denim & Cargo — Green scrub pants waistband detail 202606190221",
+                "path": "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/Green_scrub_pants_waistband_detail_202606190221.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "ei pant er pichone dui 202606260008",
+                "desc": "CG · Work Denim & Cargo — ei pant er pichone dui 202606260008",
+                "path": "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/ei_pant_er_pichone_dui_202606260008.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "ekhn ei brand batch er 202606232104",
+                "desc": "CG · Work Denim & Cargo — ekhn ei brand batch er 202606232104",
+                "path": "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/ekhn_ei_brand_batch_er_202606232104.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "etar pant e aro close 202606190217",
+                "desc": "CG · Work Denim & Cargo — etar pant e aro close 202606190217",
+                "path": "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/etar_pant_e_aro_close_202606190217.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "remove the logo 2K 202606190213",
+                "desc": "CG · Work Denim & Cargo — remove the logo 2K 202606190213",
+                "path": "Clients WOrk/Cancer Guard Work/Elastic Waist Cargo Scrubs Pant - Women/remove_the_logo_2K_202606190213.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "A dynamic full length shot taken 202606190109",
+                "desc": "CG · Work Denim & Cargo — A dynamic full length shot taken 202606190109",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_dynamic_full-length_shot_taken_202606190109.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "A full length catalogue photograph capturing 202606190122",
+                "desc": "CG · Work Denim & Cargo — A full length catalogue photograph capturing 202606190122",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_full-length_catalogue_photograph_capturing_202606190122.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "A full length studio product photograph 202606190102",
+                "desc": "CG · Work Denim & Cargo — A full length studio product photograph 202606190102",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_full-length_studio_product_photograph_202606190102.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "A high definition close up product photography 202606270252",
+                "desc": "CG · Work Denim & Cargo — A high definition close up product photography 202606270252",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_high-definition_close-up_product_photography_202606270252.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "A low angle, full length product photograph 202606190123",
+                "desc": "CG · Work Denim & Cargo — A low angle, full length product photograph 202606190123",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_low-angle,_full-length_product_photograph_202606190123.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "A medium full studio photograph capturing 202606190128",
+                "desc": "CG · Work Denim & Cargo — A medium full studio photograph capturing 202606190128",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_medium-full_studio_photograph_capturing_202606190128.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "A medium shot product photograph capturing 202606190111",
+                "desc": "CG · Work Denim & Cargo — A medium shot product photograph capturing 202606190111",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_medium-shot_product_photograph_capturing_202606190111.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "A medium shot product photograph capturing 202606190112",
+                "desc": "CG · Work Denim & Cargo — A medium shot product photograph capturing 202606190112",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_medium-shot_product_photograph_capturing_202606190112.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "A realistic product mockup photo 202606270027",
+                "desc": "CG · Work Denim & Cargo — A realistic product mockup photo 202606270027",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_realistic_product_mockup_photo_202606270027.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "A realistic product mockup photo 202606270225",
+                "desc": "CG · Work Denim & Cargo — A realistic product mockup photo 202606270225",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_realistic_product_mockup_photo_202606270225.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "A three quarter length fashion photograph 202606190105",
+                "desc": "CG · Work Denim & Cargo — A three quarter length fashion photograph 202606190105",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_three-quarter_length_fashion_photograph_202606190105.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "A three quarter length studio photograph 202606190119",
+                "desc": "CG · Work Denim & Cargo — A three quarter length studio photograph 202606190119",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/A_three-quarter_length_studio_photograph_202606190119.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "Modify the provided first reference 202606270138",
+                "desc": "CG · Work Denim & Cargo — Modify the provided first reference 202606270138",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/Modify_the_provided_first_reference_202606270138.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "Scrub pants waistband fly constr… 202606190131",
+                "desc": "CG · Work Denim & Cargo — Scrub pants waistband fly constr… 202606190131",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/Scrub_pants_waistband_fly_constr…_202606190131.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "change the 1st image pant 202606270254",
+                "desc": "CG · Work Denim & Cargo — change the 1st image pant 202606270254",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/change_the_1st_image_pant_202606270254.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "change the 1st image pant 202606270256",
+                "desc": "CG · Work Denim & Cargo — change the 1st image pant 202606270256",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/change_the_1st_image_pant_202606270256.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "ei pant tar color ta 202606190123",
+                "desc": "CG · Work Denim & Cargo — ei pant tar color ta 202606190123",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190123.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "ei pant tar color ta 202606190125 (1)",
+                "desc": "CG · Work Denim & Cargo — ei pant tar color ta 202606190125 (1)",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190125 (1).jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "ei pant tar color ta 202606190126",
+                "desc": "CG · Work Denim & Cargo — ei pant tar color ta 202606190126",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190126.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "ei pant tar color ta 202606190129",
+                "desc": "CG · Work Denim & Cargo — ei pant tar color ta 202606190129",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190129.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "ei pant tar color ta 202606190140",
+                "desc": "CG · Work Denim & Cargo — ei pant tar color ta 202606190140",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ei_pant_tar_color_ta_202606190140.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "ekhn 1st imag er angle 202607011510",
+                "desc": "CG · Work Denim & Cargo — ekhn 1st imag er angle 202607011510",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/ekhn_1st_imag_er_angle_202607011510.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "remove the logo , and 202606190100",
+                "desc": "CG · Work Denim & Cargo — remove the logo , and 202606190100",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/remove_the_logo_,_and_202606190100.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-work-denim",
+                "group": "CG · Work Denim & Cargo",
+                "title": "remove the logo 2K 202606190104",
+                "desc": "CG · Work Denim & Cargo — remove the logo 2K 202606190104",
+                "path": "Clients WOrk/Cancer Guard Work/Men_s EDS Signature Zip Fly Cargo Scrub Pant/remove_the_logo_2K_202606190104.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-black-scrubs",
+                "group": "CG · Black Scrubs (Prod 1)",
+                "title": ".1",
+                "desc": "CG · Black Scrubs (Prod 1) — .1",
+                "path": "Clients WOrk/Cancer Guard Work/Product 1/.1.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-black-scrubs",
+                "group": "CG · Black Scrubs (Prod 1)",
+                "title": "1st image logo place 2K 202607020029",
+                "desc": "CG · Black Scrubs (Prod 1) — 1st image logo place 2K 202607020029",
+                "path": "Clients WOrk/Cancer Guard Work/Product 1/1st_image_logo_place_2K_202607020029.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-black-scrubs",
+                "group": "CG · Black Scrubs (Prod 1)",
+                "title": "1st image logo same position 202607011540",
+                "desc": "CG · Black Scrubs (Prod 1) — 1st image logo same position 202607011540",
+                "path": "Clients WOrk/Cancer Guard Work/Product 1/1st_image_logo_same_position_202607011540.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-black-scrubs",
+                "group": "CG · Black Scrubs (Prod 1)",
+                "title": "2.",
+                "desc": "CG · Black Scrubs (Prod 1) — 2.",
+                "path": "Clients WOrk/Cancer Guard Work/Product 1/2..jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-black-scrubs",
+                "group": "CG · Black Scrubs (Prod 1)",
+                "title": "3",
+                "desc": "CG · Black Scrubs (Prod 1) — 3",
+                "path": "Clients WOrk/Cancer Guard Work/Product 1/3.jpg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-black-scrubs",
+                "group": "CG · Black Scrubs (Prod 1)",
+                "title": "4",
+                "desc": "CG · Black Scrubs (Prod 1) — 4",
+                "path": "Clients WOrk/Cancer Guard Work/Product 1/4.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-black-scrubs",
+                "group": "CG · Black Scrubs (Prod 1)",
+                "title": "5",
+                "desc": "CG · Black Scrubs (Prod 1) — 5",
+                "path": "Clients WOrk/Cancer Guard Work/Product 1/5.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-black-scrubs",
+                "group": "CG · Black Scrubs (Prod 1)",
+                "title": "6",
+                "desc": "CG · Black Scrubs (Prod 1) — 6",
+                "path": "Clients WOrk/Cancer Guard Work/Product 1/6.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-black-scrubs",
+                "group": "CG · Black Scrubs (Prod 1)",
+                "title": "7",
+                "desc": "CG · Black Scrubs (Prod 1) — 7",
+                "path": "Clients WOrk/Cancer Guard Work/Product 1/7.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-black-scrubs",
+                "group": "CG · Black Scrubs (Prod 1)",
+                "title": "8",
+                "desc": "CG · Black Scrubs (Prod 1) — 8",
+                "path": "Clients WOrk/Cancer Guard Work/Product 1/8.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-black-scrubs",
+                "group": "CG · Black Scrubs (Prod 1)",
+                "title": "Black medical scrub pants studio 202607011646",
+                "desc": "CG · Black Scrubs (Prod 1) — Black medical scrub pants studio 202607011646",
+                "path": "Clients WOrk/Cancer Guard Work/Product 1/Black_medical_scrub_pants_studio_202607011646.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-black-scrubs",
+                "group": "CG · Black Scrubs (Prod 1)",
+                "title": "eikhane pichone je cancer gurad 202606260024",
+                "desc": "CG · Black Scrubs (Prod 1) — eikhane pichone je cancer gurad 202606260024",
+                "path": "Clients WOrk/Cancer Guard Work/Product 1/eikhane_pichone_je_cancer_gurad_202606260024.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-product-2",
+                "group": "CG · Product 2",
+                "title": "1",
+                "desc": "CG · Product 2 — 1",
+                "path": "Clients WOrk/Cancer Guard Work/Product 2/1.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-product-2",
+                "group": "CG · Product 2",
+                "title": "10",
+                "desc": "CG · Product 2 — 10",
+                "path": "Clients WOrk/Cancer Guard Work/Product 2/10.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-product-2",
+                "group": "CG · Product 2",
+                "title": "2",
+                "desc": "CG · Product 2 — 2",
+                "path": "Clients WOrk/Cancer Guard Work/Product 2/2.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-product-2",
+                "group": "CG · Product 2",
+                "title": "3",
+                "desc": "CG · Product 2 — 3",
+                "path": "Clients WOrk/Cancer Guard Work/Product 2/3.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-product-2",
+                "group": "CG · Product 2",
+                "title": "4",
+                "desc": "CG · Product 2 — 4",
+                "path": "Clients WOrk/Cancer Guard Work/Product 2/4.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-product-2",
+                "group": "CG · Product 2",
+                "title": "5",
+                "desc": "CG · Product 2 — 5",
+                "path": "Clients WOrk/Cancer Guard Work/Product 2/5.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-product-2",
+                "group": "CG · Product 2",
+                "title": "6",
+                "desc": "CG · Product 2 — 6",
+                "path": "Clients WOrk/Cancer Guard Work/Product 2/6.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-product-2",
+                "group": "CG · Product 2",
+                "title": "7.0",
+                "desc": "CG · Product 2 — 7.0",
+                "path": "Clients WOrk/Cancer Guard Work/Product 2/7.0.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-product-2",
+                "group": "CG · Product 2",
+                "title": "7",
+                "desc": "CG · Product 2 — 7",
+                "path": "Clients WOrk/Cancer Guard Work/Product 2/7.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-product-2",
+                "group": "CG · Product 2",
+                "title": "7",
+                "desc": "CG · Product 2 — 7",
+                "path": "Clients WOrk/Cancer Guard Work/Product 2/7.png",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-product-2",
+                "group": "CG · Product 2",
+                "title": "8",
+                "desc": "CG · Product 2 — 8",
+                "path": "Clients WOrk/Cancer Guard Work/Product 2/8.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-product-2",
+                "group": "CG · Product 2",
+                "title": "9",
+                "desc": "CG · Product 2 — 9",
+                "path": "Clients WOrk/Cancer Guard Work/Product 2/9.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-product-2",
+                "group": "CG · Product 2",
+                "title": "Logo copper color convert 202606232305",
+                "desc": "CG · Product 2 — Logo copper color convert 202606232305",
+                "path": "Clients WOrk/Cancer Guard Work/Product 2/Logo_copper_color_convert_202606232305.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-navy-scrubs",
+                "group": "CG · Navy Scrubs (Prod 3)",
+                "title": "1",
+                "desc": "CG · Navy Scrubs (Prod 3) — 1",
+                "path": "Clients WOrk/Cancer Guard Work/Product 3/1.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-navy-scrubs",
+                "group": "CG · Navy Scrubs (Prod 3)",
+                "title": "10",
+                "desc": "CG · Navy Scrubs (Prod 3) — 10",
+                "path": "Clients WOrk/Cancer Guard Work/Product 3/10.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-navy-scrubs",
+                "group": "CG · Navy Scrubs (Prod 3)",
+                "title": "2",
+                "desc": "CG · Navy Scrubs (Prod 3) — 2",
+                "path": "Clients WOrk/Cancer Guard Work/Product 3/2.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-navy-scrubs",
+                "group": "CG · Navy Scrubs (Prod 3)",
+                "title": "3",
+                "desc": "CG · Navy Scrubs (Prod 3) — 3",
+                "path": "Clients WOrk/Cancer Guard Work/Product 3/3.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-navy-scrubs",
+                "group": "CG · Navy Scrubs (Prod 3)",
+                "title": "4",
+                "desc": "CG · Navy Scrubs (Prod 3) — 4",
+                "path": "Clients WOrk/Cancer Guard Work/Product 3/4.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-navy-scrubs",
+                "group": "CG · Navy Scrubs (Prod 3)",
+                "title": "5",
+                "desc": "CG · Navy Scrubs (Prod 3) — 5",
+                "path": "Clients WOrk/Cancer Guard Work/Product 3/5.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-navy-scrubs",
+                "group": "CG · Navy Scrubs (Prod 3)",
+                "title": "6",
+                "desc": "CG · Navy Scrubs (Prod 3) — 6",
+                "path": "Clients WOrk/Cancer Guard Work/Product 3/6.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-navy-scrubs",
+                "group": "CG · Navy Scrubs (Prod 3)",
+                "title": "7",
+                "desc": "CG · Navy Scrubs (Prod 3) — 7",
+                "path": "Clients WOrk/Cancer Guard Work/Product 3/7.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-navy-scrubs",
+                "group": "CG · Navy Scrubs (Prod 3)",
+                "title": "8",
+                "desc": "CG · Navy Scrubs (Prod 3) — 8",
+                "path": "Clients WOrk/Cancer Guard Work/Product 3/8.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-navy-scrubs",
+                "group": "CG · Navy Scrubs (Prod 3)",
+                "title": "9",
+                "desc": "CG · Navy Scrubs (Prod 3) — 9",
+                "path": "Clients WOrk/Cancer Guard Work/Product 3/9.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-navy-scrubs",
+                "group": "CG · Navy Scrubs (Prod 3)",
+                "title": "eikhane pichone je cancer gurad 202606260042",
+                "desc": "CG · Navy Scrubs (Prod 3) — eikhane pichone je cancer gurad 202606260042",
+                "path": "Clients WOrk/Cancer Guard Work/Product 3/eikhane_pichone_je_cancer_gurad_202606260042.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-officewear",
+                "group": "CG · Officewear",
+                "title": "A close up, cropped shot of 202606190039",
+                "desc": "CG · Officewear — A close up, cropped shot of 202606190039",
+                "path": "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_close-up,_cropped_shot_of_202606190039.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-officewear",
+                "group": "CG · Officewear",
+                "title": "A full length classic fashion photograph 202606190049",
+                "desc": "CG · Officewear — A full length classic fashion photograph 202606190049",
+                "path": "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_classic_fashion_photograph_202606190049.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-officewear",
+                "group": "CG · Officewear",
+                "title": "A full length fashion photograph capturing 202606190030",
+                "desc": "CG · Officewear — A full length fashion photograph capturing 202606190030",
+                "path": "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_fashion_photograph_capturing_202606190030.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-officewear",
+                "group": "CG · Officewear",
+                "title": "A full length photograph taken from 202606190040",
+                "desc": "CG · Officewear — A full length photograph taken from 202606190040",
+                "path": "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_full-length_photograph_taken_from_202606190040.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-officewear",
+                "group": "CG · Officewear",
+                "title": "A medium full shot capturing the 202606190042",
+                "desc": "CG · Officewear — A medium full shot capturing the 202606190042",
+                "path": "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_medium-full_shot_capturing_the_202606190042.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-officewear",
+                "group": "CG · Officewear",
+                "title": "A medium full shot taken from 202606190032",
+                "desc": "CG · Officewear — A medium full shot taken from 202606190032",
+                "path": "Clients WOrk/Cancer Guard Work/Straight Leg pants for women - Officewear/A_medium-full_shot_taken_from_202606190032.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-bootcut",
+                "group": "CG · Bootcut Scrub",
+                "title": "A close up macro detail shot 202606190155",
+                "desc": "CG · Bootcut Scrub — A close up macro detail shot 202606190155",
+                "path": "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_close-up_macro_detail_shot_202606190155.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-bootcut",
+                "group": "CG · Bootcut Scrub",
+                "title": "A close up rear angle photograph focusing 202606190203",
+                "desc": "CG · Bootcut Scrub — A close up rear angle photograph focusing 202606190203",
+                "path": "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_close-up_rear-angle_photograph_focusing_202606190203.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-bootcut",
+                "group": "CG · Bootcut Scrub",
+                "title": "A full length classic catalogue shot 202606190205",
+                "desc": "CG · Bootcut Scrub — A full length classic catalogue shot 202606190205",
+                "path": "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_classic_catalogue_shot_202606190205.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-bootcut",
+                "group": "CG · Bootcut Scrub",
+                "title": "A full length commercial product photograph 202606190153",
+                "desc": "CG · Bootcut Scrub — A full length commercial product photograph 202606190153",
+                "path": "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_commercial_product_photograph_202606190153.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-bootcut",
+                "group": "CG · Bootcut Scrub",
+                "title": "A full length fashion catalogue photograph 202606190152",
+                "desc": "CG · Bootcut Scrub — A full length fashion catalogue photograph 202606190152",
+                "path": "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_fashion_catalogue_photograph_202606190152.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-bootcut",
+                "group": "CG · Bootcut Scrub",
+                "title": "A full length studio photograph capturing 202606190158",
+                "desc": "CG · Bootcut Scrub — A full length studio photograph capturing 202606190158",
+                "path": "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_full-length_studio_photograph_capturing_202606190158.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-bootcut",
+                "group": "CG · Bootcut Scrub",
+                "title": "A low angle, close up product photograph 202606190156",
+                "desc": "CG · Bootcut Scrub — A low angle, close up product photograph 202606190156",
+                "path": "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_low-angle,_close-up_product_photograph_202606190156.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-bootcut",
+                "group": "CG · Bootcut Scrub",
+                "title": "A medium close up shot focusing 202606190201",
+                "desc": "CG · Bootcut Scrub — A medium close up shot focusing 202606190201",
+                "path": "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/A_medium-close_up_shot_focusing_202606190201.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "clients",
+                "sub": "cg-bootcut",
+                "group": "CG · Bootcut Scrub",
+                "title": "eta full pant ta daw 202606190203",
+                "desc": "CG · Bootcut Scrub — eta full pant ta daw 202606190203",
+                "path": "Clients WOrk/Cancer Guard Work/Women_s Bootcut Scrub Pant/eta_full_pant_ta_daw_202606190203.jpeg",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "court",
+                "sub": "court",
+                "group": "Chattogram Court Marriage Service",
+                "title": "Chattogram Court Marriage Service Trusted Benner",
+                "desc": "Chattogram Court Marriage Service — Chattogram Court Marriage Service Trusted Benner",
+                "path": "Chattogram Court Marriage Service/Chattogram Court Marriage Service Trusted Benner.png",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "court",
+                "sub": "court",
+                "group": "Chattogram Court Marriage Service",
+                "title": "Your paragraph text (1)",
+                "desc": "Chattogram Court Marriage Service — Your paragraph text (1)",
+                "path": "Chattogram Court Marriage Service/Your paragraph text (1).png",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "court",
+                "sub": "court",
+                "group": "Chattogram Court Marriage Service",
+                "title": "Your paragraph text (2)",
+                "desc": "Chattogram Court Marriage Service — Your paragraph text (2)",
+                "path": "Chattogram Court Marriage Service/Your paragraph text (2).png",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "court",
+                "sub": "court",
+                "group": "Chattogram Court Marriage Service",
+                "title": "Your paragraph text",
+                "desc": "Chattogram Court Marriage Service — Your paragraph text",
+                "path": "Chattogram Court Marriage Service/Your paragraph text.png",
+                "badge": "Client Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "logos",
+                "sub": "logos",
+                "group": "Brand Logos",
+                "title": "0LD MONEY BANGLADESH",
+                "desc": "Brand Logos — 0LD MONEY BANGLADESH",
+                "path": "Logo/0LD MONEY BANGLADESH .png",
+                "badge": "Logo",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "logos",
+                "sub": "logos",
+                "group": "Brand Logos",
+                "title": "ARAFAT’S DIARY",
+                "desc": "Brand Logos — ARAFAT’S DIARY",
+                "path": "Logo/ARAFAT’S DIARY.png",
+                "badge": "Logo",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "logos",
+                "sub": "logos",
+                "group": "Brand Logos",
+                "title": "Asol Haat Logo",
+                "desc": "Brand Logos — Asol Haat Logo",
+                "path": "Logo/Asol Haat Logo.png",
+                "badge": "Logo",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "logos",
+                "sub": "logos",
+                "group": "Brand Logos",
+                "title": "CHATTOGRAM COURT MARRIAGE SERVICE LOGO",
+                "desc": "Brand Logos — CHATTOGRAM COURT MARRIAGE SERVICE LOGO",
+                "path": "Logo/CHATTOGRAM COURT MARRIAGE SERVICE  LOGO.png",
+                "badge": "Logo",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "logos",
+                "sub": "logos",
+                "group": "Brand Logos",
+                "title": "Tarakanda Healthcare Rehabilitation Cente",
+                "desc": "Brand Logos — Tarakanda Healthcare Rehabilitation Cente",
+                "path": "Logo/Tarakanda Healthcare Rehabilitation Cente.png",
+                "badge": "Logo",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "logos",
+                "sub": "logos",
+                "group": "Brand Logos",
+                "title": "ফুল বিতান",
+                "desc": "Brand Logos — ফুল বিতান",
+                "path": "Logo/ফুল বিতান.png",
+                "badge": "Logo",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "ads",
+                "sub": "ads",
+                "group": "Ad Posters",
+                "title": "1",
+                "desc": "Ad Posters — 1",
+                "path": "ads_posters/Go green post/1.png",
+                "badge": "Ads",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "ads",
+                "sub": "ads",
+                "group": "Ad Posters",
+                "title": "2",
+                "desc": "Ad Posters — 2",
+                "path": "ads_posters/Go green post/2.png",
+                "badge": "Ads",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "ads",
+                "sub": "ads",
+                "group": "Ad Posters",
+                "title": "3",
+                "desc": "Ad Posters — 3",
+                "path": "ads_posters/Go green post/3.png",
+                "badge": "Ads",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "ads",
+                "sub": "ads",
+                "group": "Ad Posters",
+                "title": "4",
+                "desc": "Ad Posters — 4",
+                "path": "ads_posters/Go green post/4.png",
+                "badge": "Ads",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "social",
+                "sub": "social",
+                "group": "Social Media Posters",
+                "title": "Wrong Direction — Wasted Budget",
+                "desc": "Social Media Posters — Wrong Direction — Wasted Budget",
+                "path": "Social media Poster /854046548_122114322177487961_264191808773168157_n.jpg",
+                "badge": "Social",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "social",
+                "sub": "social",
+                "group": "Social Media Posters",
+                "title": "Bad Targeting — Campaign Over",
+                "desc": "Social Media Posters — Bad Targeting — Campaign Over",
+                "path": "Social media Poster /854742395_122113983003487961_6392831285930490361_n.jpg",
+                "badge": "Social",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "social",
+                "sub": "social",
+                "group": "Social Media Posters",
+                "title": "Poster",
+                "desc": "Social Media Posters — Poster",
+                "path": "Social media Poster /Collaborators Poster/Poster .png",
+                "badge": "Social",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "social",
+                "sub": "social",
+                "group": "Social Media Posters",
+                "title": "Poster",
+                "desc": "Social Media Posters — Poster",
+                "path": "Social media Poster /Collaborators Poster/Poster.png",
+                "badge": "Social",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "social",
+                "sub": "social",
+                "group": "Social Media Posters",
+                "title": "chatgpt image may 27, 2026, 09 24 59 pm",
+                "desc": "Social Media Posters — chatgpt image may 27, 2026, 09 24 59 pm",
+                "path": "Social media Poster /Collaborators Poster/chatgpt image may 27, 2026, 09_24_59 pm.png",
+                "badge": "Social",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "social",
+                "sub": "social",
+                "group": "Social Media Posters",
+                "title": "collaborators popcorn theator poster",
+                "desc": "Social Media Posters — collaborators popcorn theator poster",
+                "path": "Social media Poster /Collaborators Poster/collaborators popcorn theator poster -.jpeg",
+                "badge": "Social",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "social",
+                "sub": "social",
+                "group": "Social Media Posters",
+                "title": "collaborators post",
+                "desc": "Social Media Posters — collaborators post",
+                "path": "Social media Poster /Collaborators Poster/collaborators post.png",
+                "badge": "Social",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "social",
+                "sub": "social",
+                "group": "Social Media Posters",
+                "title": "relax post collaborators",
+                "desc": "Social Media Posters — relax post collaborators",
+                "path": "Social media Poster /Collaborators Poster/relax post collaborators.jpeg",
+                "badge": "Social",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "social",
+                "sub": "social",
+                "group": "Social Media Posters",
+                "title": "EINSTINE Genius Kicks",
+                "desc": "Social Media Posters — EINSTINE Genius Kicks",
+                "path": "Social media Poster /EINSTINE Genius Kicks.png",
+                "badge": "Social",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "social",
+                "sub": "social",
+                "group": "Social Media Posters",
+                "title": "Gandhi’s Non Violent Sneaker Slam",
+                "desc": "Social Media Posters — Gandhi’s Non Violent Sneaker Slam",
+                "path": "Social media Poster /Gandhi’s Non-Violent Sneaker Slam.png",
+                "badge": "Social",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "social",
+                "sub": "social",
+                "group": "Social Media Posters",
+                "title": "P9 Plus Max Wireless",
+                "desc": "Social Media Posters — P9 Plus Max Wireless",
+                "path": "Social media Poster /P9 Plus Max Wireless .png",
+                "badge": "Social",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "social",
+                "sub": "social",
+                "group": "Social Media Posters",
+                "title": "Quala 5 sec",
+                "desc": "Social Media Posters — Quala 5 sec",
+                "path": "Social media Poster /Quala 5 sec.png",
+                "badge": "Social",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "social",
+                "sub": "social",
+                "group": "Social Media Posters",
+                "title": "Red Offer att",
+                "desc": "Social Media Posters — Red Offer att",
+                "path": "Social media Poster /Red Offer att.png",
+                "badge": "Social",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "social",
+                "sub": "social",
+                "group": "Social Media Posters",
+                "title": "Somber Nest Still Life with 61ff7d2d cleaned",
+                "desc": "Social Media Posters — Somber Nest Still Life with 61ff7d2d cleaned",
+                "path": "Social media Poster /Somber_Nest_Still_Life_with_61ff7d2d_cleaned.jpg",
+                "badge": "Social",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "social",
+                "sub": "social",
+                "group": "Social Media Posters",
+                "title": "Your paragraph text (3)",
+                "desc": "Social Media Posters — Your paragraph text (3)",
+                "path": "Social media Poster /Your paragraph text (3).png",
+                "badge": "Social",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "social",
+                "sub": "social",
+                "group": "Social Media Posters",
+                "title": "Your paragraph text ,",
+                "desc": "Social Media Posters — Your paragraph text ,",
+                "path": "Social media Poster /Your paragraph text ,.png",
+                "badge": "Social",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "social",
+                "sub": "social",
+                "group": "Social Media Posters",
+                "title": "Your paragraph text 2",
+                "desc": "Social Media Posters — Your paragraph text 2",
+                "path": "Social media Poster /Your paragraph text 2.png",
+                "badge": "Social",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "social",
+                "sub": "social",
+                "group": "Social Media Posters",
+                "title": "Your1",
+                "desc": "Social Media Posters — Your1",
+                "path": "Social media Poster /Your1.png",
+                "badge": "Social",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "cars",
+                "sub": "cars",
+                "group": "Cars Posters",
+                "title": "Cars",
+                "desc": "Cars Posters — Cars",
+                "path": "Cars Poster Design /Cars.png",
+                "badge": "Spec Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "cars",
+                "sub": "cars",
+                "group": "Cars Posters",
+                "title": "Cars2",
+                "desc": "Cars Posters — Cars2",
+                "path": "Cars Poster Design /Cars2.png",
+                "badge": "Spec Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "cars",
+                "sub": "cars",
+                "group": "Cars Posters",
+                "title": "Cars4",
+                "desc": "Cars Posters — Cars4",
+                "path": "Cars Poster Design /Cars4.png",
+                "badge": "Spec Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "cars",
+                "sub": "cars",
+                "group": "Cars Posters",
+                "title": "Cars5",
+                "desc": "Cars Posters — Cars5",
+                "path": "Cars Poster Design /Cars5.png",
+                "badge": "Spec Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "cars",
+                "sub": "cars",
+                "group": "Cars Posters",
+                "title": "Vehicles creative design car",
+                "desc": "Cars Posters — Vehicles creative design car",
+                "path": "Cars Poster Design /Vehicles  creative design car.png",
+                "badge": "Spec Work",
+                "badgeClass": "badge-neutral"
+        },
+        {
+                "cat": "cars",
+                "sub": "cars",
+                "group": "Cars Posters",
+                "title": "cars3",
+                "desc": "Cars Posters — cars3",
+                "path": "Cars Poster Design /cars3.png",
+                "badge": "Spec Work",
+                "badgeClass": "badge-neutral"
+        }
+];
 
       const VIDEOS = [
         { title: "Red panjabi ugc", desc: "Video preview — Red panjabi ugc", path: "Videos/Red panjabi ugc.mp4", poster: "Videos/thumbs/Red_panjabi_ugc_thumb.jpg" },
